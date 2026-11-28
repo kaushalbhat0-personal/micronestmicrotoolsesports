@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { LaunchDeferredPage } from "@/components/shared/launch-deferred";
+import { PUBLIC_ORG_BRAND_DISCOVERY_ENABLED } from "@/config/launch";
 import { Suspense } from "react";
 import {
   DirectoryHero,
@@ -19,21 +21,26 @@ const directoryCopy = buildOrganizationsMetadata();
 export const metadata: Metadata = {
   title: directoryCopy.title,
   description: directoryCopy.description,
-  robots: { index: false, follow: true },
+  robots: { index: false, follow: false },
   ...(buildOrganizationsCanonicalUrl("/organizations") === undefined
     ? {}
     : { alternates: { canonical: buildOrganizationsCanonicalUrl("/organizations") } }),
 };
 
-// Public organization directory (P8). Thin orchestration only: parse the
-// shareable URL query state, render the shell, stream the results block.
-// All organization data flows through OrganizationReader (PROPOSED RPC-only,
-// no migration exists): no base-table reads, no elevated client, no new RPCs.
 export default async function OrganizationsPage({
   searchParams,
 }: {
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }) {
+  if (!PUBLIC_ORG_BRAND_DISCOVERY_ENABLED) {
+    return (
+      <LaunchDeferredPage
+        title="Organization directory"
+        lede="Public organization discovery is deferred for the player and tournament organiser launch."
+      />
+    );
+  }
+
   const parsed = parseOrganizationsQuery(await searchParams);
   return (
     <DirectoryPageShell>
@@ -42,13 +49,10 @@ export default async function OrganizationsPage({
         title="Organization directory"
         lede="Discover public organizations. Teams stay independently discoverable whether or not they are associated with an organization."
       />
-
       <div className="mt-6">
         <OrganizationFiltersForm filters={parsed.filters} />
       </div>
-
       <InvalidFiltersBanner invalid={parsed.invalid} />
-
       <Suspense fallback={<OrganizationsResultsSkeleton />}>
         <OrganizationResults parsed={parsed} />
       </Suspense>

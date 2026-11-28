@@ -5,7 +5,7 @@ import { MarketingCTA } from "./cta-button";
 
 export function ClosingCTA({
   title = "Your next opportunity starts here.",
-  copy = "Create your FRAGIX identity, share your card immediately, and get BGMI ownership reviewed for the public player registry. Browse self-declared rosters and community tournament listings with zero platform lock-in.",
+  copy = "Join as a competitive player or tournament organiser. Create identity, share your card immediately, get BGMI ownership reviewed for the public registry, build FRAGIX-player rosters, and list community tournaments — with zero platform lock-in.",
 }: {
   title?: string;
   copy?: string;
@@ -25,9 +25,9 @@ export function ClosingCTA({
         </h2>
         <p className="text-ink-600 mx-auto mt-4 max-w-xl text-base leading-relaxed">{copy}</p>
         <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-          <MarketingCTA href="/signup">Sign up free</MarketingCTA>
-          <MarketingCTA href="/players" variant="ghost-on-light">
-            Explore the ecosystem
+          <MarketingCTA href={"/signup?intent=player" as "/signup"}>Join as a player</MarketingCTA>
+          <MarketingCTA href={"/signup?intent=organiser" as "/signup"} variant="ghost-on-light">
+            Join as an organiser
           </MarketingCTA>
         </div>
         <p className="text-slate-mid mt-6 text-xs tracking-wide uppercase">

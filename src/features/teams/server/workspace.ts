@@ -272,16 +272,15 @@ export async function listTeamRoster(
   }
   const sessionUserId = await requireActiveSessionUserId(client);
 
-  const { data, error } = await client
-    .from("team_members")
-    .select("user_id,role,game_role")
-    .eq("team_id", teamId)
-    .order("created_at", { ascending: true })
-    .limit(50);
+  const { data, error } = await client.rpc("list_team_roster_public", {
+    p_team_id: teamId,
+  });
   if (error) {
     throw new WorkspaceOperationError();
   }
-  const rows = (data ?? []) as RosterRow[];
+  const rows = (Array.isArray(data) ? data : []) as Array<
+    RosterRow & { handle?: unknown; display_name?: unknown }
+  >;
   const members: RosterMemberView[] = [];
   for (const row of rows) {
     if (
@@ -291,11 +290,15 @@ export async function listTeamRoster(
     ) {
       throw new WorkspaceOperationError();
     }
+    const handle = typeof row.handle === "string" ? row.handle : null;
+    const displayName = typeof row.display_name === "string" ? row.display_name : null;
     members.push({
       key: row.user_id,
       role: row.role,
       game_role: row.game_role,
       is_self: row.user_id === sessionUserId,
+      handle,
+      display_name: displayName,
     });
   }
   return { team, members };

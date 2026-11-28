@@ -14,9 +14,11 @@ export const SIGNUP_DEFAULT_NEXT_PATH = "/onboarding/profile" as Route;
 
 const EXACT_ALLOWED_NEXT = new Set<string>([
   "/workspace/teams",
+  "/workspace/organizer",
   "/teams/new",
   "/settings/profile",
   "/onboarding/profile",
+  "/onboarding/organiser",
 ]);
 
 const PREFIX_ALLOWED_NEXT = ["/workspace/", "/onboarding/"] as const;

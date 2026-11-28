@@ -1,6 +1,5 @@
-// Homepage discovery pathways: four Stitch-approved lanes, all deep-linked
-// to real application routes. Copy is consent-first and self-declared — no
-// verification, ranking, or exclusivity claims. Static only.
+// Homepage discovery pathways for launch audiences: players, teams, organisers,
+// tournaments. Organizations and brands are deferred (P22 visibility gate).
 
 import Link from "next/link";
 import type { Route } from "next";
@@ -20,41 +19,33 @@ const pathways: Array<Pathway> = [
     seed: "01",
     name: "Players",
     tag: "Ownership-reviewed registry",
-    copy: "Consent-first discovery for grassroots and aspiring athletes. Share identity anytime; registry listing needs approved BGMI ownership.",
+    copy: "Consent-first discovery for competitive athletes. Share identity anytime; registry listing needs approved BGMI ownership.",
     href: "/players",
     action: "Browse players",
   },
   {
     seed: "02",
     name: "Teams",
-    tag: "Self-declared rosters",
-    copy: "Transparent directories of independent and grassroots squad rosters, declared vacancies, and trial announcements.",
+    tag: "FRAGIX player rosters",
+    copy: "Build squads from real FRAGIX player accounts — search platform players, never invent placeholder identities.",
     href: "/teams",
     action: "View teams",
   },
   {
     seed: "03",
-    name: "Organizations",
-    tag: "Competitive guilds & clubs",
-    copy: "Emerging, collegiate, and independent esports organizations establishing regional presence and scouting talent.",
-    href: "/organizations",
-    action: "Explore orgs",
+    name: "Tournaments",
+    tag: "Community discovery",
+    copy: "Discover community circuits and cups. FRAGIX lists tournaments for discovery — it does not host brackets or escrow prizes.",
+    href: "/tournaments",
+    action: "Browse tournaments",
   },
   {
     seed: "04",
-    name: "Organizers",
+    name: "Organisers",
     tag: "Tournament hosts",
-    copy: "Self-declared organizers who publish community circuits and cups. Review status is shown honestly when present.",
+    copy: "Independent event operators who publish community tournaments. Organiser status is self-declared until review confirms it.",
     href: "/organizers",
-    action: "Browse organizers",
-  },
-  {
-    seed: "05",
-    name: "Brands",
-    tag: "Ecosystem partners",
-    copy: "Endemic hardware makers, foundations, and community partners connecting with grassroots circuits and creators.",
-    href: "/brands",
-    action: "Partner directory",
+    action: "Browse organisers",
   },
 ];
 
@@ -62,9 +53,9 @@ export function AudiencePathways() {
   return (
     <MarketingSection
       id="discovery"
-      eyebrow="System architecture"
-      title="The discovery ecosystem"
-      lede="Structured discovery pathways designed for serious competitive growth — without predatory barriers or platform lock-in. Every lane below is a real directory."
+      eyebrow="Launch pathways"
+      title="Built for players and tournament organisers"
+      lede="Create identity, discover teammates, list community tournaments, and compete — without predatory barriers or platform lock-in."
     >
       <ul className="divide-y divide-ink-900/10 border-y-2 border-ink-900">
         {pathways.map((pathway) => (
@@ -88,17 +79,15 @@ export function AudiencePathways() {
                 {pathway.copy}
               </p>
             </div>
-            <div className="sm:text-right">
-              <Link
-                href={pathway.href}
-                className="inline-flex min-h-[44px] items-center text-sm font-bold text-accent-600 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-600"
-              >
-                {pathway.action}
-                <span aria-hidden="true" className="ml-1">
-                  →
-                </span>
-              </Link>
-            </div>
+            <Link
+              href={pathway.href}
+              className="inline-flex min-h-[44px] items-center text-sm font-bold text-accent-600 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-600 sm:justify-self-end"
+            >
+              {pathway.action}
+              <span aria-hidden="true" className="ml-1">
+                →
+              </span>
+            </Link>
           </li>
         ))}
       </ul>

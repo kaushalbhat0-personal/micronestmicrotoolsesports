@@ -1,34 +1,40 @@
-// Roster presentation (P2).
-// Member cards show membership role (captain highlighted), game-specific
-// role, and a "you" marker for the caller's own row. Raw user_ids are keys
-// only — never rendered. The owner may sit outside the roster (authority ≠
-// roster row): the management note states this instead of inventing rows.
-// Add/remove, captain assignment and application-driven insertion are
-// explicitly unavailable (no RPCs, D1-D3/D1-D12 pending) — no controls exist.
+// Roster presentation (P22).
+// Member cards show public handle/display when available, membership role,
+// game role, and a "you" marker. Raw user_ids are keys only — never rendered.
+// Captains/owners get an add form that searches FRAGIX player accounts only.
 
-import type { RosterMemberView } from "@/features/teams/domain/workspace";
+import type { RosterMemberView, WorkspaceRole } from "@/features/teams/domain/workspace";
+import { RosterAddForm } from "./roster-add-form";
 
 export function RosterMemberCard({ member }: { member: RosterMemberView }) {
   const isCaptain = member.role === "captain";
+  const label = member.handle
+    ? `@${member.handle}`
+    : member.display_name
+      ? member.display_name
+      : isCaptain
+        ? "Captain"
+        : member.role;
   return (
     <li
       className={`flex flex-wrap items-center justify-between gap-2 rounded-lg border bg-white p-4 ${isCaptain ? "border-amber-300" : "border-slate-200"}`}
     >
       <div className="min-w-0">
         <p className="text-sm font-semibold">
-          {isCaptain ? "Captain" : member.role}
+          {label}
           {member.is_self ? <span className="font-normal text-slate-500"> · you</span> : null}
         </p>
         <p className="mt-0.5 text-sm text-slate-600">
-          {member.game_role ?? "Flexible role"}
+          {member.role}
+          {member.game_role ? ` · ${member.game_role}` : " · Flexible role"}
         </p>
       </div>
       {isCaptain ? (
-        <span className="inline-block rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-medium text-amber-900">
+        <span className="inline-block rounded-md bg-amber-100 px-2.5 py-0.5 text-xs font-medium text-amber-900">
           Captain
         </span>
       ) : (
-        <span className="inline-block rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-700">
+        <span className="inline-block rounded-md bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-700">
           {member.role}
         </span>
       )}
@@ -36,15 +42,29 @@ export function RosterMemberCard({ member }: { member: RosterMemberView }) {
   );
 }
 
-export function RosterList({ members }: { members: RosterMemberView[] }) {
+export function RosterList({
+  members,
+  teamId,
+  canManage,
+}: {
+  members: RosterMemberView[];
+  teamId: string;
+  canManage: boolean;
+}) {
   return (
-    <div>
+    <div className="grid gap-6">
+      {canManage ? (
+        <RosterAddForm teamId={teamId} existingKeys={members.map((m) => m.key)} />
+      ) : null}
+
       {members.length === 0 ? (
         <div className="rounded-lg border border-slate-200 bg-white p-6 text-center">
           <h2 className="text-lg font-semibold">Empty roster</h2>
           <p className="mt-2 text-sm text-slate-600">
-            No members yet. Member invitations arrive with owner approval and are unavailable in
-            this phase.
+            No members yet.
+            {canManage
+              ? " Search for an existing FRAGIX player above to add them."
+              : " Ask a captain to add FRAGIX player accounts."}
           </p>
         </div>
       ) : (
@@ -54,14 +74,19 @@ export function RosterList({ members }: { members: RosterMemberView[] }) {
           ))}
         </ul>
       )}
-      <p
-        role="note"
-        className="mt-4 rounded-md border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900"
-      >
-        Roster changes are disabled in this phase: adding or removing members, assigning
-        captains, and application-driven joins arrive with owner approval. The team owner may
-        manage without holding a roster row.
-      </p>
+
+      {!canManage ? (
+        <p
+          role="note"
+          className="rounded-md border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-700"
+        >
+          Roster changes require owner or captain permission. Members can view the list only.
+        </p>
+      ) : null}
     </div>
   );
+}
+
+export function canManageRoster(role: WorkspaceRole): boolean {
+  return role === "owner" || role === "captain";
 }

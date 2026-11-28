@@ -7,12 +7,16 @@ describe("SiteHeaderShell — P14-D10 navigation (anonymous vs authenticated)", 
     const html = renderToStaticMarkup(<SiteHeaderShell signedIn={false} />);
     expect(html).toContain("Discover");
     expect(html).toContain('href="/players"');
+    expect(html).toContain('href="/teams"');
+    expect(html).toContain('href="/organizers"');
     expect(html).toContain('href="/tournaments"');
     expect(html).toContain('href="/news"');
     expect(html).toContain('href="/tools"');
     expect(html).toContain('href="/about"');
     expect(html).toContain('href="/login"');
     expect(html).toContain('href="/signup"');
+    expect(html).not.toContain('href="/organizations"');
+    expect(html).not.toContain('href="/brands"');
     expect(html).not.toContain("Account");
     expect(html).not.toContain("/settings/profile");
     expect(html).not.toContain("Sign out");

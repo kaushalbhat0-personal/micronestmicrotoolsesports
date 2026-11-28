@@ -2,22 +2,32 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { AuthPageShell } from "@/components/shared/auth-shell";
+import { parseSignupIntent } from "@/config/launch";
 import { SignupForm } from "./signup-form";
+import { SignupIntentPicker } from "./intent-picker";
 
 export const metadata: Metadata = {
   title: "Sign up",
-  description: "Create a FRAGIX account to manage teams and profile settings.",
+  description: "Create a FRAGIX account as a player or tournament organiser.",
   robots: { index: false, follow: false },
 };
 
 export const dynamic = "force-dynamic";
 
-export default function SignupPage() {
+export default async function SignupPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
+}) {
+  const params = await searchParams;
+  const intentRaw = typeof params.intent === "string" ? params.intent : null;
+  const intent = parseSignupIntent(intentRaw);
+
   return (
     <AuthPageShell
       eyebrow="Join the ecosystem"
       title="Sign up"
-      lede="Create your FRAGIX account and continue straight into profile setup. You can share your identity immediately; BGMI ownership review is a separate step for the public registry. Sessions use secure cookies — no email confirmation step."
+      lede="Create your FRAGIX account. Choose player or tournament organiser intent — this only routes your onboarding, it does not grant privileges by itself."
       footer={
         <>
           Already have an account?{" "}
@@ -30,9 +40,14 @@ export default function SignupPage() {
         </>
       }
     >
-      <Suspense fallback={<p className="text-sm text-slate-600">Loading sign-up form…</p>}>
-        <SignupForm />
-      </Suspense>
+      <SignupIntentPicker selected={intent} />
+      {intent !== null ? (
+        <Suspense fallback={<p className="text-sm text-slate-600">Loading sign-up form…</p>}>
+          <SignupForm />
+        </Suspense>
+      ) : (
+        <p className="text-sm text-slate-600">Select an intent above to continue.</p>
+      )}
     </AuthPageShell>
   );
 }

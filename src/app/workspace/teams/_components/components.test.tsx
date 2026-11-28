@@ -36,8 +36,22 @@ const TEAM: ManagedTeam = {
 };
 
 const MEMBERS: RosterMemberView[] = [
-  { key: "u-captain", role: "captain", game_role: "IGL", is_self: true },
-  { key: "u-player", role: "player", game_role: null, is_self: false },
+  {
+    key: "u-captain",
+    role: "captain",
+    game_role: "IGL",
+    is_self: true,
+    handle: "novacap",
+    display_name: "Nova Cap",
+  },
+  {
+    key: "u-player",
+    role: "player",
+    game_role: null,
+    is_self: false,
+    handle: "entryone",
+    display_name: "Entry One",
+  },
 ];
 
 const SECRET = "11111111-1111-4111-8111-111111111111";
@@ -133,17 +147,31 @@ describe("TeamSettingsForm — validation presentation, no write path", () => {
 });
 
 describe("RosterList", () => {
-  it("highlights captains, shows game roles and marks the caller's row", () => {
-    const html = renderToStaticMarkup(<RosterList members={MEMBERS} />);
-    expect(html).toContain("Captain");
+  it("highlights captains, shows public handles and marks the caller's row", () => {
+    const html = renderToStaticMarkup(
+      <RosterList members={MEMBERS} teamId={TEAM.id} canManage={false} />,
+    );
+    expect(html).toContain("@novacap");
     expect(html).toContain("IGL");
     expect(html).toContain("Flexible role");
     expect(html).toContain("you");
-    expect(html).toContain("Roster changes are disabled in this phase");
+    expect(html).toContain("Roster changes require owner or captain permission");
+    expect(html).not.toContain("Add a FRAGIX player");
+  });
+
+  it("offers FRAGIX player search for captains without inventing external IGNs", () => {
+    const html = renderToStaticMarkup(
+      <RosterList members={MEMBERS} teamId={TEAM.id} canManage={true} />,
+    );
+    expect(html).toContain("Add a FRAGIX player");
+    expect(html).toContain("existing FRAGIX players");
+    expect(html).toContain("external IGNs cannot be added");
   });
 
   it("renders an honest empty state instead of inventing members", () => {
-    const html = renderToStaticMarkup(<RosterList members={[]} />);
+    const html = renderToStaticMarkup(
+      <RosterList members={[]} teamId={TEAM.id} canManage={true} />,
+    );
     expect(html).toContain("Empty roster");
     expect(html).toContain("No members yet.");
   });
@@ -151,10 +179,22 @@ describe("RosterList", () => {
   it("never renders raw user ids", () => {
     const html = renderToStaticMarkup(
       <RosterList
-        members={[{ key: SECRET, role: "player", game_role: "Scout", is_self: false }]}
+        members={[
+          {
+            key: SECRET,
+            role: "player",
+            game_role: "Scout",
+            is_self: false,
+            handle: "scoutx",
+            display_name: "Scout X",
+          },
+        ]}
+        teamId={TEAM.id}
+        canManage={false}
       />,
     );
     expect(html).not.toContain(SECRET);
+    expect(html).toContain("@scoutx");
   });
 
   it("uses a responsive grid that collapses to one column on mobile", () => {
@@ -162,7 +202,9 @@ describe("RosterList", () => {
       <RosterMemberCard member={MEMBERS[0] as RosterMemberView} />,
     );
     expect(html).toContain("<li");
-    const list = renderToStaticMarkup(<RosterList members={MEMBERS} />);
+    const list = renderToStaticMarkup(
+      <RosterList members={MEMBERS} teamId={TEAM.id} canManage={false} />,
+    );
     expect(list).toContain("grid");
     expect(list).toContain("sm:grid-cols-2");
   });

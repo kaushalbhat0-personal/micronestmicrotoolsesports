@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { LaunchDeferredPage } from "@/components/shared/launch-deferred";
+import { PUBLIC_ORG_BRAND_DISCOVERY_ENABLED } from "@/config/launch";
 import { OrganizationDirectoryValidationError } from "@/features/organizations/domain/organization";
 import { getOrganizationBySlug } from "@/features/organizations/server/organization-reader";
 import { createClient } from "@/lib/supabase/server";
@@ -57,6 +59,14 @@ export async function generateMetadata({
 }
 
 export default async function OrganizationProfilePage({ params }: { params: Promise<SlugParams> }) {
+  if (!PUBLIC_ORG_BRAND_DISCOVERY_ENABLED) {
+    return (
+      <LaunchDeferredPage
+        title="Organization profile"
+        lede="Public organization profiles are deferred for the player and tournament organiser launch."
+      />
+    );
+  }
   const { slug } = await params;
   const client = await createClient();
   let card: Awaited<ReturnType<typeof getOrganizationBySlug>>;

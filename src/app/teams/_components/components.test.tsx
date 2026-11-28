@@ -171,7 +171,7 @@ describe("TeamForm — validation presentation, enabled write path", () => {
 
   it("wires createTeamAction without inventing success copy before submit", () => {
     const html = renderToStaticMarkup(<TeamForm />);
-    expect(html).toContain("Roster invites and ownership transfer are not available yet");
+    expect(html).toContain("Ownership transfer is not available yet");
     expect(html).not.toContain("Team created.");
   });
 });

@@ -43,7 +43,7 @@ export function Ecosystem() {
       id="ecosystem"
       eyebrow="The ecosystem"
       title="One connected discovery ecosystem"
-      lede="Players, teams, organizations and brands find one another in a single place — instead of scattered tryout posts, DMs and spreadsheets. The player side of that loop is operational today."
+      lede="Players, teams and tournament organisers find one another in a single place — instead of scattered tryout posts, DMs and spreadsheets. Organization and brand discovery is deferred for a later launch."
     >
       <ol className="grid gap-px overflow-hidden rounded-sm border border-steel-200 bg-steel-200 sm:grid-cols-2 lg:grid-cols-4">
         {steps.map((step) => (

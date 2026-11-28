@@ -7,9 +7,12 @@
 import type { WorkspaceRole } from "@/features/teams/domain/workspace";
 
 const basisCopy: Record<WorkspaceRole, string> = {
-  owner: "You own this team. You can edit its public fields; appointing captains, removing members and transferring ownership arrive with owner approval and are unavailable in this phase.",
-  captain: "You captain this team. You can edit its public fields; member changes, application decisions and captain appointments arrive with owner approval and are unavailable in this phase.",
-  member: "You are a member of this team. Management actions are read-only for you; only owners and captains edit team fields.",
+  owner:
+    "You own this team. You can edit its public fields and add existing FRAGIX players to the roster. Appointing captains, removing members and transferring ownership are unavailable in this phase.",
+  captain:
+    "You captain this team. You can edit its public fields and add existing FRAGIX players to the roster. Removing members, application decisions and captain appointments are unavailable in this phase.",
+  member:
+    "You are a member of this team. Management actions are read-only for you; only owners and captains edit team fields or add roster members.",
 };
 
 export function PermissionNote({ role }: { role: WorkspaceRole }) {

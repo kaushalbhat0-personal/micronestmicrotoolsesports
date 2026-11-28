@@ -1,16 +1,13 @@
-// M2 Coming-soon roadmap strip on arena: every unshipped domain in one
-// clearly labelled place. No links, no CTAs, no dates, no promises —
-// "Planned" only. Static only.
+// Deferred domains strip: organizations/brands stay labelled Planned for
+// the player & organiser launch. No links, no CTAs, no dates. Static only.
 
 import { MarketingSection } from "./section";
 
 const planned: Array<{ name: string; scope: string }> = [
-  { name: "Teams", scope: "Rosters and team discovery" },
-  { name: "Organizations", scope: "Org structure and operations" },
-  { name: "Brands", scope: "Partnership discovery" },
+  { name: "Organizations", scope: "Public org discovery (deferred)" },
+  { name: "Brands", scope: "Partnership discovery (deferred)" },
   { name: "Opportunities", scope: "Tryouts, roles and applications" },
-  { name: "Tournaments", scope: "Competitive operations" },
-  { name: "News & mini games", scope: "Supporting sections" },
+  { name: "Mini games", scope: "Supporting competitive play" },
 ];
 
 export function RoadmapStrip() {
@@ -18,9 +15,9 @@ export function RoadmapStrip() {
     <MarketingSection
       id="roadmap"
       tone="arena"
-      eyebrow="Coming soon"
-      title="On the roadmap — not sold as shipped"
-      lede="These domains are planned and will be announced when they exist. Until then they live here, labelled, with nothing to join."
+      eyebrow="Later"
+      title="Deferred for this launch — not sold as shipped"
+      lede="These surfaces stay labelled until a later audience launch. Player, organiser, team and tournament discovery are live elsewhere on the site."
     >
       <ul className="grid gap-px overflow-hidden rounded-sm border border-white/15 bg-white/15 sm:grid-cols-2 lg:grid-cols-3">
         {planned.map((item) => (

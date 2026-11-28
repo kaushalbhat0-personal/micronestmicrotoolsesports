@@ -118,16 +118,17 @@ describe("Auth entry points — discoverable signup and login (P14-D10)", () => 
 });
 
 describe("Truthful labelling — no fabricated listings or verification claims", () => {
-  it("homepage links only real routes and labels specimens as illustrative", () => {
+  it("homepage links only real launch routes and hides org/brand discovery", () => {
     expect(homeHtml).toContain('href="/players"');
     expect(homeHtml).toContain('href="/teams"');
-    expect(homeHtml).toContain('href="/organizations"');
-    expect(homeHtml).toContain('href="/brands"');
+    expect(homeHtml).toContain('href="/organizers"');
     expect(homeHtml).toContain('href="/tournaments"');
     expect(homeHtml).toContain('href="/news"');
     expect(homeHtml).toContain('href="/tools/prize-pool-splitter"');
     expect(homeHtml).toContain('href="/tools/roster-slot-builder"');
     expect(homeHtml).toContain('href="/tools/tiebreak-qualifier"');
+    expect(homeHtml).not.toContain('href="/organizations"');
+    expect(homeHtml).not.toContain('href="/brands"');
     // Stitch draft slugs must never ship.
     expect(homeHtml).not.toContain("/tools/roster-builder");
     expect(homeHtml).not.toContain("/tools/tiebreak-simulator");
@@ -137,9 +138,18 @@ describe("Truthful labelling — no fabricated listings or verification claims",
     expect(homeHtml).not.toContain('href="#"');
   });
 
-  it("marks the hero visual as illustrative, never a real player", () => {
-    expect(homeHtml).toContain("not a real athlete");
-    expect(homeHtml).toContain("Illustrative");
+  it("marks the four demo showcase cards as illustrative, never real players", () => {
+    expect(homeHtml).toContain("DEMO_IGL");
+    expect(homeHtml).toContain("DEMO_ASSAULTER");
+    expect(homeHtml).toContain("DEMO_SNIPER");
+    expect(homeHtml).toContain("DEMO_SUPPORT");
+    // next/image encodes asset URLs in the optimizer query string.
+    expect(homeHtml).toContain("%2Fassets%2Fdemo-players%2Fdemo-igl.webp");
+    expect(homeHtml).toContain("%2Fassets%2Fdemo-players%2Fdemo-assaulter.webp");
+    expect(homeHtml).toContain("%2Fassets%2Fdemo-players%2Fdemo-sniper.webp");
+    expect(homeHtml).toContain("%2Fassets%2Fdemo-players%2Fdemo-support.webp");
+    expect(homeHtml).toContain("not a real FRAGIX player");
+    expect(homeHtml).toContain("Illustrative demo");
     expect(homeHtml).not.toContain("@nova");
   });
 
@@ -157,11 +167,15 @@ describe("Truthful labelling — no fabricated listings or verification claims",
 describe("Marketing navigation", () => {
   it("header links to shipped routes with grouped Discover and auth actions", () => {
     expect(headerHtml).toContain('href="/players"');
+    expect(headerHtml).toContain('href="/teams"');
+    expect(headerHtml).toContain('href="/organizers"');
     expect(headerHtml).toContain('href="/about"');
     expect(headerHtml).toContain("Discover");
     expect(headerHtml).toContain("/signup");
     expect(headerHtml).toContain("/login");
     expect(headerHtml).not.toContain("Opportunities");
+    expect(headerHtml).not.toContain('href="/organizations"');
+    expect(headerHtml).not.toContain('href="/brands"');
     expect(headerHtml).toContain('aria-label="Primary"');
     expect(headerHtml).toContain('aria-controls="primary-menu"');
     expect(headerHtml).toContain('aria-expanded="false"');
@@ -194,11 +208,12 @@ describe("Marketing navigation", () => {
 });
 
 describe("Homepage render contract", () => {
-  it("renders one competitive H1 with directory CTAs", () => {
+  it("renders one competitive H1 with player and organiser CTAs", () => {
     expect(homeHtml).toContain("<h1");
     expect(homeHtml).toContain("FRAGIX");
     expect(homeHtml).toContain("Where Competition Connects");
-    expect(homeHtml).toContain("Sign up free");
+    expect(homeHtml).toContain("Join as a player");
+    expect(homeHtml).toContain("Join as an organiser");
     expect(homeHtml).toContain("Discover tournaments");
   });
 
@@ -221,12 +236,14 @@ describe("About availability contract", () => {
     expect(aboutHtml).not.toContain("Coming soon");
   });
 
-  it("lists the live client-side tools and directory-live routes", () => {
+  it("lists the live client-side tools and deferred org/brand discovery", () => {
     expect(aboutHtml).toContain("Prize Pool Splitter");
     expect(aboutHtml).toContain("Roster &amp; Slot Builder");
     expect(aboutHtml).toContain("Tie-Break");
     expect(aboutHtml).toContain("Tournament directory route");
     expect(aboutHtml).toContain("News directory route");
+    expect(aboutHtml).toContain("Public organization discovery");
+    expect(aboutHtml).toContain("Public brand discovery");
     expect(aboutHtml).toContain("Mini games");
   });
 });

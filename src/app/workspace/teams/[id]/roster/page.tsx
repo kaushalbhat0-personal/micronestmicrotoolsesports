@@ -5,7 +5,7 @@ import { UnauthenticatedError } from "@/features/player-profile/domain/app-user"
 import { WorkspaceValidationError } from "@/features/teams/domain/workspace";
 import { listTeamRoster } from "@/features/teams/server/workspace";
 import { createClient } from "@/lib/supabase/server";
-import { RosterList } from "../../_components/roster-list";
+import { canManageRoster, RosterList } from "../../_components/roster-list";
 import { WorkspaceSignInPrompt, WorkspaceUnavailable } from "../../_components/workspace-states";
 import { isInvalidTeamId, parseWorkspaceTeamId } from "../../_lib/params";
 
@@ -19,10 +19,8 @@ export const metadata: Metadata = {
 
 export const dynamic = "force-dynamic";
 
-// Team roster (P2). Member-gated reads under RLS; role/game-role/self
-// markers only — no user_ids rendered, no applicant data. Roster changes
-// (add/remove, captain assignment, application-driven joins) have no
-// controls: the list states the boundary. Invalid/invisible ids → notFound.
+// Team roster (P22). Member-gated reads; captains/owners can add existing
+// FRAGIX player accounts. No external IGN placeholders. Invalid ids → notFound.
 export default async function WorkspaceTeamRosterPage({
   params,
 }: {
@@ -50,6 +48,7 @@ export default async function WorkspaceTeamRosterPage({
     notFound();
   }
   const { team, members } = result;
+  const canManage = canManageRoster(team.role);
   return (
     <div className="mx-auto w-full max-w-3xl px-4 py-10 sm:px-6">
       <p className="mb-6 text-sm">
@@ -66,7 +65,7 @@ export default async function WorkspaceTeamRosterPage({
         {team.role === "member" ? " You view this roster as a member." : ""}
       </p>
       <div className="mt-6">
-        <RosterList members={members} />
+        <RosterList members={members} teamId={team.id} canManage={canManage} />
       </div>
     </div>
   );

@@ -14,8 +14,15 @@ import {
   parseCreateTeamForm,
   parseUpdateTeamSettingsForm,
 } from "@/features/teams/server/form-parsers";
-import { createTeamOp, updateTeamSettingsOp } from "@/features/teams/server/workspace-writer";
+import {
+  addTeamRosterMemberOp,
+  createTeamOp,
+  searchFragixPlayersForRosterOp,
+  updateTeamSettingsOp,
+} from "@/features/teams/server/workspace-writer";
+import type { RosterPlayerSearchHit } from "@/features/teams/domain/workspace";
 import { createClient } from "@/lib/supabase/server";
+import { revalidatePath } from "next/cache";
 
 export async function createTeamAction(
   _prev: WorkspaceActionState,
@@ -94,5 +101,85 @@ export async function updateTeamSettingsAction(
       return { ok: false, message: "Could not save team changes. Please retry." };
     }
     return { ok: false, message: "Could not save team changes. Please retry." };
+  }
+}
+
+export async function searchRosterPlayersAction(
+  query: string,
+): Promise<{ ok: boolean; hits: RosterPlayerSearchHit[]; message: string }> {
+  const client = await createClient();
+  const {
+    data: { user },
+  } = await client.auth.getUser();
+  if (!user) {
+    return { ok: false, hits: [], message: new UnauthenticatedError().message };
+  }
+  try {
+    const hits = await searchFragixPlayersForRosterOp(client, query);
+    return {
+      ok: true,
+      hits,
+      message:
+        hits.length === 0
+          ? "No FRAGIX players matched. They need a player account before joining a roster."
+          : "",
+    };
+  } catch (error) {
+    if (error instanceof WorkspaceDisabledError) {
+      return { ok: false, hits: [], message: WORKSPACE_DISABLED_MESSAGE };
+    }
+    if (error instanceof WorkspaceValidationError) {
+      return { ok: false, hits: [], message: "Enter at least 2 characters of a handle." };
+    }
+    return { ok: false, hits: [], message: "Could not search players. Please retry." };
+  }
+}
+
+export async function addTeamRosterMemberAction(
+  _prev: WorkspaceActionState,
+  formData: FormData,
+): Promise<WorkspaceActionState> {
+  const client = await createClient();
+  const {
+    data: { user },
+  } = await client.auth.getUser();
+  if (!user) {
+    return { ok: false, message: new UnauthenticatedError().message };
+  }
+
+  const teamId = formData.get("team_id");
+  const memberUserId = formData.get("member_user_id");
+  const role = formData.get("role");
+  const gameRoleRaw = formData.get("game_role");
+  const gameRole =
+    typeof gameRoleRaw === "string" && gameRoleRaw.trim() !== "" ? gameRoleRaw.trim() : null;
+
+  try {
+    await addTeamRosterMemberOp(client, {
+      teamId: typeof teamId === "string" ? teamId : "",
+      memberUserId: typeof memberUserId === "string" ? memberUserId : "",
+      role: typeof role === "string" && role.trim() !== "" ? role : "player",
+      gameRole,
+    });
+    if (typeof teamId === "string") {
+      revalidatePath(`/workspace/teams/${teamId}/roster`);
+      revalidatePath(`/workspace/teams/${teamId}`);
+    }
+    return { ok: true, message: "Player added to roster." };
+  } catch (error) {
+    if (error instanceof WorkspaceDisabledError) {
+      return { ok: false, message: WORKSPACE_DISABLED_MESSAGE };
+    }
+    if (error instanceof WorkspaceValidationError) {
+      return {
+        ok: false,
+        message:
+          "Could not add that player. They need an active FRAGIX player profile, and cannot already be on this roster.",
+      };
+    }
+    if (error instanceof WorkspaceOperationError) {
+      return { ok: false, message: "Could not update roster. Please retry." };
+    }
+    return { ok: false, message: "Could not update roster. Please retry." };
   }
 }

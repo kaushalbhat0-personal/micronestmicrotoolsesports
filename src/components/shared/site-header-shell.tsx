@@ -14,10 +14,8 @@ import { cn } from "@/lib/cn";
 
 const discoverLinks = [
   { href: "/players", label: "Players", description: "Opt-in player directory" },
-  { href: "/teams", label: "Teams", description: "Self-declared rosters" },
-  { href: "/organizations", label: "Organizations", description: "Regional orgs" },
-  { href: "/organizers", label: "Organizers", description: "Community organizers" },
-  { href: "/brands", label: "Brands", description: "Brand directory" },
+  { href: "/teams", label: "Teams", description: "FRAGIX player rosters" },
+  { href: "/organizers", label: "Organisers", description: "Tournament hosts" },
 ] as const;
 
 const topLinks = [
@@ -183,6 +181,14 @@ export function SiteHeaderShell({ signedIn }: { signedIn: boolean }) {
                       className="flex min-h-[44px] items-center rounded-none px-3 text-sm font-semibold text-slate-200 hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-white"
                     >
                       Team workspace
+                    </Link>
+                    <Link
+                      href="/workspace/organizer"
+                      role="menuitem"
+                      onClick={() => setAccountOpen(false)}
+                      className="flex min-h-[44px] items-center rounded-none px-3 text-sm font-semibold text-slate-200 hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-white"
+                    >
+                      Organiser workspace
                     </Link>
                     <Link
                       href="/settings/profile"

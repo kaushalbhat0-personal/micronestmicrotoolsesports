@@ -24,3 +24,20 @@ export const updateTeamSettingsSchema = z
   .strict();
 
 export type UpdateTeamSettingsInput = z.infer<typeof updateTeamSettingsSchema>;
+
+export const rosterSearchQuerySchema = z
+  .string()
+  .trim()
+  .min(2)
+  .max(32);
+
+export const addTeamRosterMemberSchema = z
+  .object({
+    teamId: managedTeamIdSchema,
+    memberUserId: managedTeamIdSchema,
+    role: z.enum(["player", "sub", "co_captain"]).default("player"),
+    gameRole: z.enum(["IGL", "Assaulter", "Support", "Scout"]).nullable().optional(),
+  })
+  .strict();
+
+export type AddTeamRosterMemberInput = z.infer<typeof addTeamRosterMemberSchema>;

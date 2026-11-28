@@ -13,11 +13,15 @@ import {
   WorkspaceValidationError,
 } from "../domain/workspace";
 import {
+  addTeamRosterMemberSchema,
   createTeamInputSchema,
+  rosterSearchQuerySchema,
   updateTeamSettingsSchema,
+  type AddTeamRosterMemberInput,
   type CreateTeamInput,
   type UpdateTeamSettingsInput,
 } from "../schemas/workspace";
+import type { RosterPlayerSearchHit } from "../domain/workspace";
 
 /** Re-export for existing imports; source of truth is domain/workspace.ts. */
 export { WORKSPACE_WRITES_ENABLED };
@@ -117,4 +121,99 @@ export async function updateTeamSettingsOp(
     throw new WorkspaceOperationError();
   }
   return row as { id: string };
+}
+
+export function parseRosterSearchQuery(input: unknown): string {
+  try {
+    return rosterSearchQuerySchema.parse(input);
+  } catch {
+    throw new WorkspaceValidationError();
+  }
+}
+
+export function parseAddTeamRosterMemberInput(input: unknown): AddTeamRosterMemberInput {
+  try {
+    return addTeamRosterMemberSchema.parse(input);
+  } catch {
+    throw new WorkspaceValidationError();
+  }
+}
+
+/** Public-field player search for roster addition. Never returns private game IDs. */
+export async function searchFragixPlayersForRosterOp(
+  client: SupabaseClient,
+  query: unknown,
+): Promise<RosterPlayerSearchHit[]> {
+  const q = parseRosterSearchQuery(query);
+  await ensureAppUser(client);
+  if (isDisabled()) {
+    throw new WorkspaceDisabledError();
+  }
+  const { data, error } = await client.rpc("search_fragix_players_for_roster", {
+    p_query: q,
+  });
+  if (error) {
+    throw new WorkspaceOperationError();
+  }
+  const rows = Array.isArray(data) ? data : [];
+  const hits: RosterPlayerSearchHit[] = [];
+  for (const row of rows) {
+    const r = row as {
+      user_id?: unknown;
+      handle?: unknown;
+      display_name?: unknown;
+    };
+    if (
+      typeof r.user_id !== "string" ||
+      typeof r.handle !== "string" ||
+      typeof r.display_name !== "string"
+    ) {
+      throw new WorkspaceOperationError();
+    }
+    hits.push({
+      key: r.user_id,
+      handle: r.handle,
+      display_name: r.display_name,
+    });
+  }
+  return hits;
+}
+
+/** Captain/owner adds an existing FRAGIX player account — no external IGNs. */
+export async function addTeamRosterMemberOp(
+  client: SupabaseClient,
+  input: unknown,
+): Promise<{ teamId: string; memberKey: string; role: string }> {
+  const parsed = parseAddTeamRosterMemberInput(input);
+  await ensureAppUser(client);
+  if (isDisabled()) {
+    throw new WorkspaceDisabledError();
+  }
+  const { data, error } = await client.rpc("add_team_roster_member", {
+    p_team_id: parsed.teamId,
+    p_member_user_id: parsed.memberUserId,
+    p_role: parsed.role,
+    p_game_role: parsed.gameRole ?? null,
+  });
+  if (error) {
+    if (
+      isPostgrestError(error) &&
+      (error.code === "23505" || /already a member|player profile required|player account required/i.test(error.message ?? ""))
+    ) {
+      throw new WorkspaceValidationError();
+    }
+    throw new WorkspaceOperationError();
+  }
+  const row = Array.isArray(data) ? data[0] : data;
+  const r = row as { team_id?: unknown; user_id?: unknown; role?: unknown } | null;
+  if (
+    !r ||
+    typeof r.team_id !== "string" ||
+    typeof r.user_id !== "string" ||
+    typeof r.role !== "string"
+  ) {
+    throw new WorkspaceOperationError();
+  }
+  // Opaque membership key for callers — never rendered; session remains the only identity source.
+  return { teamId: r.team_id, memberKey: r.user_id, role: r.role };
 }

@@ -37,18 +37,18 @@ const served: Array<{
   },
   {
     name: "Teams",
-    copy: "Directory route with filters and honest empty states. Roster data appears only after backend activation — nothing is fabricated meanwhile.",
-    status: "Directory live",
+    copy: "Directory and workspace with FRAGIX-player roster membership. Search existing player accounts — no external IGN placeholders.",
+    status: "Live now",
   },
   {
-    name: "Organizations",
-    copy: "Directory route with filters and honest empty states. Organization data appears only after backend activation.",
-    status: "Directory live",
+    name: "Tournament organisers",
+    copy: "Independent event operators can create an organiser identity and list community tournaments for discovery.",
+    status: "Live now",
   },
   {
-    name: "Brands",
-    copy: "Directory route with filters and honest empty states. Declared interests are shown only after backend activation — intent, never availability claims.",
-    status: "Directory live",
+    name: "Organizations & brands",
+    copy: "Public discovery is deferred for the player and organiser launch. Underlying modules remain intact for a future re-enable.",
+    status: "Planned",
   },
 ];
 
@@ -63,12 +63,12 @@ const availability: Array<{ capability: string; state: AvailabilityState }> = [
   { capability: "Prize Pool Splitter (client-side calculator)", state: "Live now" },
   { capability: "Roster & Slot Builder (client-side planner)", state: "Live now" },
   { capability: "Tie-Break & Qualification Simulator (client-side)", state: "Live now" },
-  { capability: "Team directory route (filters, empty/unavailable states)", state: "Directory live" },
-  { capability: "Organization directory route", state: "Directory live" },
-  { capability: "Brand directory route", state: "Directory live" },
+  { capability: "Team directory and FRAGIX-player roster membership", state: "Live now" },
   { capability: "Organizer directory route", state: "Directory live" },
   { capability: "Tournament directory route", state: "Directory live" },
   { capability: "News directory route", state: "Directory live" },
+  { capability: "Public organization discovery (deferred launch gate)", state: "Planned" },
+  { capability: "Public brand discovery (deferred launch gate)", state: "Planned" },
   { capability: "Opportunities, applications and recruitment workflows", state: "Planned" },
   { capability: "Mini games", state: "Planned" },
 ];

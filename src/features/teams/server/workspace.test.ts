@@ -41,6 +41,7 @@ interface FakeOptions {
   roster?: Record<string, unknown>[];
   memberCount?: number;
   failTable?: string | null;
+  failRosterRpc?: boolean;
 }
 
 function fakeClient(options: FakeOptions = {}) {
@@ -52,8 +53,10 @@ function fakeClient(options: FakeOptions = {}) {
     roster = [],
     memberCount = 3,
     failTable = null,
+    failRosterRpc = false,
   } = options;
   const tableCalls: string[] = [];
+  const rpcCalls: string[] = [];
 
   const resolveQuery = (table: string, selectArgs: unknown[]) => {
     tableCalls.push(table);
@@ -104,19 +107,26 @@ function fakeClient(options: FakeOptions = {}) {
           : { data: { user: { id: sessionUserId } }, error: null },
     },
     rpc: async (fn: string) => {
-      if (fn !== "ensure_app_user") {
-        return { data: null, error: { message: "unknown function" } };
+      rpcCalls.push(fn);
+      if (fn === "ensure_app_user") {
+        if (sessionUserId === null) {
+          return { data: null, error: { message: "no session" } };
+        }
+        return { data: [{ id: sessionUserId, status: appUserStatus }], error: null };
       }
-      if (sessionUserId === null) {
-        return { data: null, error: { message: "no session" } };
+      if (fn === "list_team_roster_public") {
+        if (failRosterRpc) {
+          return { data: null, error: { message: "boom" } };
+        }
+        return { data: roster, error: null };
       }
-      return { data: [{ id: sessionUserId, status: appUserStatus }], error: null };
+      return { data: null, error: { message: "unknown function" } };
     },
     from: (table: string) => ({
       select: (...args: unknown[]) => makeQuery(table).select(...args),
     }),
   };
-  return { client: client as never, tableCalls };
+  return { client: client as never, tableCalls, rpcCalls };
 }
 
 describe("session identity", () => {
@@ -196,16 +206,40 @@ describe("getManagedTeam", () => {
 
 describe("listTeamRoster", () => {
   const ROSTER = [
-    { user_id: OWNER_ID, role: "captain", game_role: "IGL" },
-    { user_id: OTHER_ID, role: "player", game_role: null },
+    {
+      user_id: OWNER_ID,
+      role: "captain",
+      game_role: "IGL",
+      handle: "novacap",
+      display_name: "Nova Cap",
+    },
+    {
+      user_id: OTHER_ID,
+      role: "player",
+      game_role: null,
+      handle: "entryone",
+      display_name: "Entry One",
+    },
   ];
-  it("maps role/game-role/self markers without user_ids in values", async () => {
-    const { client } = fakeClient({ roster: ROSTER, memberships: [] });
+  it("maps public identity + role markers without leaking user ids in values", async () => {
+    const { client, rpcCalls } = fakeClient({ roster: ROSTER, memberships: [] });
     const result = await listTeamRoster(client, TEAM_ID);
+    expect(rpcCalls).toContain("list_team_roster_public");
     expect(result?.team.role).toBe("owner");
     expect(result?.members).toHaveLength(2);
-    expect(result?.members[0]).toMatchObject({ role: "captain", game_role: "IGL", is_self: true });
-    expect(result?.members[1]).toMatchObject({ role: "player", game_role: null, is_self: false });
+    expect(result?.members[0]).toMatchObject({
+      role: "captain",
+      game_role: "IGL",
+      is_self: true,
+      handle: "novacap",
+      display_name: "Nova Cap",
+    });
+    expect(result?.members[1]).toMatchObject({
+      role: "player",
+      game_role: null,
+      is_self: false,
+      handle: "entryone",
+    });
     const serialized = JSON.stringify(result?.members.map(({ key: _k, ...rest }) => rest));
     expect(serialized).not.toContain(OWNER_ID);
     expect(serialized).not.toContain(OTHER_ID);

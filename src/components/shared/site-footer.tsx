@@ -11,8 +11,7 @@ const footerLinks = [
   { href: "/", label: "Home" },
   { href: "/players", label: "Player directory" },
   { href: "/teams", label: "Team rosters" },
-  { href: "/organizations", label: "Organizations directory" },
-  { href: "/brands", label: "Brand directory" },
+  { href: "/organizers", label: "Organisers" },
   { href: "/tournaments", label: "Tournaments" },
   { href: "/news", label: "News & guides" },
   { href: "/tools", label: "Esports tools" },
@@ -43,10 +42,10 @@ export function SiteFooter() {
               client-side tools — starting with BGMI.
             </p>
             <p className="mt-3 max-w-md text-sm leading-relaxed text-slate-400">
-              Availability: player registry, profiles, ownership evidence review, team, organization,
-              brand, tournament, news and tools routes are live. Opportunity workflows and mini
-              games are planned and labelled — never sold as shipped. News content appears only
-              after editorial acceptance.
+              Availability: player registry, profiles, ownership evidence review, teams, organisers,
+              tournaments, news and tools are live for the player and organiser launch.
+              Organization and brand public directories are deferred. Opportunity workflows and mini
+              games are planned and labelled — never sold as shipped.
             </p>
             <p className="mt-3 max-w-md text-xs leading-relaxed text-slate-400">
               {siteConfig.name} is an independent community network. BGMI (Battlegrounds Mobile

@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { LaunchDeferredPage } from "@/components/shared/launch-deferred";
+import { PUBLIC_ORG_BRAND_DISCOVERY_ENABLED } from "@/config/launch";
 import {
   DirectoryHero,
   DirectoryPageShell,
@@ -15,22 +17,26 @@ const directoryCopy = buildBrandsMetadata();
 export const metadata: Metadata = {
   title: directoryCopy.title,
   description: directoryCopy.description,
-  robots: { index: false, follow: true },
+  robots: { index: false, follow: false },
   ...(buildBrandsCanonicalUrl("/brands") === undefined
     ? {}
     : { alternates: { canonical: buildBrandsCanonicalUrl("/brands") } }),
 };
 
-// Public brand directory (P8). Thin orchestration only: parse the shareable
-// URL query state, render the shell, stream the results block. All brand data
-// flows through BrandReader (PROPOSED RPC-only, no migration exists): no
-// base-table reads, no elevated client, no new RPCs. Interest filters select
-// declared intent only — never availability.
 export default async function BrandsPage({
   searchParams,
 }: {
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }) {
+  if (!PUBLIC_ORG_BRAND_DISCOVERY_ENABLED) {
+    return (
+      <LaunchDeferredPage
+        title="Brand directory"
+        lede="Public brand discovery is deferred for the player and tournament organiser launch."
+      />
+    );
+  }
+
   const parsed = parseBrandsQuery(await searchParams);
   return (
     <DirectoryPageShell>
@@ -39,13 +45,10 @@ export default async function BrandsPage({
         title="Brand directory"
         lede="Discover public brand profiles. Interests are declared intent — they do not claim a brand is looking for partners."
       />
-
       <div className="mt-6">
         <BrandFiltersForm filters={parsed.filters} />
       </div>
-
       <InvalidFiltersBanner invalid={parsed.invalid} />
-
       <Suspense fallback={<BrandsResultsSkeleton />}>
         <BrandResults parsed={parsed} />
       </Suspense>

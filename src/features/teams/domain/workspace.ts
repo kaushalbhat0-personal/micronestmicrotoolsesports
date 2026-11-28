@@ -30,7 +30,16 @@ export const WORKSPACE_DISABLED_MESSAGE =
   "Team changes are disabled: writes are gated off. Nothing was saved.";
 
 export const WORKSPACE_WRITES_HINT =
-  "Slug, game and ownership stay locked after creation. Roster invites and ownership transfer are not available yet.";
+  "Slug, game and ownership stay locked after creation. Ownership transfer is not available yet.";
+
+export const ROSTER_ADD_HINT =
+  "Add existing FRAGIX players by handle. Teammates without an account must create a player profile first — external IGNs cannot be added.";
+
+export const ROSTER_MEMBER_ROLES = ["player", "sub", "co_captain"] as const;
+export type RosterAddRole = (typeof ROSTER_MEMBER_ROLES)[number];
+
+export const ROSTER_GAME_ROLES = ["IGL", "Assaulter", "Support", "Scout"] as const;
+export type RosterGameRole = (typeof ROSTER_GAME_ROLES)[number];
 
 export const WORKSPACE_ROLES = ["owner", "captain", "member"] as const;
 
@@ -62,6 +71,16 @@ export interface RosterMemberView {
   role: string;
   game_role: string | null;
   is_self: boolean;
+  /** Public handle when a player profile exists; never a private game ID. */
+  handle: string | null;
+  display_name: string | null;
+}
+
+export interface RosterPlayerSearchHit {
+  /** Opaque selection key (user id) — never rendered in UI copy. */
+  key: string;
+  handle: string;
+  display_name: string;
 }
 
 // Domain errors: server operations throw these, never raw PostgREST detail.
