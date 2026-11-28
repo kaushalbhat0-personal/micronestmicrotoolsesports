@@ -1,6 +1,9 @@
 import { describe, expect, it, vi } from "vitest";
+import { buildPlayerShareSpec, toPlayerShareInput } from "@/features/player-profile/share/player-card-model";
+import type { PublicPlayerCard } from "@/features/player-profile/domain/directory";
 import { downloadBlob, downloadTextFile } from "./download";
 import { resolveShareFontBody, resolveShareFontDisplay } from "./fonts";
+import { isShareablePortraitUrl } from "./portrait";
 import { pngFilename, sanitizeFilename } from "./sanitize-filename";
 import { renderShareCardBlob } from "./render";
 import { ShareRenderError, type ShareCanvas, type ShareCardSpec } from "./types";
@@ -20,8 +23,12 @@ const sampleSpec: ShareCardSpec = {
   filenameBase: "prize-pool-demo",
 };
 
-function mockCanvas(options?: { failContext?: boolean; emptyBlob?: boolean }): ShareCanvas {
-  const calls: string[] = [];
+function mockCanvas(options?: {
+  failContext?: boolean;
+  emptyBlob?: boolean;
+  track?: { drawImage: number; fillText: string[] };
+}): ShareCanvas {
+  const track = options?.track;
   const ctx = {
     fillStyle: "",
     strokeStyle: "",
@@ -30,19 +37,28 @@ function mockCanvas(options?: { failContext?: boolean; emptyBlob?: boolean }): S
     lineCap: "square",
     font: "",
     textBaseline: "alphabetic",
-    fillRect: () => {
-      calls.push("fillRect");
-    },
-    stroke: () => {
-      calls.push("stroke");
-    },
+    textAlign: "left",
+    fillRect: () => undefined,
+    stroke: () => undefined,
     beginPath: () => undefined,
     moveTo: () => undefined,
     lineTo: () => undefined,
     quadraticCurveTo: () => undefined,
     closePath: () => undefined,
     fill: () => undefined,
-    fillText: () => undefined,
+    clip: () => undefined,
+    save: () => undefined,
+    restore: () => undefined,
+    drawImage: () => {
+      if (track) {
+        track.drawImage += 1;
+      }
+    },
+    fillText: (text: string) => {
+      if (track) {
+        track.fillText.push(text);
+      }
+    },
     measureText: (text: string) => ({ width: text.length * 10 }),
   } as unknown as CanvasRenderingContext2D;
 
@@ -172,5 +188,86 @@ describe("downloadTextFile", () => {
     downloadTextFile("Slot,Team,Player\n", "Roster Plan");
     expect(click).toHaveBeenCalled();
     vi.unstubAllGlobals();
+  });
+});
+
+describe("player share portrait rendering path", () => {
+  const playerCard: PublicPlayerCard = {
+    handle: "fragix_qa",
+    display_name: "FRAGIX Avatar QA",
+    avatar_url: "https://cdn.example/public-avatars/u/avatar.png",
+    bio: null,
+    country_code: "IN",
+    game_key: "bgmi",
+    game_name: "Battlegrounds Mobile India",
+    ign: "FRAGIX_QA_PLAYER",
+    primary_role: "Support",
+    play_modes: ["squad"],
+    region_code: "india",
+    availability: [],
+  };
+
+  it("loads avatar before export and draws it in the portrait area", async () => {
+    const track = { drawImage: 0, fillText: [] as string[] };
+    const loadOrder: string[] = [];
+    const fakeImage = { width: 256, height: 256 } as unknown as CanvasImageSource;
+    const loadImage = vi.fn(async (url: string) => {
+      loadOrder.push(`load:${url}`);
+      return fakeImage;
+    });
+
+    const input = toPlayerShareInput(playerCard, "https://example.test/players/fragix_qa")!;
+    const spec = buildPlayerShareSpec(input);
+    expect(spec.portraitUrl).toBe(playerCard.avatar_url);
+
+    const blob = await renderShareCardBlob(
+      spec,
+      () => {
+        loadOrder.push("createCanvas");
+        return mockCanvas({ track });
+      },
+      loadImage,
+    );
+
+    expect(loadImage).toHaveBeenCalledWith(playerCard.avatar_url);
+    expect(loadOrder[0]?.startsWith("load:")).toBe(true);
+    expect(loadOrder).toContain("createCanvas");
+    expect(loadOrder.indexOf("createCanvas")).toBeGreaterThan(
+      loadOrder.findIndex((s) => s.startsWith("load:")),
+    );
+    expect(track.drawImage).toBeGreaterThanOrEqual(1);
+    expect(blob.type).toBe("image/png");
+    expect(blob.size).toBeGreaterThan(0);
+    expect(track.fillText.some((t) => /FRAGIX/i.test(t))).toBe(true);
+    expect(track.fillText.join(" ")).toContain("example.test/players/fragix_qa");
+    expect(track.fillText.join(" ").toLowerCase()).not.toContain("bgmi player id");
+    expect(track.fillText.join(" ").toLowerCase()).not.toContain("evidence");
+  });
+
+  it("still exports PNG when image load fails (monogram fallback)", async () => {
+    const track = { drawImage: 0, fillText: [] as string[] };
+    const input = toPlayerShareInput(playerCard, "https://example.test/players/fragix_qa")!;
+    const spec = buildPlayerShareSpec(input);
+    const blob = await renderShareCardBlob(
+      spec,
+      () => mockCanvas({ track }),
+      async () => null,
+    );
+    expect(track.drawImage).toBe(0);
+    expect(track.fillText.some((t) => t === "FR")).toBe(true);
+    expect(blob.size).toBeGreaterThan(0);
+  });
+
+  it("exports without portrait for tool cards", async () => {
+    const track = { drawImage: 0, fillText: [] as string[] };
+    const loadImage = vi.fn(async () => ({ width: 1, height: 1 }) as unknown as CanvasImageSource);
+    await renderShareCardBlob(sampleSpec, () => mockCanvas({ track }), loadImage);
+    expect(loadImage).not.toHaveBeenCalled();
+    expect(track.drawImage).toBe(0);
+  });
+
+  it("rejects signed portrait URLs as unsafe for canvas", () => {
+    expect(isShareablePortraitUrl("https://cdn.example/a.png?token=x")).toBe(false);
+    expect(isShareablePortraitUrl("https://cdn.example/a.png")).toBe(true);
   });
 });

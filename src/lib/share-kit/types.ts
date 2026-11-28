@@ -22,7 +22,17 @@ export interface ShareCardSpec {
   /** Path or absolute URL shown in watermark / CTA. */
   readonly destinationLabel: string;
   readonly filenameBase: string;
+  /**
+   * Optional public http(s) portrait URL (player cards).
+   * Null/omit with `portraitFallback` → monogram. Never signed URLs or private paths.
+   */
+  readonly portraitUrl?: string | null | undefined;
+  /** Initials/label drawn when portrait is missing or fails to load. */
+  readonly portraitFallback?: string | undefined;
 }
+
+/** Load a CORS-safe image for canvas drawing. Returns null on failure (caller falls back). */
+export type LoadShareImage = (url: string) => Promise<CanvasImageSource | null>;
 
 export class ShareRenderError extends Error {
   constructor(message: string) {

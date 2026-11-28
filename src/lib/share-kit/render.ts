@@ -5,11 +5,18 @@ import {
   resolveShareFontBody,
   resolveShareFontDisplay,
 } from "./fonts";
+import {
+  defaultLoadShareImage,
+  drawCoverPortrait,
+  drawPortraitFallback,
+  sharePortraitSize,
+} from "./portrait";
 import { fitText, wrapText } from "./text";
 import {
   SHARE_CARD_SIZE,
   ShareRenderError,
   type CreateShareCanvas,
+  type LoadShareImage,
   type ShareCardSpec,
   type ShareCanvas,
 } from "./types";
@@ -86,10 +93,26 @@ function canvasToBlob(canvas: ShareCanvas): Promise<Blob> {
 export async function renderShareCardBlob(
   spec: ShareCardSpec,
   createCanvas: CreateShareCanvas = defaultCreateCanvas,
+  loadImage: LoadShareImage = defaultLoadShareImage,
 ): Promise<Blob> {
   await ensureShareFonts();
   const fontDisplay = resolveShareFontDisplay();
   const fontBody = resolveShareFontBody();
+
+  const showPortrait = spec.portraitFallback !== undefined;
+  const portraitSize = sharePortraitSize();
+  let portraitSource: CanvasImageSource | null = null;
+  if (
+    showPortrait &&
+    typeof spec.portraitUrl === "string" &&
+    spec.portraitUrl.trim() !== ""
+  ) {
+    try {
+      portraitSource = await loadImage(spec.portraitUrl);
+    } catch {
+      portraitSource = null;
+    }
+  }
 
   const size = SHARE_CARD_SIZE;
   const canvas = createCanvas(size, size);
@@ -108,6 +131,9 @@ export async function renderShareCardBlob(
 
   const margin = 64;
   const contentWidth = size - margin * 2;
+  const textWidth = showPortrait
+    ? Math.max(320, contentWidth - portraitSize - 40)
+    : contentWidth;
   let y = margin;
 
   // Brand row
@@ -129,18 +155,35 @@ export async function renderShareCardBlob(
   );
   y += 96;
 
+  const portraitX = size - margin - portraitSize;
+  const portraitY = y;
+  if (showPortrait) {
+    if (portraitSource !== null) {
+      drawCoverPortrait(ctx, portraitSource, portraitX, portraitY, portraitSize);
+    } else {
+      drawPortraitFallback(
+        ctx,
+        spec.portraitFallback ?? "?",
+        portraitX,
+        portraitY,
+        portraitSize,
+        fontDisplay,
+      );
+    }
+  }
+
   // Eyebrow — leave enough room under alphabetic baseline so a 56px title
   // does not collide with the eyebrow ascent (Oswald metrics were overlapping).
   ctx.fillStyle = SHARE_COLORS.accent300;
   ctx.font = `600 22px ${fontDisplay}`;
   ctx.textBaseline = "alphabetic";
-  ctx.fillText(fitText(ctx, spec.eyebrow.toUpperCase(), contentWidth), margin, y);
+  ctx.fillText(fitText(ctx, spec.eyebrow.toUpperCase(), textWidth), margin, y);
   y += 58;
 
   // Title
   ctx.fillStyle = SHARE_COLORS.paper;
   ctx.font = `700 56px ${fontDisplay}`;
-  const titleLines = wrapText(ctx, spec.title, contentWidth, 2);
+  const titleLines = wrapText(ctx, spec.title, textWidth, 2);
   for (const line of titleLines) {
     ctx.fillText(line, margin, y);
     y += 64;
@@ -150,11 +193,15 @@ export async function renderShareCardBlob(
     y += 8;
     ctx.fillStyle = SHARE_COLORS.inkMuted;
     ctx.font = `400 26px ${fontBody}`;
-    const subLines = wrapText(ctx, spec.subtitle, contentWidth, 2);
+    const subLines = wrapText(ctx, spec.subtitle, textWidth, 2);
     for (const line of subLines) {
       ctx.fillText(line, margin, y);
       y += 34;
     }
+  }
+
+  if (showPortrait) {
+    y = Math.max(y, portraitY + portraitSize);
   }
 
   y += 28;

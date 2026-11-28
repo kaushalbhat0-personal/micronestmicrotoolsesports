@@ -3,6 +3,8 @@ import type { PublicPlayerCard } from "@/features/player-profile/domain/director
 import {
   assertNoForbiddenShareFields,
   buildPlayerShareSpec,
+  playerPortraitFallback,
+  sanitizePublicPortraitUrl,
   toPlayerShareInput,
 } from "./player-card-model";
 
@@ -60,5 +62,32 @@ describe("player share model", () => {
     expect(assertNoForbiddenShareFields({ game_user_id: "x" })).toBe(false);
     expect(assertNoForbiddenShareFields({ email: "a@b.c" })).toBe(false);
     expect(assertNoForbiddenShareFields({ display_name: "Nova", profileUrl: "/x" })).toBe(true);
+  });
+
+  it("maps public avatar_url into ShareCardSpec portrait fields", () => {
+    const url = "https://cdn.example/public-avatars/u/avatar.png";
+    const input = toPlayerShareInput({ ...card, avatar_url: url }, "https://example.test/players/nova")!;
+    const spec = buildPlayerShareSpec(input);
+    expect(spec.portraitUrl).toBe(url);
+    expect(spec.portraitFallback).toBe("NO");
+    expect(spec.destinationLabel).toContain("players/nova");
+    expect(spec.disclaimer.toLowerCase()).toContain("does not require ownership review");
+  });
+
+  it("uses monogram fallback when avatar_url is null", () => {
+    const input = toPlayerShareInput(card, "https://example.test/players/nova")!;
+    const spec = buildPlayerShareSpec(input);
+    expect(spec.portraitUrl).toBeNull();
+    expect(spec.portraitFallback).toBe("NO");
+    expect(playerPortraitFallback("FRAGIX Avatar QA")).toBe("FR");
+  });
+
+  it("drops signed or non-http portrait URLs", () => {
+    expect(sanitizePublicPortraitUrl("https://cdn.example/a.png?token=abc")).toBeNull();
+    expect(sanitizePublicPortraitUrl("data:image/png;base64,xxx")).toBeNull();
+    expect(sanitizePublicPortraitUrl("uid/avatar.png")).toBeNull();
+    expect(sanitizePublicPortraitUrl("https://cdn.example/a.png")).toBe(
+      "https://cdn.example/a.png",
+    );
   });
 });

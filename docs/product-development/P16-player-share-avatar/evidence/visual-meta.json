@@ -1,0 +1,17 @@
+{
+  "withAvatar": {
+    "path": "D:\\Projects\\MicroNest MicroTools - Esports\\docs\\product-development\\P16-player-share-avatar\\evidence\\player-card-with-avatar.png",
+    "width": 1080,
+    "height": 1080,
+    "bytes": 121357,
+    "portraitEnergy": 1344068
+  },
+  "noAvatar": {
+    "path": "D:\\Projects\\MicroNest MicroTools - Esports\\docs\\product-development\\P16-player-share-avatar\\evidence\\player-card-no-avatar.png",
+    "width": 1080,
+    "height": 1080,
+    "bytes": 117305,
+    "portraitEnergy": 538304
+  },
+  "portraitRegionDiffers": true
+}

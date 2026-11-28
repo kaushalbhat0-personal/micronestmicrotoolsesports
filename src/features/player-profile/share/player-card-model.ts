@@ -94,6 +94,37 @@ export function assertNoForbiddenShareFields(payload: Record<string, unknown>): 
   return true;
 }
 
+/** Two-letter monogram for portrait fallback (matches public PlayerAvatar). */
+export function playerPortraitFallback(displayName: string): string {
+  const initials = displayName.trim().slice(0, 2).toUpperCase();
+  return initials === "" ? "?" : initials;
+}
+
+/**
+ * Only allow public http(s) avatar URLs into the share spec.
+ * Relative paths, signed URLs, and non-http schemes are dropped (monogram fallback).
+ */
+export function sanitizePublicPortraitUrl(url: string | null): string | null {
+  if (url === null || url.trim() === "") {
+    return null;
+  }
+  try {
+    const parsed = new URL(url);
+    if (parsed.protocol !== "https:" && parsed.protocol !== "http:") {
+      return null;
+    }
+    if (parsed.searchParams.has("token") || parsed.searchParams.has("t")) {
+      return null;
+    }
+    if (url.includes("token=") || url.includes("?t=")) {
+      return null;
+    }
+    return url;
+  } catch {
+    return null;
+  }
+}
+
 export function buildPlayerShareSpec(
   input: PlayerShareInput,
   options?: { ownershipReviewed?: boolean | undefined },
@@ -133,5 +164,7 @@ export function buildPlayerShareSpec(
       : "FRAGIX player identity card. Sharing does not require ownership review. Not official BGMI endorsement.",
     destinationLabel: input.profileUrl.replace(/^https?:\/\//, ""),
     filenameBase: `player-${input.handle}`,
+    portraitUrl: sanitizePublicPortraitUrl(input.avatar_url),
+    portraitFallback: playerPortraitFallback(input.display_name),
   };
 }
