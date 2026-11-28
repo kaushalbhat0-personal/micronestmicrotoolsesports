@@ -1,0 +1,156 @@
+[
+  {
+    "route": "public",
+    "viewport": "1440x900",
+    "band": "desktop",
+    "file": "desktop\\public-1440x900.png",
+    "status": "ok",
+    "overflow": false,
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "offenders": []
+  },
+  {
+    "route": "public",
+    "viewport": "1024x768",
+    "band": "desktop",
+    "file": "desktop\\public-1024x768.png",
+    "status": "ok",
+    "overflow": false,
+    "scrollWidth": 1024,
+    "clientWidth": 1024,
+    "offenders": []
+  },
+  {
+    "route": "public",
+    "viewport": "768x1024",
+    "band": "tablet",
+    "file": "tablet\\public-768x1024.png",
+    "status": "ok",
+    "overflow": false,
+    "scrollWidth": 768,
+    "clientWidth": 768,
+    "offenders": []
+  },
+  {
+    "route": "public",
+    "viewport": "430x932",
+    "band": "mobile",
+    "file": "mobile\\public-430x932.png",
+    "status": "ok",
+    "overflow": false,
+    "scrollWidth": 430,
+    "clientWidth": 430,
+    "offenders": []
+  },
+  {
+    "route": "public",
+    "viewport": "390x844",
+    "band": "mobile",
+    "file": "mobile\\public-390x844.png",
+    "status": "ok",
+    "overflow": false,
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "offenders": []
+  },
+  {
+    "route": "public",
+    "viewport": "375x812",
+    "band": "mobile",
+    "file": "mobile\\public-375x812.png",
+    "status": "ok",
+    "overflow": false,
+    "scrollWidth": 375,
+    "clientWidth": 375,
+    "offenders": []
+  },
+  {
+    "route": "public",
+    "viewport": "320x720",
+    "band": "mobile",
+    "file": "mobile\\public-320x720.png",
+    "status": "ok",
+    "overflow": false,
+    "scrollWidth": 320,
+    "clientWidth": 320,
+    "offenders": []
+  },
+  {
+    "route": "studio",
+    "viewport": "1440x900",
+    "band": "desktop",
+    "file": "desktop\\studio-1440x900.png",
+    "status": "ok",
+    "overflow": false,
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "offenders": []
+  },
+  {
+    "route": "studio",
+    "viewport": "1024x768",
+    "band": "desktop",
+    "file": "desktop\\studio-1024x768.png",
+    "status": "ok",
+    "overflow": false,
+    "scrollWidth": 1024,
+    "clientWidth": 1024,
+    "offenders": []
+  },
+  {
+    "route": "studio",
+    "viewport": "768x1024",
+    "band": "tablet",
+    "file": "tablet\\studio-768x1024.png",
+    "status": "ok",
+    "overflow": false,
+    "scrollWidth": 768,
+    "clientWidth": 768,
+    "offenders": []
+  },
+  {
+    "route": "studio",
+    "viewport": "430x932",
+    "band": "mobile",
+    "file": "mobile\\studio-430x932.png",
+    "status": "ok",
+    "overflow": false,
+    "scrollWidth": 430,
+    "clientWidth": 430,
+    "offenders": []
+  },
+  {
+    "route": "studio",
+    "viewport": "390x844",
+    "band": "mobile",
+    "file": "mobile\\studio-390x844.png",
+    "status": "ok",
+    "overflow": false,
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "offenders": []
+  },
+  {
+    "route": "studio",
+    "viewport": "375x812",
+    "band": "mobile",
+    "file": "mobile\\studio-375x812.png",
+    "status": "ok",
+    "overflow": false,
+    "scrollWidth": 375,
+    "clientWidth": 375,
+    "offenders": []
+  },
+  {
+    "route": "studio",
+    "viewport": "320x720",
+    "band": "mobile",
+    "file": "mobile\\studio-320x720.png",
+    "status": "ok",
+    "overflow": false,
+    "scrollWidth": 320,
+    "clientWidth": 320,
+    "offenders": []
+  }
+]

@@ -182,7 +182,7 @@ export default async function ProfileSettingsPage() {
         });
 
   return (
-    <div className="identity-studio min-h-[70vh] bg-arena-950 text-paper">
+    <div className="identity-studio min-h-[70vh] min-w-0 overflow-x-clip bg-arena-950 text-paper">
       <div className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 lg:py-10">
         <IdentityHeader
           displayName={profile.display_name}
@@ -193,7 +193,8 @@ export default async function ProfileSettingsPage() {
           missing={completeness.missing}
         />
 
-        <div className="mt-4 lg:hidden">
+        {/* Mobile only: collapsible preview. Tablet+ uses the side column. */}
+        <div className="mt-4 md:hidden">
           <LiveCardPreview
             input={shareInput}
             ownershipReviewed={ownershipReviewedBadge}
@@ -205,8 +206,12 @@ export default async function ProfileSettingsPage() {
           <StudioSectionNav />
         </div>
 
-        <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1.55fr)_minmax(18rem,0.9fr)] lg:items-start">
-          <div className="space-y-6">
+        {/*
+          Tablet (md): deliberate two-column without sticky.
+          Desktop (lg+ tall): sticky preview via .studio-preview-dock.
+        */}
+        <div className="mt-6 grid gap-6 md:grid-cols-[minmax(0,1.45fr)_minmax(15rem,0.9fr)] md:items-start lg:grid-cols-[minmax(0,1.55fr)_minmax(18rem,0.9fr)]">
+          <div className="min-w-0 space-y-6">
             <ProfileDetailsSection
               displayName={profile.display_name}
               bio={profile.bio}
@@ -268,7 +273,7 @@ export default async function ProfileSettingsPage() {
             </div>
           </div>
 
-          <div className="hidden lg:block">
+          <div className="hidden min-w-0 md:block">
             <LiveCardPreview
               input={shareInput}
               ownershipReviewed={ownershipReviewedBadge}

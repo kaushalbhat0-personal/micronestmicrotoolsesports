@@ -283,8 +283,13 @@ test("P15-M1-V Share Kit visual & functional acceptance", async ({ browser }) =>
     }
     expect(shareReady).toBe(true);
     await expect(page.getByRole("heading", { name: /Share card/i })).toBeVisible();
+    // Share panel honesty copy (body prose and/or buildPlayerShareSpec disclaimer).
     await expect(
-      page.getByText(/not a verification|Discoverable player|Self-reported player profile/i).first(),
+      page
+        .getByText(
+          /ownership review is not required|does not require ownership review|ownership evidence reviewed|Not official BGMI/i,
+        )
+        .first(),
     ).toBeVisible();
     const [playerDl] = await Promise.all([
       page.waitForEvent("download"),

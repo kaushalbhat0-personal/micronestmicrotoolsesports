@@ -57,14 +57,14 @@ export function IdentityHeader({
             <p className="text-[11px] font-medium tracking-[0.16em] text-accent-300 uppercase">
               Identity studio
             </p>
-            <h1 className="font-display mt-1 text-3xl font-bold tracking-tight text-paper uppercase sm:text-4xl lg:text-5xl">
+            <h1 className="font-display mt-1 text-[clamp(1.75rem,5vw,3rem)] font-bold tracking-tight text-paper uppercase">
               Your player identity
             </h1>
             <p className={`mt-2 max-w-xl ${studioMuted}`}>
               Build your identity. Make your presence known.
             </p>
-            <p className="mt-3 truncate text-lg font-semibold text-paper">{displayName}</p>
-            <p className="truncate text-sm text-slate-light">
+            <p className="mt-3 text-lg font-semibold break-words text-paper">{displayName}</p>
+            <p className="text-sm break-words text-slate-light">
               @{handle}
               {countryCode ? (
                 <>

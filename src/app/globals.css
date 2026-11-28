@@ -112,3 +112,14 @@ main:focus {
     scroll-behavior: auto !important;
   }
 }
+
+/*
+ * P19: Studio live preview docks sticky only when desktop width AND enough
+ * vertical room exist. Short landscape / short desktop viewports scroll normally.
+ */
+@media (min-width: 1024px) and (min-height: 720px) {
+  .studio-preview-dock {
+    position: sticky;
+    top: 1.5rem;
+  }
+}

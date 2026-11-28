@@ -84,26 +84,28 @@ export default async function PlayerProfilePage({ params }: { params: Promise<Ha
     () => null,
   );
   return (
-    <div className="mx-auto w-full max-w-5xl px-4 py-10 sm:px-6">
-      <p className="mb-6 text-sm">
-        <Link
-          href="/players"
-          className="rounded text-slate-600 underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900"
-        >
-          ← Back to player directory
-        </Link>
-      </p>
-      <div className="flex flex-col gap-8">
-        <ProfileSections
-          card={card}
-          ownershipReviewed={ownership?.ownership_reviewed === true}
-          ownershipLabel={ownership?.status_label ?? null}
-        />
-        <PlayerShareCard
-          card={card}
-          profileUrl={profileUrl}
-          ownershipReviewed={ownership?.ownership_reviewed === true}
-        />
+    <div className="min-w-0 overflow-x-clip bg-arena-950 text-paper">
+      <div className="mx-auto w-full max-w-5xl px-4 py-8 sm:px-6 sm:py-10">
+        <p className="mb-6 text-sm">
+          <Link
+            href="/players"
+            className="rounded text-slate-light underline-offset-2 hover:text-paper hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paper"
+          >
+            ← Back to player directory
+          </Link>
+        </p>
+        <div className="flex min-w-0 flex-col gap-6 sm:gap-8">
+          <ProfileSections
+            card={card}
+            ownershipReviewed={ownership?.ownership_reviewed === true}
+            ownershipLabel={ownership?.status_label ?? null}
+          />
+          <PlayerShareCard
+            card={card}
+            profileUrl={profileUrl}
+            ownershipReviewed={ownership?.ownership_reviewed === true}
+          />
+        </div>
       </div>
     </div>
   );

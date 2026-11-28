@@ -59,7 +59,7 @@ export function DiscoverabilitySection({
         consent off at any time.
       </p>
 
-      <ul className="mt-5 grid gap-2 sm:grid-cols-3" aria-label="Discovery eligibility">
+      <ul className="mt-5 grid gap-2 min-[420px]:grid-cols-2 lg:grid-cols-3" aria-label="Discovery eligibility">
         <li className="rounded-[4px] border border-arena-line bg-arena-800 px-3 py-3 text-sm">
           <p className="text-[11px] tracking-wide text-slate-light uppercase">Profile</p>
           <p className={`mt-1 font-semibold ${profileComplete ? "text-success" : "text-warning"}`}>
