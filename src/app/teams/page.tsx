@@ -1,5 +1,10 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import {
+  DirectoryHero,
+  DirectoryPageShell,
+  InvalidFiltersBanner,
+} from "@/components/shared/directory-shell";
 import { TeamFilters } from "./_components/team-filters";
 import { TeamResults } from "./_components/team-results";
 import { TeamsResultsSkeleton } from "./_components/results-skeleton";
@@ -30,29 +35,22 @@ export default async function TeamsPage({
 }) {
   const parsed = parseTeamsQuery(await searchParams);
   return (
-    <div className="mx-auto w-full max-w-5xl px-4 py-10 sm:px-6">
-      <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">Team directory</h1>
-      <p className="mt-3 max-w-2xl text-base text-slate-600">
-        Discover public teams. Only teams that chose to be discoverable appear here.
-      </p>
+    <DirectoryPageShell>
+      <DirectoryHero
+        eyebrow="Team registry"
+        title="Team directory"
+        lede="Discover public teams. Only teams that chose to be discoverable appear here."
+      />
 
       <div className="mt-6">
         <TeamFilters filters={parsed.filters} />
       </div>
 
-      {parsed.invalid.length > 0 ? (
-        <p
-          role="status"
-          className="mt-4 rounded-md border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900"
-        >
-          Some filters were invalid ({parsed.invalid.join(", ")}) and were ignored. Showing results
-          for the remaining filters.
-        </p>
-      ) : null}
+      <InvalidFiltersBanner invalid={parsed.invalid} />
 
       <Suspense fallback={<TeamsResultsSkeleton />}>
         <TeamResults parsed={parsed} />
       </Suspense>
-    </div>
+    </DirectoryPageShell>
   );
 }

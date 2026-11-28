@@ -12,7 +12,8 @@ export function ClosingCTA({
 }) {
   return (
     <div className="bg-paper text-ink-900 w-full">
-      <div className="mx-auto w-full max-w-3xl px-4 py-14 text-center sm:px-6 sm:py-20">
+      <div className="mx-auto w-full max-w-6xl px-4 py-12 text-center sm:px-6 sm:py-16 lg:py-20">
+        <div className="mx-auto max-w-3xl">
         <p
           aria-hidden="true"
           className="font-display text-accent-600 text-sm font-extrabold tracking-[0.2em] uppercase"
@@ -32,6 +33,7 @@ export function ClosingCTA({
         <p className="text-slate-mid mt-6 text-xs tracking-wide uppercase">
           Strict opt-in basis — no commercial sale of player telemetry
         </p>
+        </div>
       </div>
     </div>
   );

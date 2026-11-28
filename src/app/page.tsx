@@ -25,20 +25,19 @@ export const metadata: Metadata = {
   },
 };
 
-// Stitch-approved homepage: fully static server-component composition.
-// No data fetching (marketing layer never touches Supabase), no signup CTA,
-// no fabricated listings. Every CTA links to a real application route;
-// tournament/editorial sections render intentional empty states with
-// explicitly labelled illustrative specimens.
+// Competitive Arena homepage: fully static server-component composition.
+// No data fetching (marketing layer never touches Supabase), no fabricated
+// listings. Signup CTAs are intentional. Every other CTA links to a real
+// application route; tournament/editorial sections use labelled specimens.
 export default function HomePage() {
   return (
-    <>
+    <div className="marketing-sharp">
       <ArenaHero />
       <AudiencePathways />
       <TournamentShowcase />
       <EditorialGuides />
       <ToolsShowcase />
       <ClosingCTA />
-    </>
+    </div>
   );
 }

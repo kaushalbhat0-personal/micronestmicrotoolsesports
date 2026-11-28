@@ -42,6 +42,14 @@ const pathways: Array<Pathway> = [
   },
   {
     seed: "04",
+    name: "Organizers",
+    tag: "Tournament hosts",
+    copy: "Self-declared organizers who publish community circuits and cups. Review status is shown honestly when present.",
+    href: "/organizers",
+    action: "Browse organizers",
+  },
+  {
+    seed: "05",
     name: "Brands",
     tag: "Ecosystem partners",
     copy: "Endemic hardware makers, foundations, and community partners connecting with grassroots circuits and creators.",

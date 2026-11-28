@@ -38,7 +38,7 @@ export function MarketingCTA({
     <Link
       href={href}
       className={cn(
-        "inline-flex min-h-[44px] w-full items-center justify-center rounded-none px-6 text-sm font-bold tracking-wide uppercase",
+        "inline-flex min-h-[44px] w-full items-center justify-center rounded-none px-6 text-sm font-bold tracking-wide uppercase sm:w-auto",
         "focus-visible:outline-2 focus-visible:outline-offset-2",
         variantClass[variant],
         className

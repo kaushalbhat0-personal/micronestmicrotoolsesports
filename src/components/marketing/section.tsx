@@ -63,7 +63,7 @@ export function MarketingSection({
       aria-labelledby={titleId}
       className={cn("w-full", toneClass[tone])}
     >
-      <div className="mx-auto w-full max-w-5xl px-4 py-14 sm:px-6 sm:py-20">
+      <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:py-20">
         <SectionEyebrow tone={tone}>{eyebrow}</SectionEyebrow>
         <h2
           id={titleId}

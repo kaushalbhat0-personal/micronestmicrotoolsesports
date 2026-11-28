@@ -8,7 +8,7 @@ import { safeNextPath } from "@/lib/auth/redirect";
 import { validateEmail, validatePassword } from "@/lib/auth/validation";
 
 const inputClass =
-  "rounded-none border border-slate-300 bg-white px-3 py-2 text-sm text-ink-900 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent-600";
+  "w-full min-w-0 rounded-none border border-slate-300 bg-white px-3 py-2 text-sm text-ink-900 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent-600";
 const labelClass = "text-sm font-medium";
 
 export function LoginForm() {
@@ -84,7 +84,7 @@ export function LoginForm() {
             Forgot password?
           </Link>
         </div>
-        <div className="flex gap-2">
+        <div className="flex min-w-0 gap-2">
           <input
             id="login-password"
             name="password"
@@ -99,7 +99,7 @@ export function LoginForm() {
             onClick={() => setShowPassword((v) => !v)}
             aria-pressed={showPassword}
             aria-label={showPassword ? "Hide password" : "Show password"}
-            className="hover:bg-steel-100 focus-visible:outline-accent-600 inline-flex min-h-[44px] min-w-[44px] items-center justify-center border border-slate-300 px-3 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2"
+            className="hover:bg-steel-100 focus-visible:outline-accent-600 inline-flex min-h-[44px] shrink-0 items-center justify-center border border-slate-300 px-3 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2"
           >
             {showPassword ? "Hide" : "Show"}
           </button>
@@ -113,7 +113,7 @@ export function LoginForm() {
       <button
         type="submit"
         disabled={pending}
-        className="bg-accent-600 hover:bg-accent-700 focus-visible:outline-accent-600 inline-flex min-h-[44px] items-center justify-center px-4 py-2 text-sm font-bold tracking-wide text-white uppercase focus-visible:outline-2 focus-visible:outline-offset-2 disabled:opacity-60"
+        className="bg-accent-600 hover:bg-accent-700 focus-visible:outline-accent-600 inline-flex min-h-[44px] w-full items-center justify-center px-4 py-2 text-sm font-bold tracking-wide text-white uppercase focus-visible:outline-2 focus-visible:outline-offset-2 disabled:opacity-60"
       >
         {pending ? "Signing in…" : "Sign in"}
       </button>

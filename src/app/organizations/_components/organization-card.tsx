@@ -47,7 +47,7 @@ export function TrustBadge({ state }: { state: PublicOrganizationCard["trust_sta
 export function OrganizationCard({ card }: { card: PublicOrganizationCard }) {
   const headingId = `org-${card.slug}-name`;
   return (
-    <article aria-labelledby={headingId} className="flex gap-4 rounded-lg border border-slate-200 bg-white p-4">
+    <article aria-labelledby={headingId} className="flex gap-4 border border-slate-deep/15 bg-paper p-4">
       <OrganizationAvatar name={card.name} />
       <div className="min-w-0 flex-1">
         <h3 id={headingId} className="truncate text-base font-semibold">

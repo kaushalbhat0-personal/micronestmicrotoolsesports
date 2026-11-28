@@ -1,9 +1,18 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import {
+  DirectoryHero,
+  DirectoryPageShell,
+  InvalidFiltersBanner,
+} from "@/components/shared/directory-shell";
 import { OrganizationFiltersForm } from "./_components/organization-filters";
 import { OrganizationResults } from "./_components/organization-results";
 import { OrganizationsResultsSkeleton } from "./_components/results-skeleton";
-import { buildOrganizationsCanonicalUrl, buildOrganizationsMetadata, parseOrganizationsQuery } from "./_lib/query";
+import {
+  buildOrganizationsCanonicalUrl,
+  buildOrganizationsMetadata,
+  parseOrganizationsQuery,
+} from "./_lib/query";
 
 const directoryCopy = buildOrganizationsMetadata();
 
@@ -27,30 +36,22 @@ export default async function OrganizationsPage({
 }) {
   const parsed = parseOrganizationsQuery(await searchParams);
   return (
-    <div className="mx-auto w-full max-w-5xl px-4 py-10 sm:px-6">
-      <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">Organization directory</h1>
-      <p className="mt-3 max-w-2xl text-base text-slate-600">
-        Discover public organizations. Teams stay independently discoverable whether or not they
-        are associated with an organization.
-      </p>
+    <DirectoryPageShell>
+      <DirectoryHero
+        eyebrow="Organizations"
+        title="Organization directory"
+        lede="Discover public organizations. Teams stay independently discoverable whether or not they are associated with an organization."
+      />
 
       <div className="mt-6">
         <OrganizationFiltersForm filters={parsed.filters} />
       </div>
 
-      {parsed.invalid.length > 0 ? (
-        <p
-          role="status"
-          className="mt-4 rounded-md border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900"
-        >
-          Some filters were invalid ({parsed.invalid.join(", ")}) and were ignored. Showing results
-          for the remaining filters.
-        </p>
-      ) : null}
+      <InvalidFiltersBanner invalid={parsed.invalid} />
 
       <Suspense fallback={<OrganizationsResultsSkeleton />}>
         <OrganizationResults parsed={parsed} />
       </Suspense>
-    </div>
+    </DirectoryPageShell>
   );
 }

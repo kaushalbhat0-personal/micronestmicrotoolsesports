@@ -123,3 +123,36 @@ main:focus {
     top: 1.5rem;
   }
 }
+
+/*
+ * P21: Shared layout rhythm for public discovery and marketing.
+ * Prefer these utilities over inventing per-route container widths.
+ */
+.fragix-content {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 72rem; /* max-w-6xl */
+  padding-inline: 1rem;
+}
+
+@media (min-width: 640px) {
+  .fragix-content {
+    padding-inline: 1.5rem;
+  }
+}
+
+.fragix-section-y {
+  padding-block: 3rem;
+}
+
+@media (min-width: 640px) {
+  .fragix-section-y {
+    padding-block: 4rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .fragix-section-y {
+    padding-block: 5rem;
+  }
+}

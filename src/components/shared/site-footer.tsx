@@ -28,7 +28,7 @@ const footerLinks = [
 export function SiteFooter() {
   return (
     <footer className="bg-arena-950 w-full text-white">
-      <div className="mx-auto w-full max-w-5xl px-4 py-12 sm:px-6">
+      <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6">
         <div className="grid gap-8 md:grid-cols-[1.2fr_1fr]">
           <div className="min-w-0">
             <p className="font-display text-lg font-extrabold tracking-tight uppercase">

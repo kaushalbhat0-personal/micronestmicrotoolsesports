@@ -53,7 +53,13 @@ async function WorkspaceList() {
 export default function WorkspaceTeamsPage() {
   return (
     <div className="mx-auto w-full max-w-3xl px-4 py-10 sm:px-6">
-      <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">Team workspace</h1>
+      <p className="flex items-center gap-2 text-xs font-bold tracking-[0.18em] text-accent-600 uppercase">
+        <span aria-hidden="true" className="inline-block h-3 w-1 bg-accent-600" />
+        Workspace
+      </p>
+      <h1 className="font-display mt-2 text-2xl font-extrabold tracking-tight uppercase sm:text-3xl">
+        Team workspace
+      </h1>
       <p className="mt-3 text-sm text-slate-600">
         Teams you own or captain, with your management basis for each. Members see a read-only
         view.

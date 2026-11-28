@@ -19,15 +19,13 @@ const dossierRows: Array<{ field: string; value: string }> = [
 const trustMarkers: Array<string> = [
   "Share identity immediately",
   "Ownership review for registry",
-  "Community opt-in directory",
-  "Circuits & cups",
-  "Zero-telemetry local utilities",
+  "Opt-in discovery directories",
 ];
 
 export function ArenaHero() {
   return (
     <div className="bg-arena-950 w-full text-white">
-      <div className="mx-auto grid w-full max-w-5xl gap-10 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-12">
+      <div className="mx-auto grid w-full max-w-6xl gap-10 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-12 lg:py-20">
         <div className="min-w-0">
           <p className="text-accent-300 flex items-center gap-2 text-xs font-bold tracking-[0.18em] uppercase">
             <span aria-hidden="true" className="bg-accent-600 inline-block h-3 w-1" />

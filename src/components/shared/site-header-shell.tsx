@@ -86,7 +86,7 @@ export function SiteHeaderShell({ signedIn }: { signedIn: boolean }) {
     <header className="bg-arena-950 sticky top-0 z-40 border-b border-white/10 text-white">
       {/* Crimson keyline: Competitive Arena signature, decorative only. */}
       <div aria-hidden="true" className="bg-accent-600 h-0.5 w-full" />
-      <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
+      <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-6">
         <BrandMark />
 
         {/* Center: grouped primary navigation (desktop). */}

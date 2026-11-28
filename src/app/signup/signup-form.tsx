@@ -16,7 +16,7 @@ import {
 } from "@/lib/auth/validation";
 
 const inputClass =
-  "rounded-none border border-slate-300 bg-white px-3 py-2 text-sm text-ink-900 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent-600";
+  "w-full min-w-0 rounded-none border border-slate-300 bg-white px-3 py-2 text-sm text-ink-900 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent-600";
 const labelClass = "text-sm font-medium";
 
 export function SignupForm() {

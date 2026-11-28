@@ -28,7 +28,7 @@ export function BrandAvatar({ name }: { name: string }) {
 export function BrandCard({ card }: { card: PublicBrandCard }) {
   const headingId = `brand-${card.slug}-name`;
   return (
-    <article aria-labelledby={headingId} className="flex gap-4 rounded-lg border border-slate-200 bg-white p-4">
+    <article aria-labelledby={headingId} className="flex gap-4 border border-slate-deep/15 bg-paper p-4">
       <BrandAvatar name={card.name} />
       <div className="min-w-0 flex-1">
         <h3 id={headingId} className="truncate text-base font-semibold">

@@ -1,5 +1,10 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import {
+  DirectoryHero,
+  DirectoryPageShell,
+  InvalidFiltersBanner,
+} from "@/components/shared/directory-shell";
 import { OrganizerFiltersForm } from "./_components/organizer-filters";
 import { OrganizerResults } from "./_components/organizer-results";
 import { OrganizersResultsSkeleton } from "./_components/results-skeleton";
@@ -31,39 +36,22 @@ export default async function OrganizersPage({
 }) {
   const parsed = parseOrganizersQuery(await searchParams);
   return (
-    <div className="mx-auto w-full max-w-5xl px-4 py-10 sm:px-6">
-      <div className="bg-arena-950 overflow-hidden rounded-lg text-white">
-        <div className="border-accent-600 border-b-2 px-4 py-8 sm:px-6">
-          <p className="text-accent-300 text-xs font-bold tracking-[0.18em] uppercase">
-            Organizers
-          </p>
-          <h1 className="font-display mt-2 text-3xl font-extrabold tracking-tight uppercase sm:text-4xl">
-            Organizers
-          </h1>
-          <p className="mt-2 max-w-2xl text-sm text-slate-300">
-            Discover who runs FRAGIX-listed tournaments. Organizer identities are self-declared until
-            FRAGIX review confirms them.
-          </p>
-        </div>
-      </div>
+    <DirectoryPageShell>
+      <DirectoryHero
+        eyebrow="Organizers"
+        title="Organizers"
+        lede="Discover who runs FRAGIX-listed tournaments. Organizer identities are self-declared until FRAGIX review confirms them."
+      />
 
       <div className="mt-6">
         <OrganizerFiltersForm filters={parsed.filters} />
       </div>
 
-      {parsed.invalid.length > 0 ? (
-        <p
-          role="status"
-          className="mt-4 rounded-md border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900"
-        >
-          Some filters were invalid ({parsed.invalid.join(", ")}) and were ignored. Showing results
-          for the remaining filters.
-        </p>
-      ) : null}
+      <InvalidFiltersBanner invalid={parsed.invalid} />
 
       <Suspense fallback={<OrganizersResultsSkeleton />}>
         <OrganizerResults parsed={parsed} />
       </Suspense>
-    </div>
+    </DirectoryPageShell>
   );
 }

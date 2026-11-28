@@ -1,0 +1,558 @@
+{
+  "base": "http://127.0.0.1:3021",
+  "checkedAt": "2026-11-28T20:43:40.688Z",
+  "routes": [
+    {
+      "route": "/",
+      "widths": [
+        {
+          "width": 320,
+          "status": 200,
+          "scrollWidth": 320,
+          "clientWidth": 320,
+          "overflow": false,
+          "shot": "home-320.png"
+        },
+        {
+          "width": 375,
+          "status": 200,
+          "scrollWidth": 375,
+          "clientWidth": 375,
+          "overflow": false,
+          "shot": "home-375.png"
+        },
+        {
+          "width": 390,
+          "status": 200,
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "overflow": false,
+          "shot": "home-390.png"
+        },
+        {
+          "width": 430,
+          "status": 200,
+          "scrollWidth": 430,
+          "clientWidth": 430,
+          "overflow": false,
+          "shot": "home-430.png"
+        },
+        {
+          "width": 768,
+          "status": 200,
+          "scrollWidth": 768,
+          "clientWidth": 768,
+          "overflow": false,
+          "shot": "home-768.png"
+        },
+        {
+          "width": 1024,
+          "status": 200,
+          "scrollWidth": 1024,
+          "clientWidth": 1024,
+          "overflow": false,
+          "shot": "home-1024.png"
+        },
+        {
+          "width": 1280,
+          "status": 200,
+          "scrollWidth": 1280,
+          "clientWidth": 1280,
+          "overflow": false,
+          "shot": "home-1280.png"
+        },
+        {
+          "width": 1440,
+          "status": 200,
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "overflow": false,
+          "shot": "home-1440.png"
+        }
+      ]
+    },
+    {
+      "route": "/players",
+      "widths": [
+        {
+          "width": 320,
+          "status": 200,
+          "scrollWidth": 320,
+          "clientWidth": 320,
+          "overflow": false,
+          "shot": "players-320.png"
+        },
+        {
+          "width": 375,
+          "status": 200,
+          "scrollWidth": 375,
+          "clientWidth": 375,
+          "overflow": false,
+          "shot": "players-375.png"
+        },
+        {
+          "width": 390,
+          "status": 200,
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "overflow": false,
+          "shot": "players-390.png"
+        },
+        {
+          "width": 430,
+          "status": 200,
+          "scrollWidth": 430,
+          "clientWidth": 430,
+          "overflow": false,
+          "shot": "players-430.png"
+        },
+        {
+          "width": 768,
+          "status": 200,
+          "scrollWidth": 768,
+          "clientWidth": 768,
+          "overflow": false,
+          "shot": "players-768.png"
+        },
+        {
+          "width": 1024,
+          "status": 200,
+          "scrollWidth": 1024,
+          "clientWidth": 1024,
+          "overflow": false,
+          "shot": "players-1024.png"
+        },
+        {
+          "width": 1280,
+          "status": 200,
+          "scrollWidth": 1280,
+          "clientWidth": 1280,
+          "overflow": false,
+          "shot": "players-1280.png"
+        },
+        {
+          "width": 1440,
+          "status": 200,
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "overflow": false,
+          "shot": "players-1440.png"
+        }
+      ]
+    },
+    {
+      "route": "/teams",
+      "widths": [
+        {
+          "width": 320,
+          "status": 200,
+          "scrollWidth": 320,
+          "clientWidth": 320,
+          "overflow": false,
+          "shot": "teams-320.png"
+        },
+        {
+          "width": 375,
+          "status": 200,
+          "scrollWidth": 375,
+          "clientWidth": 375,
+          "overflow": false,
+          "shot": "teams-375.png"
+        },
+        {
+          "width": 390,
+          "status": 200,
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "overflow": false,
+          "shot": "teams-390.png"
+        },
+        {
+          "width": 430,
+          "status": 200,
+          "scrollWidth": 430,
+          "clientWidth": 430,
+          "overflow": false,
+          "shot": "teams-430.png"
+        },
+        {
+          "width": 768,
+          "status": 200,
+          "scrollWidth": 768,
+          "clientWidth": 768,
+          "overflow": false,
+          "shot": "teams-768.png"
+        },
+        {
+          "width": 1024,
+          "status": 200,
+          "scrollWidth": 1024,
+          "clientWidth": 1024,
+          "overflow": false,
+          "shot": "teams-1024.png"
+        },
+        {
+          "width": 1280,
+          "status": 200,
+          "scrollWidth": 1280,
+          "clientWidth": 1280,
+          "overflow": false,
+          "shot": "teams-1280.png"
+        },
+        {
+          "width": 1440,
+          "status": 200,
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "overflow": false,
+          "shot": "teams-1440.png"
+        }
+      ]
+    },
+    {
+      "route": "/tournaments",
+      "widths": [
+        {
+          "width": 320,
+          "status": 200,
+          "scrollWidth": 320,
+          "clientWidth": 320,
+          "overflow": false,
+          "shot": "tournaments-320.png"
+        },
+        {
+          "width": 375,
+          "status": 200,
+          "scrollWidth": 375,
+          "clientWidth": 375,
+          "overflow": false,
+          "shot": "tournaments-375.png"
+        },
+        {
+          "width": 390,
+          "status": 200,
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "overflow": false,
+          "shot": "tournaments-390.png"
+        },
+        {
+          "width": 430,
+          "status": 200,
+          "scrollWidth": 430,
+          "clientWidth": 430,
+          "overflow": false,
+          "shot": "tournaments-430.png"
+        },
+        {
+          "width": 768,
+          "status": 200,
+          "scrollWidth": 768,
+          "clientWidth": 768,
+          "overflow": false,
+          "shot": "tournaments-768.png"
+        },
+        {
+          "width": 1024,
+          "status": 200,
+          "scrollWidth": 1024,
+          "clientWidth": 1024,
+          "overflow": false,
+          "shot": "tournaments-1024.png"
+        },
+        {
+          "width": 1280,
+          "status": 200,
+          "scrollWidth": 1280,
+          "clientWidth": 1280,
+          "overflow": false,
+          "shot": "tournaments-1280.png"
+        },
+        {
+          "width": 1440,
+          "status": 200,
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "overflow": false,
+          "shot": "tournaments-1440.png"
+        }
+      ]
+    },
+    {
+      "route": "/news",
+      "widths": [
+        {
+          "width": 320,
+          "status": 200,
+          "scrollWidth": 320,
+          "clientWidth": 320,
+          "overflow": false,
+          "shot": "news-320.png"
+        },
+        {
+          "width": 375,
+          "status": 200,
+          "scrollWidth": 375,
+          "clientWidth": 375,
+          "overflow": false,
+          "shot": "news-375.png"
+        },
+        {
+          "width": 390,
+          "status": 200,
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "overflow": false,
+          "shot": "news-390.png"
+        },
+        {
+          "width": 430,
+          "status": 200,
+          "scrollWidth": 430,
+          "clientWidth": 430,
+          "overflow": false,
+          "shot": "news-430.png"
+        },
+        {
+          "width": 768,
+          "status": 200,
+          "scrollWidth": 768,
+          "clientWidth": 768,
+          "overflow": false,
+          "shot": "news-768.png"
+        },
+        {
+          "width": 1024,
+          "status": 200,
+          "scrollWidth": 1024,
+          "clientWidth": 1024,
+          "overflow": false,
+          "shot": "news-1024.png"
+        },
+        {
+          "width": 1280,
+          "status": 200,
+          "scrollWidth": 1280,
+          "clientWidth": 1280,
+          "overflow": false,
+          "shot": "news-1280.png"
+        },
+        {
+          "width": 1440,
+          "status": 200,
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "overflow": false,
+          "shot": "news-1440.png"
+        }
+      ]
+    },
+    {
+      "route": "/tools",
+      "widths": [
+        {
+          "width": 320,
+          "status": 200,
+          "scrollWidth": 320,
+          "clientWidth": 320,
+          "overflow": false,
+          "shot": "tools-320.png"
+        },
+        {
+          "width": 375,
+          "status": 200,
+          "scrollWidth": 375,
+          "clientWidth": 375,
+          "overflow": false,
+          "shot": "tools-375.png"
+        },
+        {
+          "width": 390,
+          "status": 200,
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "overflow": false,
+          "shot": "tools-390.png"
+        },
+        {
+          "width": 430,
+          "status": 200,
+          "scrollWidth": 430,
+          "clientWidth": 430,
+          "overflow": false,
+          "shot": "tools-430.png"
+        },
+        {
+          "width": 768,
+          "status": 200,
+          "scrollWidth": 768,
+          "clientWidth": 768,
+          "overflow": false,
+          "shot": "tools-768.png"
+        },
+        {
+          "width": 1024,
+          "status": 200,
+          "scrollWidth": 1024,
+          "clientWidth": 1024,
+          "overflow": false,
+          "shot": "tools-1024.png"
+        },
+        {
+          "width": 1280,
+          "status": 200,
+          "scrollWidth": 1280,
+          "clientWidth": 1280,
+          "overflow": false,
+          "shot": "tools-1280.png"
+        },
+        {
+          "width": 1440,
+          "status": 200,
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "overflow": false,
+          "shot": "tools-1440.png"
+        }
+      ]
+    },
+    {
+      "route": "/login",
+      "widths": [
+        {
+          "width": 320,
+          "status": 200,
+          "scrollWidth": 323,
+          "clientWidth": 320,
+          "overflow": true,
+          "shot": "login-320.png"
+        },
+        {
+          "width": 375,
+          "status": 200,
+          "scrollWidth": 375,
+          "clientWidth": 375,
+          "overflow": false,
+          "shot": "login-375.png"
+        },
+        {
+          "width": 390,
+          "status": 200,
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "overflow": false,
+          "shot": "login-390.png"
+        },
+        {
+          "width": 430,
+          "status": 200,
+          "scrollWidth": 430,
+          "clientWidth": 430,
+          "overflow": false,
+          "shot": "login-430.png"
+        },
+        {
+          "width": 768,
+          "status": 200,
+          "scrollWidth": 768,
+          "clientWidth": 768,
+          "overflow": false,
+          "shot": "login-768.png"
+        },
+        {
+          "width": 1024,
+          "status": 200,
+          "scrollWidth": 1024,
+          "clientWidth": 1024,
+          "overflow": false,
+          "shot": "login-1024.png"
+        },
+        {
+          "width": 1280,
+          "status": 200,
+          "scrollWidth": 1280,
+          "clientWidth": 1280,
+          "overflow": false,
+          "shot": "login-1280.png"
+        },
+        {
+          "width": 1440,
+          "status": 200,
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "overflow": false,
+          "shot": "login-1440.png"
+        }
+      ]
+    },
+    {
+      "route": "/about",
+      "widths": [
+        {
+          "width": 320,
+          "status": 200,
+          "scrollWidth": 320,
+          "clientWidth": 320,
+          "overflow": false,
+          "shot": "about-320.png"
+        },
+        {
+          "width": 375,
+          "status": 200,
+          "scrollWidth": 375,
+          "clientWidth": 375,
+          "overflow": false,
+          "shot": "about-375.png"
+        },
+        {
+          "width": 390,
+          "status": 200,
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "overflow": false,
+          "shot": "about-390.png"
+        },
+        {
+          "width": 430,
+          "status": 200,
+          "scrollWidth": 430,
+          "clientWidth": 430,
+          "overflow": false,
+          "shot": "about-430.png"
+        },
+        {
+          "width": 768,
+          "status": 200,
+          "scrollWidth": 768,
+          "clientWidth": 768,
+          "overflow": false,
+          "shot": "about-768.png"
+        },
+        {
+          "width": 1024,
+          "status": 200,
+          "scrollWidth": 1024,
+          "clientWidth": 1024,
+          "overflow": false,
+          "shot": "about-1024.png"
+        },
+        {
+          "width": 1280,
+          "status": 200,
+          "scrollWidth": 1280,
+          "clientWidth": 1280,
+          "overflow": false,
+          "shot": "about-1280.png"
+        },
+        {
+          "width": 1440,
+          "status": 200,
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "overflow": false,
+          "shot": "about-1440.png"
+        }
+      ]
+    }
+  ]
+}

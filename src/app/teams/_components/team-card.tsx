@@ -21,7 +21,7 @@ export function TeamAvatar({ name }: { name: string }) {
   return (
     <span
       aria-hidden="true"
-      className="flex h-16 w-16 shrink-0 items-center justify-center rounded-lg bg-slate-900 text-2xl font-bold text-white"
+      className="flex h-16 w-16 shrink-0 items-center justify-center bg-arena-950 text-2xl font-bold text-white"
     >
       {initial}
     </span>
@@ -31,7 +31,7 @@ export function TeamAvatar({ name }: { name: string }) {
 export function TeamCard({ card }: { card: PublicTeamCard }) {
   const headingId = `team-${card.slug}-name`;
   return (
-    <article aria-labelledby={headingId} className="flex gap-4 rounded-lg border border-slate-200 bg-white p-4">
+    <article aria-labelledby={headingId} className="flex gap-4 border border-slate-deep/15 bg-paper p-4">
       <TeamAvatar name={card.name} />
       <div className="min-w-0 flex-1">
         <h3 id={headingId} className="truncate text-base font-semibold">

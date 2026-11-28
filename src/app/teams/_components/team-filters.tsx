@@ -20,7 +20,7 @@ export function TeamFilters({ filters }: TeamFiltersProps) {
       method="get"
       action="/teams"
       aria-label="Filter teams"
-      className="grid gap-3 rounded-lg border border-slate-200 bg-white p-4 sm:grid-cols-2 lg:grid-cols-4"
+      className="grid gap-3 border border-slate-deep/15 bg-paper p-4 sm:grid-cols-2 lg:grid-cols-4"
     >
       <div className="flex flex-col gap-1 lg:col-span-2">
         <label htmlFor="team-filter-query" className="text-sm font-medium">

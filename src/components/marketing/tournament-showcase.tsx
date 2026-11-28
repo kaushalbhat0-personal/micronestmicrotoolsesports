@@ -9,7 +9,6 @@
 // link (/tournaments). No dates, prizes, eligibility, or registration URLs
 // are fabricated.
 
-import Link from "next/link";
 import { MarketingCTA } from "./cta-button";
 import { MarketingSection } from "./section";
 
@@ -40,17 +39,6 @@ const specimens: Array<{
       { label: "Organizer", value: "Community host (self-declared)" },
     ],
     note: "Demonstrative scrimmage ladder format showing self-declared host details.",
-  },
-  {
-    title: "Community invitational",
-    kind: "Specimen",
-    rows: [
-      { label: "Game", value: "BGMI (TPP)" },
-      { label: "Region", value: "Regional circuit" },
-      { label: "Eligibility", value: "Open tournament squads" },
-      { label: "Organizer", value: "Independent host (self-declared)" },
-    ],
-    note: "Demonstrative tournament card format. Zero platform escrow.",
   },
 ];
 
@@ -97,15 +85,6 @@ export function TournamentShowcase() {
               ))}
             </dl>
             <p className="mt-3 flex-1 text-xs leading-relaxed text-ink-600">{specimen.note}</p>
-            <Link
-              href="/tournaments"
-              className="mt-4 inline-flex min-h-[44px] items-center text-sm font-bold text-accent-600 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-600"
-            >
-              Browse the live directory
-              <span aria-hidden="true" className="ml-1">
-                →
-              </span>
-            </Link>
           </li>
         ))}
       </ul>

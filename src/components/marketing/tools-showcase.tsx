@@ -28,10 +28,11 @@ export function ToolsShowcase() {
       eyebrow="Workbench suite"
       title="Client-side esports utilities"
       lede="Zero-telemetry, browser-based calculators for players, coaches, and grassroots organizers. No accounts required — everything runs in this browser session."
+      tone="arena"
     >
-      <ul className="grid gap-px overflow-hidden border border-slate-light bg-slate-light lg:grid-cols-3">
+      <ul className="grid gap-px overflow-hidden border border-white/15 bg-white/15 lg:grid-cols-3">
         {tools.map((tool) => (
-          <li key={tool.slug} className="flex flex-col bg-paper p-6">
+          <li key={tool.slug} className="flex flex-col bg-paper p-6 text-ink-900">
             <p className="text-[11px] font-bold tracking-[0.16em] text-ink-600 uppercase">
               {toolTags[tool.slug] ?? "Esports utility"}
             </p>
@@ -60,7 +61,7 @@ export function ToolsShowcase() {
         ))}
       </ul>
       <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
-        <MarketingCTA href="/tools" variant="dark">
+        <MarketingCTA href="/tools" variant="accent">
           Browse all tools
         </MarketingCTA>
       </div>
