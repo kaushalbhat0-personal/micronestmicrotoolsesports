@@ -11,11 +11,18 @@ test("home page renders the arena hero with player and organiser CTAs", async ({
   await expect(
     page.getByRole("link", { name: "Discover tournaments" }).first()
   ).toBeVisible();
-  await expect(page.getByText("DEMO_IGL").first()).toBeVisible();
-  await expect(page.getByText("Illustrative demo").first()).toBeVisible();
+  await expect(page.getByRole("heading", { name: "DEMO_IGL" })).toBeVisible();
+  await expect(page.getByText("DEMO", { exact: true }).first()).toBeVisible();
+  await expect(page.getByRole("button", { name: "Next demo player" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Previous demo player" })).toBeVisible();
   await expect(
     page.getByAltText(/not a real FRAGIX player/i).first()
   ).toBeVisible();
+  await expect(page.getByRole("heading", { name: "DEMO_ASSAULTER" })).toHaveCount(0);
+
+  await page.getByRole("button", { name: "Next demo player" }).click();
+  await expect(page.getByRole("heading", { name: "DEMO_ASSAULTER" })).toBeVisible();
+  await expect(page.getByText("Entry Fragger").first()).toBeVisible();
 });
 
 test("home page links discovery, tournaments, editorial and tools to real routes", async ({

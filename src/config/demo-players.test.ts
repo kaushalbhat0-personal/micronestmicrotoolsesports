@@ -3,11 +3,12 @@ import {
   DEMO_SHOWCASE_PLAYERS,
   SHOWCASE_FORBIDDEN_FIELDS,
   SHOWCASE_PUBLIC_FIELDS,
+  wrapShowcaseIndex,
 } from "./demo-players";
 import { PUBLIC_ORG_BRAND_DISCOVERY_ENABLED, parseSignupIntent, signupNextForIntent } from "./launch";
 
-describe("demo showcase boundary (P22)", () => {
-  it("maps four local demo portraits with illustrative labels", () => {
+describe("demo showcase boundary (P22 / P22.1)", () => {
+  it("maps four local demo portraits with illustrative DEMO labels", () => {
     expect(DEMO_SHOWCASE_PLAYERS).toHaveLength(4);
     expect(DEMO_SHOWCASE_PLAYERS.map((p) => p.handle)).toEqual([
       "DEMO_IGL",
@@ -15,13 +16,24 @@ describe("demo showcase boundary (P22)", () => {
       "DEMO_SNIPER",
       "DEMO_SUPPORT",
     ]);
+    expect(DEMO_SHOWCASE_PLAYERS.map((p) => p.roleLabel)).toEqual([
+      "In-Game Leader",
+      "Entry Fragger",
+      "Long-Range Specialist",
+      "Team Support",
+    ]);
     for (const player of DEMO_SHOWCASE_PLAYERS) {
       expect(player.imageSrc.startsWith("/assets/demo-players/")).toBe(true);
       expect(player.imageSrc.endsWith(".webp")).toBe(true);
-      expect(player.statusLabel.toLowerCase()).toContain("demo");
+      expect(player.statusLabel).toBe("DEMO");
       expect(player.imageAlt.toLowerCase()).toContain("illustrative");
       expect(player.imageAlt.toLowerCase()).toContain("not a real fragix player");
     }
+  });
+
+  it("loops carousel indices for next/previous navigation", () => {
+    expect(wrapShowcaseIndex(3, 1, 4)).toBe(0);
+    expect(wrapShowcaseIndex(0, -1, 4)).toBe(3);
   });
 
   it("forbids private verification fields on the future live-player contract", () => {

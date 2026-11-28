@@ -1,4 +1,4 @@
-// Homepage hero: carbon arena band with four illustrative demo player cards.
+// Homepage hero: carbon arena band with a single-player demo showcase carousel.
 // FRAGIX brand-first composition. Specimens are never real athletes and never
 // scraped data. Static only: CTAs link to real routes.
 

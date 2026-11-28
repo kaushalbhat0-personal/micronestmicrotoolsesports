@@ -138,18 +138,19 @@ describe("Truthful labelling — no fabricated listings or verification claims",
     expect(homeHtml).not.toContain('href="#"');
   });
 
-  it("marks the four demo showcase cards as illustrative, never real players", () => {
+  it("marks the demo showcase carousel as illustrative, never real players", () => {
+    // Initial slide only (single-card carousel) — not a four-up grid.
     expect(homeHtml).toContain("DEMO_IGL");
-    expect(homeHtml).toContain("DEMO_ASSAULTER");
-    expect(homeHtml).toContain("DEMO_SNIPER");
-    expect(homeHtml).toContain("DEMO_SUPPORT");
-    // next/image encodes asset URLs in the optimizer query string.
+    expect(homeHtml).toContain("In-Game Leader");
     expect(homeHtml).toContain("%2Fassets%2Fdemo-players%2Fdemo-igl.webp");
-    expect(homeHtml).toContain("%2Fassets%2Fdemo-players%2Fdemo-assaulter.webp");
-    expect(homeHtml).toContain("%2Fassets%2Fdemo-players%2Fdemo-sniper.webp");
-    expect(homeHtml).toContain("%2Fassets%2Fdemo-players%2Fdemo-support.webp");
     expect(homeHtml).toContain("not a real FRAGIX player");
-    expect(homeHtml).toContain("Illustrative demo");
+    expect(homeHtml).toContain('aria-roledescription="carousel"');
+    expect(homeHtml).toContain('aria-label="Previous demo player"');
+    expect(homeHtml).toContain('aria-label="Next demo player"');
+    expect(homeHtml).toContain('aria-label="Show DEMO_ASSAULTER"');
+    expect(homeHtml).toContain('aria-label="Show DEMO_SNIPER"');
+    expect(homeHtml).toContain('aria-label="Show DEMO_SUPPORT"');
+    expect(homeHtml).not.toContain("lg:grid-cols-4");
     expect(homeHtml).not.toContain("@nova");
   });
 

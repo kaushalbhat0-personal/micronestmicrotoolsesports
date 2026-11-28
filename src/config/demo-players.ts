@@ -23,41 +23,49 @@ export const DEMO_SHOWCASE_PLAYERS: ReadonlyArray<DemoShowcasePlayer> = [
     roleLabel: "In-Game Leader",
     game: "BGMI",
     region: "India (illustrative)",
-    statusLabel: "Illustrative demo",
+    statusLabel: "DEMO",
     imageSrc: "/assets/demo-players/demo-igl.webp",
     imageAlt: "Illustrative demo player portrait — In-Game Leader specimen, not a real FRAGIX player",
   },
   {
     id: "demo-assaulter",
     handle: "DEMO_ASSAULTER",
-    roleLabel: "Assaulter / Entry Fragger",
+    roleLabel: "Entry Fragger",
     game: "BGMI",
     region: "India (illustrative)",
-    statusLabel: "Illustrative demo",
+    statusLabel: "DEMO",
     imageSrc: "/assets/demo-players/demo-assaulter.webp",
-    imageAlt: "Illustrative demo player portrait — Assaulter specimen, not a real FRAGIX player",
+    imageAlt: "Illustrative demo player portrait — Entry Fragger specimen, not a real FRAGIX player",
   },
   {
     id: "demo-sniper",
     handle: "DEMO_SNIPER",
-    roleLabel: "Sniper",
+    roleLabel: "Long-Range Specialist",
     game: "BGMI",
     region: "India (illustrative)",
-    statusLabel: "Illustrative demo",
+    statusLabel: "DEMO",
     imageSrc: "/assets/demo-players/demo-sniper.webp",
-    imageAlt: "Illustrative demo player portrait — Sniper specimen, not a real FRAGIX player",
+    imageAlt: "Illustrative demo player portrait — Long-Range Specialist specimen, not a real FRAGIX player",
   },
   {
     id: "demo-support",
     handle: "DEMO_SUPPORT",
-    roleLabel: "Support",
+    roleLabel: "Team Support",
     game: "BGMI",
     region: "India (illustrative)",
-    statusLabel: "Illustrative demo",
+    statusLabel: "DEMO",
     imageSrc: "/assets/demo-players/demo-support.webp",
-    imageAlt: "Illustrative demo player portrait — Support specimen, not a real FRAGIX player",
+    imageAlt: "Illustrative demo player portrait — Team Support specimen, not a real FRAGIX player",
   },
 ] as const;
+
+/** Looping index math for the showcase carousel (pure; unit-tested). */
+export function wrapShowcaseIndex(current: number, delta: number, total: number): number {
+  if (total <= 0) {
+    return 0;
+  }
+  return ((current + delta) % total + total) % total;
+}
 
 /** Public fields allowed if/when live registry players replace demos. */
 export const SHOWCASE_PUBLIC_FIELDS = [
