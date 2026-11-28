@@ -27,7 +27,7 @@ export function ToolsShowcase() {
       id="tools"
       eyebrow="Workbench suite"
       title="Client-side esports utilities"
-      lede="Zero-telemetry, browser-based calculators for players, coaches, and grassroots organizers. No accounts required — everything runs in this browser session."
+      lede="Private, browser-based calculators for players, coaches and grassroots organisers. No accounts required — everything runs in this browser session."
       tone="arena"
     >
       <ul className="grid gap-px overflow-hidden border border-white/15 bg-white/15 lg:grid-cols-3">

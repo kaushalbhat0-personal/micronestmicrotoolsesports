@@ -170,10 +170,10 @@ export default async function ToolDetailPage({ params }: { params: Promise<SlugP
             role="status"
             className="mt-4 rounded-lg border border-slate-200 bg-white p-6 text-center"
           >
-            <p className="text-sm font-semibold">Execution coming soon</p>
+            <p className="text-sm font-semibold">Runner not available yet</p>
             <p className="mt-1 text-sm text-slate-600">
-              This tool&apos;s landing page is live, but in-browser execution is not
-              available yet.
+              This tool&apos;s guide is live. The interactive runner will open in a later
+              update.
             </p>
           </div>
         )}

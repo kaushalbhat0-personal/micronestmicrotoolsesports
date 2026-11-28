@@ -8,9 +8,9 @@ import type { WorkspaceRole } from "@/features/teams/domain/workspace";
 
 const basisCopy: Record<WorkspaceRole, string> = {
   owner:
-    "You own this team. You can edit its public fields and add existing FRAGIX players to the roster. Appointing captains, removing members and transferring ownership are unavailable in this phase.",
+    "You own this team. You can edit its public fields and add existing FRAGIX players to the roster. Appointing captains, removing members and transferring ownership are not available yet.",
   captain:
-    "You captain this team. You can edit its public fields and add existing FRAGIX players to the roster. Removing members, application decisions and captain appointments are unavailable in this phase.",
+    "You captain this team. You can edit its public fields and add existing FRAGIX players to the roster. Removing members, application decisions and captain appointments are not available yet.",
   member:
     "You are a member of this team. Management actions are read-only for you; only owners and captains edit team fields or add roster members.",
 };
@@ -27,7 +27,7 @@ export function PermissionNote({ role }: { role: WorkspaceRole }) {
         <li>Co-captains hold no management rights until a subset is specified.</li>
         <li>Organization membership never implies team authority.</li>
         <li>Suspended accounts cannot write, even as owners or captains.</li>
-        <li>Ownership transfer is unavailable — no transfer action exists.</li>
+        <li>Ownership transfer is not available yet.</li>
       </ul>
     </section>
   );

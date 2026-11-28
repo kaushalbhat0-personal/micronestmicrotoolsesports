@@ -62,7 +62,7 @@ export default async function BrandProfilePage({ params }: { params: Promise<Slu
     return (
       <LaunchDeferredPage
         title="Brand profile"
-        lede="Public brand profiles are deferred for the player and tournament organiser launch."
+        lede="Public brand profiles open in a later release. FRAGIX is launching first for players and tournament organisers."
       />
     );
   }

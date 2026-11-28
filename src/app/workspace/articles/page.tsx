@@ -11,7 +11,7 @@ import {
 
 export const metadata: Metadata = {
   title: "Editorial workspace",
-  description: "Draft, preview and review esports stories. Publishing is disabled in this phase.",
+  description: "Draft, preview and review esports stories. Publishing is not available yet.",
   // Private authenticated surface: never indexed, never followed.
   robots: { index: false, follow: false },
 };
@@ -42,7 +42,7 @@ export default function WorkspaceArticlesPage() {
     <div className="mx-auto w-full max-w-3xl px-4 py-10 sm:px-6">
       <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">Editorial workspace</h1>
       <p className="mt-3 text-sm text-slate-600">
-        Drafts, previews and article metadata live here. Saving and publishing stay disabled
+        Drafts, previews and article metadata live here. Saving and publishing are not available
         until author identity, editorial authorization, content security and database policies
         are accepted — this surface never simulates a successful publish.
       </p>

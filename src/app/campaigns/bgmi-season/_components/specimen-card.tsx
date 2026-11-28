@@ -1,5 +1,5 @@
-// Illustrative FRAGIX player-card specimen for campaign marketing.
-// Static only — labelled specimen fields, no real athlete data or stats.
+// Sample FRAGIX player card for campaign marketing.
+// Static only — labelled sample fields, no real player data or stats.
 
 import { siteConfig } from "@/config/site";
 
@@ -15,7 +15,7 @@ const rows: Array<{ label: string; value: string }> = [
 export function SpecimenCard() {
   return (
     <figure
-      aria-label="Illustrative FRAGIX player card specimen"
+      aria-label="Sample FRAGIX player card"
       className="bg-arena-950 w-full max-w-md border border-white/15 text-white shadow-[0_24px_60px_rgba(0,0,0,0.45)]"
     >
       <div aria-hidden="true" className="bg-accent-600 h-1.5 w-full" />
@@ -37,7 +37,7 @@ export function SpecimenCard() {
 
       <div className="px-5 pt-5">
         <p className="text-accent-300 text-[11px] font-bold tracking-[0.16em] uppercase">
-          FRAGIX player identity
+          Sample profile
         </p>
         <figcaption className="font-display mt-2 text-2xl font-extrabold tracking-tight uppercase sm:text-3xl">
           Demo Player
@@ -57,8 +57,8 @@ export function SpecimenCard() {
       </dl>
 
       <p className="px-5 py-4 text-xs leading-relaxed text-slate-400">
-        Illustrative specimen only — not a real athlete. Sharing a card does not require ownership
-        review. The ownership-reviewed badge appears only after approval.
+        Example card only — not a real player. Sharing a card does not require ownership review.
+        The ownership-reviewed badge appears only after approval.
       </p>
 
       <div className="border-t border-white/10 px-5 py-3">

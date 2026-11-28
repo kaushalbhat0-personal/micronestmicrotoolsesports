@@ -32,7 +32,7 @@ export default async function BrandsPage({
     return (
       <LaunchDeferredPage
         title="Brand directory"
-        lede="Public brand discovery is deferred for the player and tournament organiser launch."
+        lede="Public brand discovery opens in a later release. FRAGIX is launching first for players and tournament organisers."
       />
     );
   }

@@ -55,8 +55,8 @@ describe("BrandProfileSections", () => {
   it("states representation, opportunities and handoff boundaries honestly", () => {
     const html = renderToStaticMarkup(<BrandProfileSections card={CARD} />);
     expect(html).toContain("does not prove");
-    expect(html).toContain("unavailable in this phase");
-    expect(html).toContain("unverified");
+    expect(html).toContain("not listed publicly yet");
+    expect(html).toContain("not verified yet");
     expect(html).not.toContain("representative_email");
     expect(html).not.toContain("Contact us");
   });

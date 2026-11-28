@@ -1,5 +1,5 @@
-// Homepage hero: carbon arena band with a single-player demo showcase carousel.
-// FRAGIX brand-first composition. Specimens are never real athletes and never
+// Homepage hero: carbon arena band with a single-player sample showcase carousel.
+// FRAGIX brand-first composition. Sample profiles are never real players and never
 // scraped data. Static only: CTAs link to real routes.
 
 import Link from "next/link";

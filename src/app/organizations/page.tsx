@@ -36,7 +36,7 @@ export default async function OrganizationsPage({
     return (
       <LaunchDeferredPage
         title="Organization directory"
-        lede="Public organization discovery is deferred for the player and tournament organiser launch."
+        lede="Public organisation discovery opens in a later release. FRAGIX is launching first for players and tournament organisers."
       />
     );
   }

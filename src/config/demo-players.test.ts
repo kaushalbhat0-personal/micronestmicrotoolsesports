@@ -8,7 +8,7 @@ import {
 import { PUBLIC_ORG_BRAND_DISCOVERY_ENABLED, parseSignupIntent, signupNextForIntent } from "./launch";
 
 describe("demo showcase boundary (P22 / P22.1)", () => {
-  it("maps four local demo portraits with illustrative DEMO labels", () => {
+  it("maps four local demo portraits with SAMPLE labels", () => {
     expect(DEMO_SHOWCASE_PLAYERS).toHaveLength(4);
     expect(DEMO_SHOWCASE_PLAYERS.map((p) => p.handle)).toEqual([
       "DEMO_IGL",
@@ -25,8 +25,8 @@ describe("demo showcase boundary (P22 / P22.1)", () => {
     for (const player of DEMO_SHOWCASE_PLAYERS) {
       expect(player.imageSrc.startsWith("/assets/demo-players/")).toBe(true);
       expect(player.imageSrc.endsWith(".webp")).toBe(true);
-      expect(player.statusLabel).toBe("DEMO");
-      expect(player.imageAlt.toLowerCase()).toContain("illustrative");
+      expect(player.statusLabel).toBe("SAMPLE");
+      expect(player.imageAlt.toLowerCase()).toContain("sample");
       expect(player.imageAlt.toLowerCase()).toContain("not a real fragix player");
     }
   });

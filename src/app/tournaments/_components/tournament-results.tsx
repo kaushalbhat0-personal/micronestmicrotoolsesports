@@ -85,7 +85,7 @@ export async function TournamentResults({ parsed }: { parsed: ParsedTournamentsQ
         <p className="mt-2 text-sm text-slate-600">
           {hasActiveFilters
             ? "No tournaments match these filters. Try widening your search."
-            : "No tournaments are listed yet."}
+            : "No tournaments are listed yet. Check back for upcoming community competitions."}
         </p>
         {hasActiveFilters ? (
           <Link

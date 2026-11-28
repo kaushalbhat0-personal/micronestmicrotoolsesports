@@ -62,7 +62,7 @@ describe("OrganizationProfileSections", () => {
   it("states team independence and recruitment unavailability honestly", () => {
     const html = renderToStaticMarkup(<OrganizationProfileSections card={CARD} />);
     expect(html).toContain("independently discoverable");
-    expect(html).toContain("unavailable in this phase");
+    expect(html).toContain("not listed publicly yet");
     expect(html).toContain("Submitted");
     expect(html).not.toContain("owner_user_id");
   });

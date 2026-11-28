@@ -20,7 +20,7 @@ export function PlayerAvatar({ src, name, size = 64, className }: PlayerAvatarPr
     return (
       <div
         role="img"
-        aria-label={`Avatar placeholder for ${name}`}
+        aria-label={`Default avatar for ${name}`}
         {...(fillParent
           ? {}
           : { style: { width: dimension, height: dimension } })}

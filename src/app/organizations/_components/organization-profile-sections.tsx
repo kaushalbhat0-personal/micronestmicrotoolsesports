@@ -87,8 +87,8 @@ export function OrganizationProfileSections({ card }: { card: PublicOrganization
           <Link href="/teams" className="underline underline-offset-2">
             /teams
           </Link>{" "}
-          whether or not they are associated with an organization. Public team identities for this
-          organization are unavailable in this phase.
+          whether or not they are associated with an organization. Linked team identities for this
+          organisation are not listed publicly yet.
         </p>
       </section>
 
@@ -97,8 +97,7 @@ export function OrganizationProfileSections({ card }: { card: PublicOrganization
           Recruitment
         </h2>
         <p className="mt-2 max-w-2xl text-sm text-slate-500">
-          Public recruitment opportunities are unavailable in this phase — nothing is listed here,
-          and no availability is claimed.
+          Recruitment openings are not listed publicly yet — nothing is claimed as available here.
         </p>
       </section>
 

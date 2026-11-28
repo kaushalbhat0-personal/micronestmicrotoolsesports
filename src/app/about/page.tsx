@@ -37,7 +37,7 @@ const served: Array<{
   },
   {
     name: "Teams",
-    copy: "Directory and workspace with FRAGIX-player roster membership. Search existing player accounts — no external IGN placeholders.",
+    copy: "Directory and workspace with FRAGIX-player roster membership. Search existing player accounts — never invent roster identities.",
     status: "Live now",
   },
   {
@@ -47,7 +47,7 @@ const served: Array<{
   },
   {
     name: "Organizations & brands",
-    copy: "Public discovery is deferred for the player and organiser launch. Underlying modules remain intact for a future re-enable.",
+    copy: "Public discovery opens in a later release. Existing modules stay ready for when those audiences launch.",
     status: "Planned",
   },
 ];
@@ -67,8 +67,8 @@ const availability: Array<{ capability: string; state: AvailabilityState }> = [
   { capability: "Organizer directory route", state: "Directory live" },
   { capability: "Tournament directory route", state: "Directory live" },
   { capability: "News directory route", state: "Directory live" },
-  { capability: "Public organization discovery (deferred launch gate)", state: "Planned" },
-  { capability: "Public brand discovery (deferred launch gate)", state: "Planned" },
+  { capability: "Public organization discovery", state: "Planned" },
+  { capability: "Public brand discovery", state: "Planned" },
   { capability: "Opportunities, applications and recruitment workflows", state: "Planned" },
   { capability: "Mini games", state: "Planned" },
 ];
@@ -192,7 +192,7 @@ export default function AboutPage() {
         tone="steel"
         eyebrow="Availability statement"
         title="What exists today — and what does not"
-        lede="This page is the contract. “Live now” runs on real data today. “Directory live” means the route, filters and honest empty or temporarily-unavailable states ship — not that listings exist. “Planned” has no route workflow and nothing to join until it ships. Directory live never means populated: no listing is ever fabricated."
+        lede="This page is the contract. “Live now” runs on real data today. “Directory live” means the route and filters ship — not that listings are already filled. “Planned” has no joinable workflow yet. Directory live never means populated: no listing is ever fabricated."
       >
         <ul className="divide-y divide-ink-900/10 border-y-2 border-ink-900">
           {availability.map((row) => (

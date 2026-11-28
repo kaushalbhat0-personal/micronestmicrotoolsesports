@@ -4,8 +4,8 @@
 import { MarketingSection } from "./section";
 
 const planned: Array<{ name: string; scope: string }> = [
-  { name: "Organizations", scope: "Public org discovery (deferred)" },
-  { name: "Brands", scope: "Partnership discovery (deferred)" },
+  { name: "Organizations", scope: "Public organisation discovery" },
+  { name: "Brands", scope: "Partnership discovery" },
   { name: "Opportunities", scope: "Tryouts, roles and applications" },
   { name: "Mini games", scope: "Supporting competitive play" },
 ];
@@ -16,8 +16,8 @@ export function RoadmapStrip() {
       id="roadmap"
       tone="arena"
       eyebrow="Later"
-      title="Deferred for this launch — not sold as shipped"
-      lede="These surfaces stay labelled until a later audience launch. Player, organiser, team and tournament discovery are live elsewhere on the site."
+      title="Coming in a later release"
+      lede="These surfaces are labelled Planned until they ship. Player, organiser, team and tournament discovery are live elsewhere on the site."
     >
       <ul className="grid gap-px overflow-hidden rounded-sm border border-white/15 bg-white/15 sm:grid-cols-2 lg:grid-cols-3">
         {planned.map((item) => (

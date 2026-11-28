@@ -21,7 +21,7 @@ function DemoPlayerCard({
   return (
     <article
       className="bg-arena-900 flex h-full min-w-0 flex-col border border-white/15"
-      aria-label={`Demo profile ${player.handle}`}
+      aria-label={`Sample profile ${player.handle}`}
     >
       <div className="relative aspect-[4/5] w-full overflow-hidden bg-arena-950 sm:aspect-square">
         <Image
@@ -38,7 +38,7 @@ function DemoPlayerCard({
       </div>
       <div className="flex flex-1 flex-col gap-1 border-t border-white/10 px-4 py-4 sm:px-5 sm:py-5">
         <p className="text-[11px] font-bold tracking-[0.16em] text-accent-300 uppercase">
-          Illustrative specimen — not a real athlete
+          Sample profile
         </p>
         <h3 className="font-display text-xl font-extrabold tracking-tight text-white uppercase sm:text-2xl">
           {player.handle}
@@ -62,7 +62,7 @@ function DemoPlayerCard({
   );
 }
 
-/** Single-player FRAGIX demo showcase carousel (all breakpoints). */
+/** Single-player FRAGIX sample showcase carousel (all breakpoints). */
 export function DemoPlayerShowcase() {
   const labelId = useId();
   const liveId = useId();
@@ -132,7 +132,7 @@ export function DemoPlayerShowcase() {
     >
       <div className="mb-3 flex items-center justify-between gap-3">
         <p id={labelId} className="text-xs font-bold tracking-[0.16em] text-slate-300 uppercase">
-          Player showcase — illustrative demos
+          Player spotlight — sample profiles
         </p>
         <p className="text-[11px] font-semibold tracking-wide text-slate-400 uppercase">
           1 at a time
@@ -146,7 +146,7 @@ export function DemoPlayerShowcase() {
         onPointerCancel={onPointerCancel}
         role="group"
         aria-roledescription="carousel"
-        aria-label="Illustrative demo player carousel"
+        aria-label="Sample player profiles"
       >
         <div
           key={active.id}
@@ -167,7 +167,7 @@ export function DemoPlayerShowcase() {
           onClick={() => {
             go(-1);
           }}
-          aria-label="Previous demo player"
+          aria-label="Previous sample player"
           aria-controls={liveId}
         >
           Prev
@@ -176,7 +176,7 @@ export function DemoPlayerShowcase() {
         <div
           className="flex items-center gap-2"
           role="tablist"
-          aria-label="Demo player slides"
+          aria-label="Sample player slides"
         >
           {DEMO_SHOWCASE_PLAYERS.map((player, i) => (
             <button
@@ -209,7 +209,7 @@ export function DemoPlayerShowcase() {
           onClick={() => {
             go(1);
           }}
-          aria-label="Next demo player"
+          aria-label="Next sample player"
           aria-controls={liveId}
         >
           Next

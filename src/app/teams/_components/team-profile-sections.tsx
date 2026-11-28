@@ -80,8 +80,7 @@ export function TeamProfileSections({ card }: { card: PublicTeamDetail }) {
           {card.member_count} {card.member_count === 1 ? "member" : "members"}
         </p>
         <p className="mt-1 max-w-2xl text-sm text-slate-500">
-          Public roster identities are unavailable in this phase — member details are visible only
-          to team members.
+          Member names stay private to the team. Public roster identities are not shown here yet.
         </p>
       </section>
     </div>

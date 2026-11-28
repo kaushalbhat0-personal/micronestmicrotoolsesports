@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 
-// FRAGIX homepage: brand-first H1, player/organiser CTAs, illustrative
-// demo showcase only (no fabricated listings or org/brand discovery).
+// FRAGIX homepage: brand-first H1, player/organiser CTAs, sample
+// showcase only (no fabricated listings or org/brand discovery).
 test("home page renders the arena hero with player and organiser CTAs", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { name: "FRAGIX" })).toBeVisible();
@@ -12,15 +12,15 @@ test("home page renders the arena hero with player and organiser CTAs", async ({
     page.getByRole("link", { name: "Discover tournaments" }).first()
   ).toBeVisible();
   await expect(page.getByRole("heading", { name: "DEMO_IGL" })).toBeVisible();
-  await expect(page.getByText("DEMO", { exact: true }).first()).toBeVisible();
-  await expect(page.getByRole("button", { name: "Next demo player" })).toBeVisible();
-  await expect(page.getByRole("button", { name: "Previous demo player" })).toBeVisible();
+  await expect(page.getByText("SAMPLE", { exact: true }).first()).toBeVisible();
+  await expect(page.getByRole("button", { name: "Next sample player" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Previous sample player" })).toBeVisible();
   await expect(
     page.getByAltText(/not a real FRAGIX player/i).first()
   ).toBeVisible();
   await expect(page.getByRole("heading", { name: "DEMO_ASSAULTER" })).toHaveCount(0);
 
-  await page.getByRole("button", { name: "Next demo player" }).click();
+  await page.getByRole("button", { name: "Next sample player" }).click();
   await expect(page.getByRole("heading", { name: "DEMO_ASSAULTER" })).toBeVisible();
   await expect(page.getByText("Entry Fragger").first()).toBeVisible();
 });

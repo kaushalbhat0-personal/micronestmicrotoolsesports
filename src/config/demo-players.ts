@@ -1,6 +1,6 @@
 /**
- * Homepage illustrative player showcase (P22).
- * Local assets only — never presented as real FRAGIX registry players.
+ * Homepage sample player showcase (P22 / P22.2).
+ * Local assets only — example profiles, never real FRAGIX registry players.
  * Future: replace DEMO_SHOWCASE_PLAYERS with eligible registry projections
  * that reuse existing ownership/completeness/discoverability rules.
  */
@@ -22,40 +22,40 @@ export const DEMO_SHOWCASE_PLAYERS: ReadonlyArray<DemoShowcasePlayer> = [
     handle: "DEMO_IGL",
     roleLabel: "In-Game Leader",
     game: "BGMI",
-    region: "India (illustrative)",
-    statusLabel: "DEMO",
+    region: "India",
+    statusLabel: "SAMPLE",
     imageSrc: "/assets/demo-players/demo-igl.webp",
-    imageAlt: "Illustrative demo player portrait — In-Game Leader specimen, not a real FRAGIX player",
+    imageAlt: "Sample player portrait — In-Game Leader. Example profile, not a real FRAGIX player",
   },
   {
     id: "demo-assaulter",
     handle: "DEMO_ASSAULTER",
     roleLabel: "Entry Fragger",
     game: "BGMI",
-    region: "India (illustrative)",
-    statusLabel: "DEMO",
+    region: "India",
+    statusLabel: "SAMPLE",
     imageSrc: "/assets/demo-players/demo-assaulter.webp",
-    imageAlt: "Illustrative demo player portrait — Entry Fragger specimen, not a real FRAGIX player",
+    imageAlt: "Sample player portrait — Entry Fragger. Example profile, not a real FRAGIX player",
   },
   {
     id: "demo-sniper",
     handle: "DEMO_SNIPER",
     roleLabel: "Long-Range Specialist",
     game: "BGMI",
-    region: "India (illustrative)",
-    statusLabel: "DEMO",
+    region: "India",
+    statusLabel: "SAMPLE",
     imageSrc: "/assets/demo-players/demo-sniper.webp",
-    imageAlt: "Illustrative demo player portrait — Long-Range Specialist specimen, not a real FRAGIX player",
+    imageAlt: "Sample player portrait — Long-Range Specialist. Example profile, not a real FRAGIX player",
   },
   {
     id: "demo-support",
     handle: "DEMO_SUPPORT",
     roleLabel: "Team Support",
     game: "BGMI",
-    region: "India (illustrative)",
-    statusLabel: "DEMO",
+    region: "India",
+    statusLabel: "SAMPLE",
     imageSrc: "/assets/demo-players/demo-support.webp",
-    imageAlt: "Illustrative demo player portrait — Team Support specimen, not a real FRAGIX player",
+    imageAlt: "Sample player portrait — Team Support. Example profile, not a real FRAGIX player",
   },
 ] as const;
 

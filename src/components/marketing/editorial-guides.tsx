@@ -1,9 +1,6 @@
-// Homepage editorial showcase (Stitch-approved composition).
-// Accuracy contract: the homepage performs no article fetching, so nothing
-// below is presented as published reporting. Every card is an explicitly
-// labelled editorial/operational concept template; the only working action is
-// the news directory link (/news). No invented headlines, authors, dates, or
-// article slugs.
+// Homepage editorial showcase.
+// Homepage does not fetch articles. Cards below are example resources;
+// published stories appear only in the news directory (/news).
 
 import Link from "next/link";
 import { MarketingCTA } from "./cta-button";
@@ -16,28 +13,28 @@ const guides: Array<{
   action: string;
 }> = [
   {
-    kind: "Desk reference — independent organizer blueprint",
+    kind: "Organiser blueprint",
     title: "Grassroots tournament rulebook & dispute protocols",
-    copy: "Standard rulebook structures, match replay review workflows, and referee escalation frameworks for community leagues.",
-    action: "Read concept",
+    copy: "Rulebook structures, match-review workflows, and referee escalation for community leagues.",
+    action: "Browse news",
   },
   {
-    kind: "Game update brief",
+    kind: "Game brief",
     title: "BGMI balance analysis & vehicle mechanics",
-    copy: "Technical breakdown of vehicle durability adjustments and fast rotation viability across competitive Erangel circles.",
-    action: "Read concept",
+    copy: "How vehicle durability and rotation speed shift competitive play across Erangel.",
+    action: "Browse news",
   },
   {
-    kind: "Operational template",
+    kind: "Template",
     title: "Contract checklist for semi-pro mobile rosters",
-    copy: "Prize distribution, scrim commitments, and termination terms for players and squad managers.",
-    action: "Read template",
+    copy: "Prize splits, scrim commitments, and exit terms for players and managers.",
+    action: "Browse news",
   },
   {
-    kind: "Governance brief",
-    title: "Understanding consent & directory opt-in architecture",
-    copy: "Why opt-in architecture and instant profile de-indexing are necessary safeguards for grassroots athletes.",
-    action: "Read policy brief",
+    kind: "Privacy guide",
+    title: "Consent & directory opt-in",
+    copy: "Why discoverability is opt-in — and how players can leave the public registry.",
+    action: "Browse news",
   },
 ];
 
@@ -46,20 +43,20 @@ export function EditorialGuides() {
     <MarketingSection
       id="editorial"
       tone="steel"
-      eyebrow="Dispatches & templates"
+      eyebrow="Guides & resources"
       title="Esports editorial & operational guides"
-      lede="Editorial and governance templates provided for reference only. Not active journalistic reporting or endorsed legal advice. Published stories appear only in the news directory."
+      lede="Reference resources for organisers and players. Published stories appear in the news directory — these cards are examples, not live articles or legal advice."
     >
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
         <MarketingCTA href="/news" variant="dark">
-          View the news directory
+          Open news & guides
         </MarketingCTA>
       </div>
       <ul className="mt-8 grid gap-px overflow-hidden border border-slate-light bg-slate-light sm:grid-cols-2">
         {guides.map((guide) => (
           <li key={guide.title} className="flex flex-col bg-paper p-6">
             <p className="text-[11px] font-bold tracking-[0.16em] text-ink-600 uppercase">
-              Editorial concept — sample template
+              Example resource
             </p>
             <p className="mt-2 text-xs font-semibold tracking-wide text-ink-600 uppercase">
               {guide.kind}

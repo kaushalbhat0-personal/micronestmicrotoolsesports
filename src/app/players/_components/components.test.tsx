@@ -45,7 +45,7 @@ describe("PlayerAvatar", () => {
   it("renders a labelled fallback when the avatar is NULL", () => {
     const html = renderToStaticMarkup(<PlayerAvatar src={null} name="Nova" />);
     expect(html).not.toContain("<img");
-    expect(html).toContain('aria-label="Avatar placeholder for Nova"');
+    expect(html).toContain('aria-label="Default avatar for Nova"');
   });
 });
 

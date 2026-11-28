@@ -37,22 +37,20 @@ export function SiteFooter() {
               {siteConfig.tagline}
             </p>
             <p className="mt-3 max-w-md text-sm leading-relaxed text-slate-300">
-              {siteConfig.category}: create and share your competitive identity immediately, get
-              BGMI ownership reviewed for the public player registry, and use zero-telemetry
-              client-side tools — starting with BGMI.
+              {siteConfig.category}: create and share your competitive identity, get BGMI ownership
+              reviewed for the public player registry, and use private client-side tools — starting
+              with BGMI.
             </p>
             <p className="mt-3 max-w-md text-sm leading-relaxed text-slate-400">
-              Availability: player registry, profiles, ownership evidence review, teams, organisers,
-              tournaments, news and tools are live for the player and organiser launch.
-              Organization and brand public directories are deferred. Opportunity workflows and mini
-              games are planned and labelled — never sold as shipped.
+              Live today: player registry, profiles, ownership review, teams, organisers,
+              tournaments, news and tools. Organisation and brand directories, opportunity workflows
+              and mini games are planned for later releases.
             </p>
             <p className="mt-3 max-w-md text-xs leading-relaxed text-slate-400">
               {siteConfig.name} is an independent community network. BGMI (Battlegrounds Mobile
               India) is a registered trademark of KRAFTON, Inc. {siteConfig.name} is not affiliated
-              with, sponsored by, or endorsed by KRAFTON, Inc. or any official tournament body. All
-              listings are self-declared or illustrative unless an ownership-reviewed badge is
-              shown.
+              with, sponsored by, or endorsed by KRAFTON, Inc. or any official tournament body.
+              Listings are self-declared unless an ownership-reviewed badge is shown.
             </p>
           </div>
           <nav aria-label="Footer" className="min-w-0">

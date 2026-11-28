@@ -34,7 +34,7 @@ describe("FRAGIX identity-first campaign landing (C1C)", () => {
   });
 
   it("labels specimen card honestly with no fabricated stats", () => {
-    expect(html).toContain("Illustrative specimen");
+    expect(html).toContain("Example card only");
     expect(html).toContain("@demo_player");
     expect(html.toLowerCase()).not.toContain("testimonial");
     expect(html).not.toMatch(/\d{2,}\s*(players|downloads|users)/i);

@@ -106,8 +106,7 @@ export function BrandProfileSections({ card }: { card: PublicBrandDetail }) {
           Sponsorship opportunities
         </h2>
         <p className="mt-2 max-w-2xl text-sm text-slate-500">
-          Public sponsorship opportunities are unavailable in this phase — nothing is listed here,
-          and no availability is claimed.
+          Sponsorship openings are not listed publicly yet — nothing is claimed as available here.
         </p>
       </section>
 
@@ -116,8 +115,8 @@ export function BrandProfileSections({ card }: { card: PublicBrandDetail }) {
           Representation
         </h2>
         <p className="mt-2 max-w-2xl text-sm text-slate-500">
-          Representative status is unverified in this phase. No contact or inquiry handoff is
-          offered until the verification and evidence-handling rules are approved.
+          Representative status is not verified yet. Contact and inquiry handoff open once
+          verification and evidence-handling rules are approved.
         </p>
       </section>
 

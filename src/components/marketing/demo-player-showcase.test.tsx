@@ -1,4 +1,4 @@
-// P22.1 single-player demo carousel — static markup + pure index helpers.
+// P22.1 / P22.2 single-player sample carousel — static markup + pure index helpers.
 // No browser, no network.
 
 import { renderToStaticMarkup } from "react-dom/server";
@@ -19,12 +19,13 @@ describe("wrapShowcaseIndex", () => {
 describe("DemoPlayerShowcase — initial single-card carousel", () => {
   const html = renderToStaticMarkup(<DemoPlayerShowcase />);
 
-  it("starts on DEMO_IGL with DEMO label and In-Game Leader role", () => {
+  it("starts on DEMO_IGL with SAMPLE label and In-Game Leader role", () => {
     expect(html).toContain("DEMO_IGL");
     expect(html).toContain("In-Game Leader");
-    expect(html).toContain(">DEMO<");
+    expect(html).toContain(">SAMPLE<");
     expect(html).toContain("BGMI");
-    expect(html).toContain("India (illustrative)");
+    expect(html).toContain("India");
+    expect(html).toContain("Sample profile");
     expect(html).toContain("%2Fassets%2Fdemo-players%2Fdemo-igl.webp");
   });
 
@@ -32,15 +33,15 @@ describe("DemoPlayerShowcase — initial single-card carousel", () => {
     expect(html).not.toContain("sm:grid-cols-2");
     expect(html).not.toContain("lg:grid-cols-4");
     // Exactly one player article/card is rendered; other handles appear only as pagination labels.
-    expect(html.match(/aria-label="Demo profile /g)).toHaveLength(1);
-    expect(html).toContain('aria-label="Demo profile DEMO_IGL"');
-    expect(html).not.toContain('aria-label="Demo profile DEMO_ASSAULTER"');
+    expect(html.match(/aria-label="Sample profile /g)).toHaveLength(1);
+    expect(html).toContain('aria-label="Sample profile DEMO_IGL"');
+    expect(html).not.toContain('aria-label="Sample profile DEMO_ASSAULTER"');
     expect(html).not.toContain("%2Fassets%2Fdemo-players%2Fdemo-assaulter.webp");
   });
 
   it("exposes accessible prev/next and pagination controls for all four players", () => {
-    expect(html).toContain('aria-label="Previous demo player"');
-    expect(html).toContain('aria-label="Next demo player"');
+    expect(html).toContain('aria-label="Previous sample player"');
+    expect(html).toContain('aria-label="Next sample player"');
     expect(html).toContain('aria-roledescription="carousel"');
     expect(html).toContain('aria-live="polite"');
     expect(html).toContain('role="tablist"');

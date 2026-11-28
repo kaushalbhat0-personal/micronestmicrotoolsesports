@@ -63,7 +63,7 @@ export default async function OrganizationProfilePage({ params }: { params: Prom
     return (
       <LaunchDeferredPage
         title="Organization profile"
-        lede="Public organization profiles are deferred for the player and tournament organiser launch."
+        lede="Public organisation profiles open in a later release. FRAGIX is launching first for players and tournament organisers."
       />
     );
   }

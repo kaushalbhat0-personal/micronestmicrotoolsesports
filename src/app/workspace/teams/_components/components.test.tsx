@@ -94,7 +94,7 @@ describe("PermissionNote", () => {
     for (const role of ["owner", "captain"] as const) {
       const html = renderToStaticMarkup(<PermissionNote role={role} />);
       expect(html).toContain("Your permissions");
-      expect(html).toContain("unavailable in this phase");
+      expect(html).toContain("not available yet");
     }
     const html = renderToStaticMarkup(<PermissionNote role="member" />);
     expect(html).toContain("read-only");
@@ -105,7 +105,7 @@ describe("PermissionNote", () => {
     expect(html).toContain("Co-captains hold no management rights");
     expect(html).toContain("Organization membership never implies team authority");
     expect(html).toContain("Suspended accounts cannot write");
-    expect(html).toContain("Ownership transfer is unavailable");
+    expect(html).toContain("Ownership transfer is not available yet");
   });
 });
 

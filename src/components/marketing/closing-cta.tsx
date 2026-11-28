@@ -18,7 +18,7 @@ export function ClosingCTA({
           aria-hidden="true"
           className="font-display text-accent-600 text-sm font-extrabold tracking-[0.2em] uppercase"
         >
-          Ecosystem participation — open index
+          Join the network
         </p>
         <h2 className="font-display mt-4 text-3xl font-extrabold tracking-tight uppercase sm:text-4xl">
           {title}
@@ -31,7 +31,7 @@ export function ClosingCTA({
           </MarketingCTA>
         </div>
         <p className="text-slate-mid mt-6 text-xs tracking-wide uppercase">
-          Strict opt-in basis — no commercial sale of player telemetry
+          Opt-in only — we never sell player telemetry
         </p>
         </div>
       </div>

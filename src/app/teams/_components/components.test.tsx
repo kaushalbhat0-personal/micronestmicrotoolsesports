@@ -135,7 +135,7 @@ describe("TeamProfileSections", () => {
 
   it("states roster unavailability instead of inventing member rows", () => {
     const html = renderToStaticMarkup(<TeamProfileSections card={CARD} />);
-    expect(html).toContain("Public roster identities are unavailable");
+    expect(html).toContain("Member names stay private to the team");
     expect(html).not.toContain("owner_user_id");
   });
 

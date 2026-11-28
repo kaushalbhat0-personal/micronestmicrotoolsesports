@@ -1,7 +1,6 @@
-// M2 ecosystem introduction: how the four audiences connect.
-// Consent-first and honest: step 4 (teams/orgs/brands discovering) is
-// labelled Coming soon because those discovery surfaces do not ship yet.
-// No signup CTA anywhere (G1-8B pending). Static only.
+// Ecosystem introduction: how audiences connect.
+// Consent-first and honest: step 4 (orgs/brands discovering) is labelled
+// Planned because those discovery surfaces do not ship in this launch.
 
 import { MarketingSection } from "./section";
 
@@ -9,12 +8,12 @@ const steps: Array<{
   seed: string;
   title: string;
   copy: string;
-  status: "Live now" | "Coming soon";
+  status: "Live now" | "Planned";
 }> = [
   {
     seed: "01",
     title: "Players build a profile",
-    copy: "One canonical identity with per-game profiles — handle, in-game name, role, region and availability.",
+    copy: "One competitive identity with per-game profiles — handle, in-game name, role, region and availability.",
     status: "Live now",
   },
   {
@@ -31,9 +30,9 @@ const steps: Array<{
   },
   {
     seed: "04",
-    title: "Teams, orgs and brands discover",
-    copy: "Dedicated discovery surfaces and opportunity workflows for the other three audiences.",
-    status: "Coming soon",
+    title: "Organisations and brands discover",
+    copy: "Dedicated discovery surfaces and opportunity workflows for organisations and brands.",
+    status: "Planned",
   },
 ];
 
@@ -43,7 +42,7 @@ export function Ecosystem() {
       id="ecosystem"
       eyebrow="The ecosystem"
       title="One connected discovery ecosystem"
-      lede="Players, teams and tournament organisers find one another in a single place — instead of scattered tryout posts, DMs and spreadsheets. Organization and brand discovery is deferred for a later launch."
+      lede="Players, teams and tournament organisers find one another in a single place — instead of scattered tryout posts, DMs and spreadsheets. Organisation and brand discovery comes in a later release."
     >
       <ol className="grid gap-px overflow-hidden rounded-sm border border-steel-200 bg-steel-200 sm:grid-cols-2 lg:grid-cols-4">
         {steps.map((step) => (
