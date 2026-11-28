@@ -58,6 +58,8 @@ export async function approveBgmiOwnershipAction(
       internalReason: reason,
     });
     revalidatePath("/workspace/moderation/bgmi-ownership");
+    revalidatePath("/workspace/admin");
+    revalidatePath("/workspace/admin/activity");
     revalidatePath("/settings/profile");
     return { ok: true, message: "Case approved." };
   } catch (error) {
@@ -91,6 +93,8 @@ export async function rejectBgmiOwnershipAction(
       playerFacingMessage: facing,
     });
     revalidatePath("/workspace/moderation/bgmi-ownership");
+    revalidatePath("/workspace/admin");
+    revalidatePath("/workspace/admin/activity");
     revalidatePath("/settings/profile");
     return { ok: true, message: "Case rejected." };
   } catch (error) {

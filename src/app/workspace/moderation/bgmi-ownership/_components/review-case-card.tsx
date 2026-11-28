@@ -35,38 +35,40 @@ export function ReviewCaseCard({
 
   return (
     <article
-      className="rounded-lg border border-slate-200 bg-white p-5"
+      className="rounded-none border border-white/10 bg-arena-900 p-5 text-white"
       aria-labelledby={`case-${item.case_id}`}
     >
-      <h2 id={`case-${item.case_id}`} className="text-base font-semibold">
+      <h2 id={`case-${item.case_id}`} className="font-display text-lg font-extrabold tracking-tight uppercase">
         @{item.handle} · {item.display_name}
       </h2>
       <dl className="mt-3 grid gap-2 text-sm sm:grid-cols-2">
         <div>
-          <dt className="text-xs tracking-wide text-slate-500 uppercase">Case</dt>
-          <dd className="font-mono text-xs break-all">{item.case_id}</dd>
+          <dt className="text-[11px] tracking-[0.14em] text-slate-400 uppercase">Case</dt>
+          <dd className="font-mono text-xs break-all text-slate-300">{item.case_id}</dd>
         </div>
         <div>
-          <dt className="text-xs tracking-wide text-slate-500 uppercase">Submitted</dt>
-          <dd>{item.submitted_at ? new Date(item.submitted_at).toLocaleString() : "—"}</dd>
+          <dt className="text-[11px] tracking-[0.14em] text-slate-400 uppercase">Submitted</dt>
+          <dd className="text-slate-200">
+            {item.submitted_at ? new Date(item.submitted_at).toLocaleString() : "—"}
+          </dd>
         </div>
         <div>
-          <dt className="text-xs tracking-wide text-slate-500 uppercase">IGN</dt>
-          <dd>{item.ign ?? "—"}</dd>
+          <dt className="text-[11px] tracking-[0.14em] text-slate-400 uppercase">IGN</dt>
+          <dd className="text-slate-200">{item.ign ?? "—"}</dd>
         </div>
         <div>
-          <dt className="text-xs tracking-wide text-slate-500 uppercase">
+          <dt className="text-[11px] tracking-[0.14em] text-slate-400 uppercase">
             Claimed BGMI Player ID
           </dt>
-          <dd className="font-mono tracking-wide">{item.claimed_game_user_id}</dd>
+          <dd className="font-mono tracking-wide text-slate-200">{item.claimed_game_user_id}</dd>
         </div>
         <div>
-          <dt className="text-xs tracking-wide text-slate-500 uppercase">Evidence</dt>
-          <dd>{item.evidence_count}</dd>
+          <dt className="text-[11px] tracking-[0.14em] text-slate-400 uppercase">Evidence</dt>
+          <dd className="text-slate-200">{item.evidence_count}</dd>
         </div>
         <div>
-          <dt className="text-xs tracking-wide text-slate-500 uppercase">State</dt>
-          <dd>
+          <dt className="text-[11px] tracking-[0.14em] text-slate-400 uppercase">State</dt>
+          <dd className="text-slate-200">
             {item.status}
             {item.identity_mismatch ? " · ID mismatch warning" : ""}
           </dd>
@@ -77,7 +79,7 @@ export function ReviewCaseCard({
         {evidence.map((ev) => (
           <li
             key={ev.id}
-            className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-slate-100 px-3 py-2 text-sm"
+            className="flex flex-wrap items-center justify-between gap-2 rounded-none border border-white/10 px-3 py-2 text-sm text-slate-200"
           >
             <span>
               Image {ev.sort_order}: {ev.content_type.replace("image/", "").toUpperCase()} ·{" "}
@@ -89,10 +91,13 @@ export function ReviewCaseCard({
       </ul>
 
       <div className="mt-5 grid gap-4 lg:grid-cols-2">
-        <form action={approveAction} className="space-y-3 rounded-md border border-emerald-200 bg-emerald-50/40 p-3">
+        <form
+          action={approveAction}
+          className="space-y-3 rounded-none border border-success/30 bg-arena-950/60 p-3"
+        >
           <input type="hidden" name="case_id" value={item.case_id} />
-          <h3 className="text-sm font-semibold">Approve</h3>
-          <label className="block text-sm">
+          <h3 className="text-sm font-semibold text-success">Approve</h3>
+          <label className="block text-sm text-slate-300">
             Internal reason
             <textarea
               name="internal_reason"
@@ -100,18 +105,25 @@ export function ReviewCaseCard({
               minLength={5}
               maxLength={500}
               rows={3}
-              className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
+              className="mt-1 min-h-[88px] w-full rounded-none border border-white/15 bg-arena-950 px-3 py-2 text-sm text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             />
           </label>
-          <Button type="submit" disabled={approvePending || item.identity_mismatch}>
+          <Button
+            type="submit"
+            disabled={approvePending || item.identity_mismatch}
+            className="min-h-[44px] rounded-none bg-accent-600 text-white hover:bg-accent-700"
+          >
             {approvePending ? "Approving…" : "Approve"}
           </Button>
         </form>
 
-        <form action={rejectAction} className="space-y-3 rounded-md border border-slate-200 bg-slate-50 p-3">
+        <form
+          action={rejectAction}
+          className="space-y-3 rounded-none border border-white/15 bg-arena-950/60 p-3"
+        >
           <input type="hidden" name="case_id" value={item.case_id} />
-          <h3 className="text-sm font-semibold">Reject</h3>
-          <label className="block text-sm">
+          <h3 className="text-sm font-semibold text-white">Reject</h3>
+          <label className="block text-sm text-slate-300">
             Internal reason
             <textarea
               name="internal_reason"
@@ -119,10 +131,10 @@ export function ReviewCaseCard({
               minLength={5}
               maxLength={500}
               rows={2}
-              className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
+              className="mt-1 min-h-[72px] w-full rounded-none border border-white/15 bg-arena-950 px-3 py-2 text-sm text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             />
           </label>
-          <label className="block text-sm">
+          <label className="block text-sm text-slate-300">
             Player-facing message
             <textarea
               name="player_facing_message"
@@ -130,10 +142,15 @@ export function ReviewCaseCard({
               minLength={5}
               maxLength={280}
               rows={2}
-              className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
+              className="mt-1 min-h-[72px] w-full rounded-none border border-white/15 bg-arena-950 px-3 py-2 text-sm text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             />
           </label>
-          <Button type="submit" variant="secondary" disabled={rejectPending}>
+          <Button
+            type="submit"
+            variant="secondary"
+            disabled={rejectPending}
+            className="min-h-[44px] rounded-none border-white/25 bg-transparent text-white hover:bg-white/10"
+          >
             {rejectPending ? "Rejecting…" : "Reject"}
           </Button>
         </form>
@@ -142,7 +159,7 @@ export function ReviewCaseCard({
       {message ? (
         <p
           role={ok ? "status" : "alert"}
-          className={`mt-3 text-sm ${ok ? "text-emerald-800" : "text-accent-600"}`}
+          className={`mt-3 text-sm ${ok ? "text-success" : "text-accent-300"}`}
         >
           {message}
         </p>
@@ -168,6 +185,7 @@ function ReviewerPreviewButton({
         type="button"
         variant="secondary"
         disabled={pending}
+        className="min-h-[44px] rounded-none border-white/25 bg-transparent text-white hover:bg-white/10"
         onClick={() => {
           setError(null);
           startTransition(async () => {
@@ -188,13 +206,13 @@ function ReviewerPreviewButton({
           href={url}
           target="_blank"
           rel="noreferrer"
-          className="text-xs font-medium underline underline-offset-2"
+          className="text-xs font-medium text-accent-300 underline underline-offset-2"
         >
           Open signed preview
         </a>
       ) : null}
       {error ? (
-        <p role="alert" className="text-xs text-accent-600">
+        <p role="alert" className="text-xs text-accent-300">
           {error}
         </p>
       ) : null}

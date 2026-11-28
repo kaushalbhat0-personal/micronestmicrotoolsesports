@@ -3,10 +3,11 @@
 // discovery destinations under one "Discover" menu. Top-level row is now
 // Brand | Discover ▾ · Tournaments · News · Tools · About | Auth actions.
 // Carbon Competitive Arena treatment (arena-950 band, crimson signup).
-// No PII props: only `signedIn` boolean crosses the server boundary.
+// No PII props: only `signedIn` + server-derived `isSuperAdmin` cross the boundary.
 
 "use client";
 
+import type { Route } from "next";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { siteConfig } from "@/config/site";
@@ -48,7 +49,13 @@ function BrandMark() {
 const desktopLinkClass =
   "inline-flex min-h-[44px] items-center rounded-none px-1 text-sm font-semibold text-slate-200 underline-offset-4 hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
 
-export function SiteHeaderShell({ signedIn }: { signedIn: boolean }) {
+export function SiteHeaderShell({
+  signedIn,
+  isSuperAdmin = false,
+}: {
+  signedIn: boolean;
+  isSuperAdmin?: boolean | undefined;
+}) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [discoverOpen, setDiscoverOpen] = useState(false);
   const [accountOpen, setAccountOpen] = useState(false);
@@ -198,6 +205,16 @@ export function SiteHeaderShell({ signedIn }: { signedIn: boolean }) {
                     >
                       Profile settings
                     </Link>
+                    {isSuperAdmin ? (
+                      <Link
+                        href={"/workspace/admin" as Route}
+                        role="menuitem"
+                        onClick={() => setAccountOpen(false)}
+                        className="flex min-h-[44px] items-center rounded-none px-3 text-sm font-semibold text-accent-300 hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-white"
+                      >
+                        Control Center
+                      </Link>
+                    ) : null}
                     <form
                       action="/logout"
                       method="post"
@@ -299,6 +316,17 @@ export function SiteHeaderShell({ signedIn }: { signedIn: boolean }) {
                     Profile settings
                   </Link>
                 </li>
+                {isSuperAdmin ? (
+                  <li>
+                    <Link
+                      href={"/workspace/admin" as Route}
+                      onClick={() => setMobileOpen(false)}
+                      className="inline-flex min-h-[44px] w-full items-center rounded-none text-sm font-semibold text-accent-300 underline-offset-4 hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                    >
+                      Control Center
+                    </Link>
+                  </li>
+                ) : null}
               </>
             ) : null}
           </ul>

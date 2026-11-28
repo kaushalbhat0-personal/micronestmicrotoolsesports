@@ -54,4 +54,16 @@ describe("SiteHeaderShell — P14-D10 navigation (anonymous vs authenticated)", 
     expect(html).not.toContain("rounded-full");
     expect(html).not.toContain("Opportunities");
   });
+
+  it("shows Control Center only when server-derived isSuperAdmin is true", () => {
+    const ordinary = renderToStaticMarkup(<SiteHeaderShell signedIn={true} />);
+    expect(ordinary).not.toContain("Control Center");
+    expect(ordinary).not.toContain('href="/workspace/admin"');
+
+    const admin = renderToStaticMarkup(
+      <SiteHeaderShell signedIn={true} isSuperAdmin={true} />,
+    );
+    expect(admin).toContain("Control Center");
+    expect(admin).toContain('href="/workspace/admin"');
+  });
 });
