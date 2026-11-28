@@ -1,12 +1,20 @@
 "use client";
 
 import { useActionState } from "react";
-import { Button } from "@/components/ui/button";
 import type { ProfileCompletenessMissing } from "@/features/player-profile/server/completeness";
 import {
   setDiscoverabilityAction,
   type SettingsActionState,
 } from "../actions";
+import {
+  studioHeading,
+  studioMuted,
+  studioPanel,
+  studioPrimaryBtn,
+  studioSecondaryBtn,
+  studioStatusErr,
+  studioStatusOk,
+} from "./studio/classes";
 
 const initialState: SettingsActionState = { ok: false, message: "" };
 
@@ -17,91 +25,112 @@ const MISSING_COPY: Record<ProfileCompletenessMissing, string> = {
   game_profile: "Add at least one game profile.",
 };
 
-// Master discoverability consent (P15-M2B.1).
-// Consent preference (is_discoverable) is separate from completeness and from
-// verification. Enable is blocked while incomplete (UI + RPC). Public directory
-// also requires completeness, so incomplete + consented stays invisible.
 export function DiscoverabilitySection({
   isDiscoverable,
   profileComplete,
   missing,
+  ownershipApproved = false,
 }: {
   isDiscoverable: boolean;
   profileComplete: boolean;
   missing: ProfileCompletenessMissing[];
+  /** Approved ownership with matching ID — display only; does not change consent storage. */
+  ownershipApproved?: boolean | undefined;
 }) {
   const [state, action, pending] = useActionState(setDiscoverabilityAction, initialState);
   const canEnable = profileComplete && !isDiscoverable;
 
   return (
     <section
+      id="studio-discovery"
       aria-labelledby="discoverability-heading"
-      className="rounded-lg border border-slate-200 bg-white p-5"
+      className={studioPanel}
     >
-      <h2 id="discoverability-heading" className="text-lg font-semibold">
-        Make my player profile discoverable
+      <h2 id="discoverability-heading" className={studioHeading}>
+        Player discovery
       </h2>
-      <p className="mt-2 text-sm text-slate-600">
-        This switch stores your consent preference. A complete profile plus consent is required
-        before you can enable it. Appearing in the public player registry also requires an approved
-        BGMI ownership review with a matching Player ID. You can still share your public profile
-        URL and download a PNG without that review. Consent is never erased when review is missing
-        or invalidated. You can turn consent off at any time.
+      <p className={`mt-2 ${studioMuted}`}>
+        Your profile link and player card can be shared without ownership review. Appearing in the
+        public player directory requires a complete profile, your consent and approved BGMI
+        ownership.
       </p>
-      <p className="mt-3 text-sm">
-        Consent preference:{" "}
-        <strong>{isDiscoverable ? "Opted in" : "Opted out (default)"}</strong>
+      <p className={`mt-3 ${studioMuted}`}>
+        Consent is never erased when review is missing, rejected, or invalidated. You can turn
+        consent off at any time.
       </p>
-      <p className="mt-1 text-sm">
-        Registry listing:{" "}
-        <strong>
-          {isDiscoverable && profileComplete
-            ? "Consent saved — registry also needs approved ownership review"
-            : "Not listed in the public registry"}
-        </strong>
-      </p>
+
+      <ul className="mt-5 grid gap-2 sm:grid-cols-3" aria-label="Discovery eligibility">
+        <li className="rounded-[4px] border border-arena-line bg-arena-800 px-3 py-3 text-sm">
+          <p className="text-[11px] tracking-wide text-slate-light uppercase">Profile</p>
+          <p className={`mt-1 font-semibold ${profileComplete ? "text-success" : "text-warning"}`}>
+            {profileComplete ? "Complete" : "Incomplete"}
+          </p>
+        </li>
+        <li className="rounded-[4px] border border-arena-line bg-arena-800 px-3 py-3 text-sm">
+          <p className="text-[11px] tracking-wide text-slate-light uppercase">Consent</p>
+          <p className={`mt-1 font-semibold ${isDiscoverable ? "text-success" : "text-steel-100"}`}>
+            {isDiscoverable ? "Opted in" : "Opted out"}
+          </p>
+        </li>
+        <li className="rounded-[4px] border border-arena-line bg-arena-800 px-3 py-3 text-sm">
+          <p className="text-[11px] tracking-wide text-slate-light uppercase">Ownership</p>
+          <p
+            className={`mt-1 font-semibold ${ownershipApproved ? "text-success" : "text-warning"}`}
+          >
+            {ownershipApproved ? "Approved" : "Not approved yet"}
+          </p>
+        </li>
+      </ul>
+
       {!profileComplete ? (
-        <div className="mt-3 rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-950">
-          <p className="font-medium">Complete your profile before enabling discoverability.</p>
-          <ul className="mt-1 list-disc space-y-1 pl-5">
+        <div className="mt-4 rounded-[4px] border border-arena-line bg-arena-800 px-3 py-3 text-sm text-steel-100">
+          <p className="font-medium text-paper">Finish completeness before enabling discovery.</p>
+          <ul className="mt-1 list-disc space-y-1 pl-5 text-slate-light">
             {missing.map((item) => (
               <li key={item}>{MISSING_COPY[item]}</li>
             ))}
           </ul>
           {isDiscoverable ? (
-            <p className="mt-2">
-              Your consent is still saved as opted in, but you will not appear in public discovery
-              until the missing items are fixed.
+            <p className="mt-2 text-slate-light">
+              Consent is still saved as opted in, but you will not appear in public discovery until
+              missing items are fixed.
             </p>
           ) : null}
         </div>
       ) : null}
-      <p className="mt-3 text-sm text-slate-600">
-        Both this master switch and per-game visibility must be on for a game profile to appear
-        publicly.
+
+      <p className={`mt-4 ${studioMuted}`}>
+        Registry listing also needs approved ownership with a matching Player ID. Master consent and
+        per-game visibility must both be on for a game to appear publicly.
       </p>
-      <div className="mt-4 flex flex-wrap gap-3">
+
+      <div className="mt-5 flex flex-wrap gap-3">
         <form action={action}>
           <input type="hidden" name="is_discoverable" value="true" />
-          <Button type="submit" disabled={pending || !canEnable} aria-disabled={!canEnable}>
+          <button
+            type="submit"
+            disabled={pending || !canEnable}
+            aria-disabled={!canEnable}
+            className={studioPrimaryBtn}
+          >
             Enable discoverability
-          </Button>
+          </button>
         </form>
         <form action={action}>
           <input type="hidden" name="is_discoverable" value="false" />
-          <Button
+          <button
             type="submit"
-            variant="secondary"
             disabled={pending || !isDiscoverable}
+            className={studioSecondaryBtn}
           >
             Disable discoverability
-          </Button>
+          </button>
         </form>
       </div>
       {state.message.length > 0 ? (
         <p
           role={state.ok ? "status" : "alert"}
-          className={`mt-3 text-sm ${state.ok ? "text-slate-700" : "text-accent-600"}`}
+          className={`mt-3 ${state.ok ? studioStatusOk : studioStatusErr}`}
         >
           {state.message}
         </p>

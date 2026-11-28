@@ -43,6 +43,11 @@
   --color-accent-700: #9b0014;
   --color-accent-300: #ff8a96;
 
+  /* Identity Studio status (dark-surface AA text). */
+  --color-success: #34d399;
+  --color-warning: #fbbf24;
+  --color-danger: #f87171;
+
   /*
    * Ghost numerals: large decorative display type on paper only (3.42:1 on
    * white — passes the 3:1 large-text threshold; NOT approved for body text).

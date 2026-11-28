@@ -13,6 +13,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { SiteFooter } from "@/components/shared/site-footer";
 import { SiteHeaderShell } from "@/components/shared/site-header-shell";
+import { siteConfig } from "@/config/site";
 import { ArenaHero } from "./arena-hero";
 import { AudiencePathways } from "./audience-pathways";
 import { ClosingCTA } from "./closing-cta";
@@ -179,6 +180,16 @@ describe("Marketing navigation", () => {
     expect(footerHtml).not.toContain("/terms");
     expect(footerHtml).not.toContain("/privacy");
     expect(footerHtml).not.toMatch(/https?:\/\/(twitter|x|instagram|discord|youtube)/i);
+  });
+
+  it("footer copyright year is stable config (no Date during render)", () => {
+    expect(footerHtml).toContain(`© ${siteConfig.copyrightYear} ${siteConfig.name}`);
+    const footerSource = readFileSync(
+      join(marketingDir, "..", "shared", "site-footer.tsx"),
+      "utf8",
+    );
+    expect(footerSource).not.toMatch(/getFullYear\s*\(/);
+    expect(footerSource).not.toMatch(/new Date\s*\(/);
   });
 });
 

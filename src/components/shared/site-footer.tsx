@@ -26,7 +26,6 @@ const footerLinks = [
 ] as const;
 
 export function SiteFooter() {
-  const year = new Date().getFullYear();
   return (
     <footer className="bg-arena-950 w-full text-white">
       <div className="mx-auto w-full max-w-5xl px-4 py-12 sm:px-6">
@@ -75,7 +74,7 @@ export function SiteFooter() {
         </div>
         <div className="mt-8 flex flex-col gap-1 border-t border-white/15 pt-6 text-xs text-slate-400 sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © {year} {siteConfig.name}. All rights reserved.
+            © {siteConfig.copyrightYear} {siteConfig.name}. All rights reserved.
           </p>
           <p>Only players who choose to be discoverable appear in the directory.</p>
         </div>

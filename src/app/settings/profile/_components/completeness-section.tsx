@@ -1,4 +1,9 @@
 import type { ProfileCompletenessMissing } from "@/features/player-profile/server/completeness";
+import {
+  studioHeading,
+  studioMuted,
+  studioPanel,
+} from "./studio/classes";
 
 const MISSING_COPY: Record<ProfileCompletenessMissing, string> = {
   handle: "Add a handle.",
@@ -8,8 +13,8 @@ const MISSING_COPY: Record<ProfileCompletenessMissing, string> = {
 };
 
 // Derived completeness (D-G1-08 / P15-M2B.1). Same rule as the SQL helper
-// player_profile_is_complete. Not a verification or trust badge. Required
-// (with explicit consent) before public directory visibility.
+// player_profile_is_complete. Not a verification or trust badge.
+// P17: primary UI lives in IdentityHeader; this section remains available.
 export function CompletenessSection({
   complete,
   missing,
@@ -20,26 +25,26 @@ export function CompletenessSection({
   return (
     <section
       aria-labelledby="completeness-heading"
-      className="rounded-lg border border-slate-200 bg-white p-5"
+      className={studioPanel}
     >
-      <h2 id="completeness-heading" className="text-lg font-semibold">
+      <h2 id="completeness-heading" className={studioHeading}>
         Profile completeness
       </h2>
-      <p className="mt-2 text-sm">
+      <p className="mt-2 text-sm text-paper">
         Status: <strong>{complete ? "Complete" : "Incomplete"}</strong>
       </p>
       {complete ? (
-        <p className="mt-1 text-sm text-slate-600">
+        <p className={`mt-1 ${studioMuted}`}>
           Required fields are present (handle, display name, avatar or bio, and at least one game
           profile). Completeness is not verification — enable discoverability separately if you
           want to appear in the public directory.
         </p>
       ) : (
         <>
-          <p className="mt-1 text-sm text-slate-600">
+          <p className={`mt-1 ${studioMuted}`}>
             Finish these items before you can enable discoverability:
           </p>
-          <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-slate-600">
+          <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-slate-light">
             {missing.map((item) => (
               <li key={item}>{MISSING_COPY[item]}</li>
             ))}

@@ -1,13 +1,23 @@
 "use client";
 
 import { useActionState } from "react";
-import { Button } from "@/components/ui/button";
 import { AVATAR_MAX_BYTES } from "@/features/player-profile/schemas/avatar";
 import {
   removeAvatarAction,
   uploadAvatarAction,
   type SettingsActionState,
 } from "../actions";
+import {
+  studioDangerBtn,
+  studioHeading,
+  studioHelp,
+  studioLabel,
+  studioMuted,
+  studioPanel,
+  studioPrimaryBtn,
+  studioStatusErr,
+  studioStatusOk,
+} from "./studio/classes";
 
 const initialState: SettingsActionState = { ok: false, message: "" };
 
@@ -28,39 +38,36 @@ export function AvatarSection({
   );
   const message = uploadState.message || removeState.message;
   const ok = uploadState.message ? uploadState.ok : removeState.ok;
+  const maxKb = Math.floor(AVATAR_MAX_BYTES / 1024);
 
   return (
-    <section
-      aria-labelledby="avatar-heading"
-      className="rounded-lg border border-slate-200 bg-white p-5"
-    >
-      <h2 id="avatar-heading" className="text-lg font-semibold">
+    <section aria-labelledby="avatar-heading" className={studioPanel}>
+      <h2 id="avatar-heading" className={studioHeading}>
         Avatar
       </h2>
-      <p className="mt-2 text-sm text-slate-600">
-        Public portrait stored in the platform avatar bucket (PNG, JPEG, or WebP, max{" "}
-        {Math.floor(AVATAR_MAX_BYTES / 1024)} KB). Not used for BGMI ownership evidence.
+      <p className={`mt-2 ${studioMuted}`}>
+        Public portrait (PNG, JPEG, or WebP, max {maxKb} KB). Not used for BGMI ownership evidence.
       </p>
-      <div className="mt-4 flex flex-wrap items-center gap-4">
+      <div className="mt-5 flex flex-col gap-5 sm:flex-row sm:items-start">
         {avatarPublicUrl ? (
-          // eslint-disable-next-line @next/next/no-img-element -- public storage URL; avoid next/image remote config coupling
+          // eslint-disable-next-line @next/next/no-img-element -- public storage URL
           <img
             src={avatarPublicUrl}
             alt="Your current avatar"
-            width={96}
-            height={96}
-            className="size-24 rounded-md border border-slate-200 object-cover"
+            width={160}
+            height={160}
+            className="size-40 rounded-[8px] border border-arena-line object-cover"
           />
         ) : (
           <div
-            className="flex size-24 items-center justify-center rounded-md border border-dashed border-slate-300 bg-slate-50 text-xs text-slate-500"
+            className="flex size-40 items-center justify-center rounded-[8px] border border-dashed border-arena-line bg-arena-800 text-xs text-slate-light"
             aria-hidden="true"
           >
             No avatar
           </div>
         )}
-        <form action={uploadAction} className="flex min-w-[12rem] flex-1 flex-col gap-3">
-          <label htmlFor="settings-avatar" className="text-sm font-medium">
+        <form action={uploadAction} className="flex min-w-0 flex-1 flex-col gap-3">
+          <label htmlFor="settings-avatar" className={studioLabel}>
             Upload image
           </label>
           <input
@@ -69,24 +76,25 @@ export function AvatarSection({
             type="file"
             accept="image/png,image/jpeg,image/webp"
             required
-            className="block w-full text-sm text-slate-700 file:mr-3 file:rounded-md file:border-0 file:bg-slate-900 file:px-3 file:py-2 file:text-sm file:font-medium file:text-white"
+            className="block w-full text-sm text-steel-100 file:mr-3 file:min-h-[44px] file:rounded-[4px] file:border-0 file:bg-accent-600 file:px-3 file:py-2 file:text-sm file:font-semibold file:text-paper"
           />
-          <Button type="submit" disabled={uploadPending}>
+          <p className={studioHelp}>1:1 framing works best for the share card portrait.</p>
+          <button type="submit" disabled={uploadPending} className={studioPrimaryBtn}>
             {uploadPending ? "Uploading…" : "Upload avatar"}
-          </Button>
+          </button>
         </form>
       </div>
       {hasAvatar ? (
-        <form action={removeAction} className="mt-3">
-          <Button type="submit" variant="secondary" disabled={removePending}>
+        <form action={removeAction} className="mt-4">
+          <button type="submit" disabled={removePending} className={studioDangerBtn}>
             {removePending ? "Removing…" : "Remove avatar"}
-          </Button>
+          </button>
         </form>
       ) : null}
       {message.length > 0 ? (
         <p
           role={ok ? "status" : "alert"}
-          className={`mt-3 text-sm ${ok ? "text-emerald-800" : "text-accent-600"}`}
+          className={`mt-3 ${ok ? studioStatusOk : studioStatusErr}`}
         >
           {message}
         </p>

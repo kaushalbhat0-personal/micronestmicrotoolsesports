@@ -26,7 +26,8 @@ test.describe("P15-E2E surface acceptance (no secrets)", () => {
 
   test("anonymous settings hide verification upload", async ({ page }) => {
     await page.goto("/settings/profile");
-    await expect(page.getByRole("heading", { name: /profile settings/i })).toBeVisible();
+    // P17 Identity Studio: anonymous gate still uses the studio H1, without ownership upload.
+    await expect(page.getByRole("heading", { name: /your player identity/i })).toBeVisible();
     await expect(page.locator("#bgmi-ownership-verification")).toHaveCount(0);
     await page.screenshot({
       path: path.join(EVIDENCE, "settings-anon-gate.png"),

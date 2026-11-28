@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><title>FRAGIX — Where Competition Connects</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Oswald:wght@500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:'class',theme:{extend:{colors:{'arena-950':'#0A0E14','arena-900':'#11161F','arena-800':'#1C2534','arena-line':'rgba(255,255,255,0.14)','paper':'#FFFFFF','steel-100':'#F1F5F9','slate-light':'#94A3B8','accent-600':'#C8102E','accent-700':'#9B0014','accent-300':'#FF8A96','success':'#34D399','warning':'#FBBF24','danger':'#F87171'},fontFamily:{display:['Oswald','sans-serif'],sans:['Geist','sans-serif']},borderRadius:{'none':'0','sm':'2px','DEFAULT':'4px','md':'4px','lg':'6px','xl':'8px'}}}</script></head><body class="bg-arena-950 font-sans text-steel-100 antialiased selection:bg-accent-600 selection:text-paper min-h-screen"><header class="fixed top-0 left-0 w-full z-50 bg-arena-950/95 backdrop-blur-md border-b border-white/[0.12]"><div class="h-16 w-full max-w-[1440px] mx-auto px-6 flex items-center justify-between gap-6"><div class="flex items-center gap-10"><a class="flex items-center gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-paper" href="#"><div class="flex flex-col"><div class="flex items-center gap-1.5"><span class="font-display text-2xl font-bold tracking-wider text-paper uppercase leading-none group-hover:text-steel-100 transition-colors">FRAGIX</span><span class="w-1.5 h-1.5 bg-accent-600 rounded-[1px]"></span></div><span class="h-[2px] w-full bg-accent-600 mt-1 opacity-90"></span></div></a><nav class="hidden lg:flex items-center gap-8 text-[13px] tracking-[0.06em] uppercase" data-active-classes="text-paper font-semibold relative after:content-[''] after:absolute after:bottom-[-22px] after:left-0 after:w-full after:h-[2px] after:bg-accent-600"><a class="text-slate-light hover:text-paper transition-colors py-1" href="#">Arena</a><a class="text-slate-light hover:text-paper transition-colors py-1" href="#">Tournaments</a><a class="text-slate-light hover:text-paper transition-colors py-1" href="#">Teams</a><a class="text-slate-light hover:text-paper transition-colors py-1" href="#">Players</a><a aria-current="page" class="transition-colors py-1 text-paper font-semibold relative after:content-[''] after:absolute after:bottom-[-22px] after:left-0 after:w-full after:h-[2px] after:bg-accent-600" href="#">Identity Studio</a></nav></div><div class="flex items-center gap-5"><button class="flex items-center gap-2 px-3 py-1.5 rounded bg-arena-900 border border-white/[0.08] hover:border-white/[0.18] text-slate-light hover:text-steel-100 transition-all text-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-paper" type="button"><span class="material-symbols-outlined text-[16px]">search</span><span class="hidden sm:inline font-mono text-[11px] text-slate-light/80">⌘K</span></button><button aria-label="Notifications" class="relative p-2 rounded bg-transparent hover:bg-arena-900 text-slate-light hover:text-paper transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-paper" type="button"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-accent-600 ring-2 ring-arena-950 animate-pulse"></span></button><div class="h-4 w-px bg-white/[0.14]"></div><div class="flex items-center gap-1.5 px-2.5 py-1 rounded bg-arena-900 border border-white/[0.08] text-xs font-mono text-slate-light hover:text-steel-100 cursor-pointer select-none"><span class="material-symbols-outlined text-[14px] text-accent-300">public</span><span class="tracking-wider text-paper font-semibold">IN</span><span class="text-[10px] text-slate-light">/ IND</span></div><div class="flex items-center gap-3 pl-1"><div class="text-right hidden md:block select-none"><div class="text-xs font-semibold text-paper leading-tight tracking-wide">Aarav Mehta</div><div class="text-[11px] font-mono text-slate-light leading-none">@aarav_fragix</div></div><div class="relative"><div class="w-9 h-9 rounded-sm bg-arena-800 border border-white/[0.14] overflow-hidden flex items-center justify-center"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div><div class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-[1px] bg-success ring-2 ring-arena-950"></div></div></div></div></div></header><main class="w-full pt-16 bg-arena-950 min-h-[calc(100vh-80px)]"><div class="flex flex-col w-full text-steel-100 antialiased selection:bg-accent-600 selection:text-paper pb-24">
+<!-- Top Ambient Glow (Subtle charcoal / deep red tint confined to top) -->
+<div class="relative w-full max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 pt-8">
+<div class="absolute -top-10 left-1/4 w-[600px] h-[280px] bg-accent-600/[0.04] blur-[120px] pointer-events-none -z-10"></div>
+<div class="absolute top-20 right-10 w-[450px] h-[320px] bg-arena-800/[0.3] blur-[100px] pointer-events-none -z-10"></div>
+<!-- 1. IDENTITY HEADER -->
+<header class="w-full mb-8">
+<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-6 border-b border-white/[0.08]">
+<div>
+<div class="flex items-center gap-2 mb-2">
+<span class="inline-block w-2 h-2 bg-accent-600 rounded-[1px]"></span>
+<span class="font-mono text-[11px] uppercase tracking-[0.2em] text-accent-300">Identity Studio • BGMI Native</span>
+</div>
+<h1 class="font-display text-4xl sm:text-5xl font-bold tracking-tight text-paper uppercase leading-none">
+            Your Player Identity
+          </h1>
+<p class="text-slate-light text-sm sm:text-base mt-2 font-normal">
+            Build your identity. Make your presence known across competitive scrims and global circuits.
+          </p>
+</div>
+<!-- Global Save State Indicator -->
+<div class="flex items-center gap-3 shrink-0">
+<div aria-live="polite" class="flex items-center gap-2 px-3 py-1.5 rounded-[4px] bg-arena-900 border border-white/[0.1] text-xs font-mono text-slate-light" id="save-status" role="status">
+<span class="w-2 h-2 rounded-full bg-success"></span>
+<span class="text-steel-100 font-medium">All changes saved</span>
+<span class="text-[10px] text-slate-light/60">14:02 IST</span>
+</div>
+<a class="lg:hidden flex items-center gap-1.5 px-3 py-1.5 rounded-[4px] bg-arena-800 text-xs font-mono text-paper hover:bg-arena-800/80 transition-colors" href="#preview-card">
+<span class="material-symbols-outlined text-sm">visibility</span>
+<span>Jump to Preview</span>
+</a>
+</div>
+</div>
+<!-- Quick Player Bar & Completeness Meter -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-4 mt-6"><div class="md:col-span-7 bg-arena-900 border border-white/[0.08] rounded-[4px] p-4 flex items-center justify-between gap-4"><div class="flex items-center gap-4 min-w-0"><div class="w-16 h-16 rounded-[4px] bg-arena-800 border-2 border-accent-600/80 overflow-hidden relative shrink-0"><img alt="Avatar" class="w-full h-full object-cover" id="header-avatar-img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBtycDzGhW2v-_XcKBHKaLddPkbiP_b-qkOREWOgOtKwkqP-cmiXBJCQ0QczGBJCXTLcxyde3audKLmzcSfsRj0NXmaY6ssYLC2_c-EuZg3ZYppLI9d9WRaXRo0_kSfhlyI9NCfq6jZIPYo8goUSiIRLANzataj2FyiKQAr7aK5TQrbzWjR3jYlmM3zmJ2Qqk_gmaYK8uMZXhbI-qlOVvSmXX9PtkS7awdvVXiOBocuTVQTlDZd2KbyMUcsqRwE"/></div><div class="min-w-0"><div class="flex items-center gap-2"><span class="font-display text-xl font-bold uppercase tracking-wide text-paper truncate" id="header-display-name">Aarav Mehta</span></div><div class="flex items-center gap-2 text-xs font-mono text-slate-light mt-0.5"><span class="text-steel-100" id="header-handle">@aarav_fragix</span><span class="text-white/20">•</span><span class="text-slate-light">India (IN)</span><span class="text-white/20">•</span><span class="text-accent-300 font-mono text-[11px]">IGN: AaravBGMI</span></div></div></div><div class="hidden sm:flex flex-col items-end text-right shrink-0 border-l border-white/[0.08] pl-4"><span class="text-[10px] uppercase font-mono tracking-widest text-slate-light">Game Identity</span><span class="font-mono text-xs font-semibold text-paper">BGMI</span><span class="text-[10px] text-accent-300 font-mono flex items-center gap-1 mt-1">Assaulter</span></div></div><div class="md:col-span-5 bg-arena-900 border border-white/[0.08] rounded-[4px] p-4 flex flex-col justify-between"><div class="flex items-center justify-between mb-2"><div class="flex items-center gap-2"><span class="material-symbols-outlined text-accent-300 text-sm">checklist</span><span class="text-xs font-display uppercase tracking-wider text-paper">Profile Completeness</span></div><span class="font-mono text-xs font-bold text-paper"><span class="text-accent-300">7</span> / 8 Fields Completed</span></div><div class="w-full bg-arena-800 h-2 rounded-[2px] overflow-hidden my-1 relative"><div class="h-full bg-accent-600 transition-all duration-500 rounded-[2px]" style="width: 87.5%"></div></div><div class="flex items-center justify-between text-[11px] font-mono mt-1"><span class="text-slate-light/80 italic">Completeness is not verification</span><span class="text-accent-300 hover:text-paper cursor-pointer uppercase font-semibold transition-colors">Edit Next →</span></div></div></div>
+</header>
+<!-- MAIN TWO-COLUMN WORKSPACE -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<!-- ============================================================== -->
+<!-- LEFT COLUMN: EDITOR STACK (~60% width -> 7 cols on lg)       -->
+<!-- ============================================================== -->
+<main class="lg:col-span-7 flex flex-col gap-6">
+<!-- MODULE 1: PERSONAL IDENTITY -->
+<section class="bg-arena-900 border border-white/[0.08] rounded-[4px] p-5 sm:p-6 transition-all">
+<div class="flex items-center justify-between pb-4 border-b border-white/[0.08] mb-6">
+<div class="flex items-center gap-3">
+<span class="font-mono text-xs font-bold px-2 py-0.5 rounded-[2px] bg-arena-800 text-accent-300 border border-white/[0.06]">01</span>
+<div>
+<h2 class="font-display text-xl font-bold uppercase tracking-wide text-paper">Personal Identity</h2>
+<p class="text-xs text-slate-light">Universal competitive persona visible across all game titles.</p>
+</div>
+</div>
+<span class="text-[11px] font-mono text-success flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">check_circle</span> Ready
+            </span>
+</div>
+<div class="flex flex-col gap-5">
+<!-- Avatar Upload Area -->
+<div>
+<label class="block text-xs uppercase font-mono tracking-wider text-slate-light mb-2">Avatar &amp; Esports Headshot</label>
+<div class="flex flex-col sm:flex-row sm:items-center gap-4 bg-arena-950 p-4 rounded-[4px] border border-white/[0.06]">
+<div class="w-20 h-20 rounded-[4px] bg-arena-800 border-2 border-white/[0.14] overflow-hidden shrink-0 relative group">
+<img class="w-full h-full object-cover" data-alt="Competitive esports gamer headshot avatar square portrait dark lighting red accent" id="editor-avatar-img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC0KCsmXJW480RM69v4wBQHOylO6r5sebfu6U0VrJq8SJ_JvnKkG7cTuUS-A0fGJX_DQThe3zE3VvQ2w5hRTDiXJ1n_iDV25jqnd0XqsR_ksBd63j_rXJ9b5bjqWPhu52e6uRRSmjGn3Ar0W6vGLqU2u9_0sJzDbrC0wlDAEBT9wBLrWKfNP1G4x7KMtUF4lN_c-Dv7b98g3eIiyC7buQwwhKie18kzpcBF11zqjxNWeC-6zWnYYUaWjdB3Q1Jz"/>
+<div class="absolute inset-0 bg-arena-950/60 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity cursor-pointer">
+<span class="material-symbols-outlined text-paper text-xl">upload</span>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<div class="flex flex-wrap items-center gap-2">
+<button class="h-9 px-4 rounded-[4px] bg-arena-800 hover:bg-arena-800/80 text-paper text-xs font-mono tracking-wide uppercase border border-white/[0.12] transition-colors flex items-center gap-2 focus:outline-none focus:ring-2 focus:ring-paper" type="button">
+<span class="material-symbols-outlined text-[16px]">file_upload</span>
+                      Upload New Photo
+                    </button>
+<button class="h-9 px-3 rounded-[4px] bg-transparent hover:bg-arena-800 text-slate-light hover:text-danger text-xs font-mono tracking-wide uppercase transition-colors" type="button">
+                      Remove
+                    </button>
+</div>
+<p class="text-[11px] text-slate-light/70 font-mono">
+                    PNG, JPG, or WEBP up to 5MB. 1:1 square ratio recommended for sharp card framing.
+                  </p>
+</div>
+</div>
+</div>
+<!-- Fields: Display Name & Universal Handle -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div>
+<label class="block text-xs uppercase font-mono tracking-wider text-slate-light mb-1.5" for="display-name-input">
+                  Display Name <span class="text-accent-300">*</span>
+</label>
+<div class="relative">
+<input class="w-full h-11 px-3.5 bg-arena-950 border border-white/[0.12] focus:border-accent-600 focus:outline-none focus:ring-1 focus:ring-accent-600 text-paper text-sm rounded-[4px] transition-all font-sans" id="display-name-input" placeholder="Real name or primary alias" type="text" value="Aarav Mehta"/>
+</div>
+<p class="text-[10px] text-slate-light/60 font-mono mt-1">Rendered prominently on FRAGIX tournament rosters.</p>
+</div>
+<div>
+<div class="flex items-center justify-between mb-1.5">
+<label class="block text-xs uppercase font-mono tracking-wider text-slate-light" for="handle-input">
+                    FRAGIX Handle
+                  </label>
+<span class="text-[10px] font-mono text-slate-light">Cooldown locked</span>
+</div>
+<div class="relative flex items-center">
+<span class="absolute left-3 font-mono text-sm text-slate-light select-none">@</span>
+<input class="w-full h-11 pl-8 pr-3.5 bg-arena-950/60 border border-white/[0.06] text-slate-light text-sm rounded-[4px] font-mono cursor-not-allowed select-none" id="handle-input" readonly="" type="text" value="aarav_fragix"/>
+</div>
+<p class="text-[10px] text-slate-light/60 font-mono mt-1">Permanent slug: fragix.gg/aarav_fragix</p>
+</div>
+</div>
+<!-- Country / Region -->
+<div>
+<label class="block text-xs uppercase font-mono tracking-wider text-slate-light mb-1.5" for="region-select">
+                Country / National Circuit <span class="text-accent-300">*</span>
+</label>
+<div class="relative">
+<select class="w-full h-11 px-3.5 bg-arena-950 border border-white/[0.12] focus:border-accent-600 focus:outline-none focus:ring-1 focus:ring-accent-600 text-paper text-sm rounded-[4px] appearance-none font-sans cursor-pointer" id="region-select">
+<option selected="" value="IN">India (IN) — South Asia Zone</option>
+<option value="NP">Nepal (NP)</option>
+<option value="BD">Bangladesh (BD)</option>
+<option value="AE">United Arab Emirates (AE) — Middle East</option>
+<option value="SG">Singapore (SG) — SEA Zone</option>
+</select>
+<div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-slate-light">
+<span class="material-symbols-outlined text-sm">unfold_more</span>
+</div>
+</div>
+</div>
+<!-- Short Bio -->
+<div>
+<div class="flex items-center justify-between mb-1.5">
+<label class="block text-xs uppercase font-mono tracking-wider text-slate-light" for="bio-input">
+                  Short Bio / Competitive Resume
+                </label>
+<span class="text-[10px] font-mono text-slate-light" id="bio-char-count">84 / 160</span>
+</div>
+<textarea class="w-full p-3 bg-arena-950 border border-white/[0.12] focus:border-accent-600 focus:outline-none focus:ring-1 focus:ring-accent-600 text-paper text-sm rounded-[4px] transition-all resize-none font-sans leading-relaxed" id="bio-input" maxlength="160" placeholder="Mention scrim experience, team history, or competitive aspirations..." rows="3">Competitive BGMI Assaulter for Team Vanguard. 3+ years competitive scrims. PMGC aspirant.</textarea>
+<p class="text-[10px] text-slate-light/60 font-mono mt-1">Shown in scout searches and player hovercards.</p>
+</div>
+</div>
+</section>
+<!-- MODULE 2: GAME IDENTITY — BGMI -->
+<section class="bg-arena-900 border border-white/[0.08] rounded-[4px] p-5 sm:p-6 transition-all relative overflow-hidden"><div class="absolute top-0 left-0 w-1.5 h-full bg-accent-600"></div><div class="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-white/[0.08] mb-6 gap-2"><div class="flex items-center gap-3"><span class="font-mono text-xs font-bold px-2 py-0.5 rounded-[2px] bg-arena-800 text-accent-300 border border-white/[0.06]">02</span><div><div class="flex items-center gap-2"><h2 class="font-display text-xl font-bold uppercase tracking-wide text-paper">Game Identity • BGMI</h2><span class="px-2 py-0.5 rounded-[2px] bg-accent-600/20 text-accent-300 border border-accent-600/40 text-[10px] font-mono uppercase font-bold tracking-wider">Active Title</span></div><p class="text-xs text-slate-light">Battlegrounds Mobile India tactical role, playstyle, and verified player parameters.</p></div></div><div class="flex items-center gap-1.5 text-[11px] font-mono text-slate-light bg-arena-950 px-2.5 py-1 rounded-[2px] border border-white/[0.06] self-start sm:self-auto"><span class="material-symbols-outlined text-[13px] text-accent-300">sports_esports</span><span>v3.4 Erangel Core</span></div></div><div class="flex flex-col gap-6"><div><label class="block text-xs uppercase font-mono tracking-wider text-slate-light mb-1.5" for="ign-input">Exact In-Game Name (IGN) <span class="text-accent-300">*</span></label><div class="relative"><input class="w-full h-11 px-3.5 bg-arena-950 border border-white/[0.12] focus:border-accent-600 focus:outline-none focus:ring-1 focus:ring-accent-600 text-paper text-sm rounded-[4px] font-mono transition-all font-semibold tracking-wide" id="ign-input" placeholder="Enter your exact in-game alias" type="text" value="AaravBGMI"/></div><p class="text-[10px] text-slate-light/60 font-mono mt-1">Must match your in-game character card for tournament lobby joins.</p></div><div><div class="flex items-center justify-between mb-2"><label class="block text-xs uppercase font-mono tracking-wider text-slate-light">Primary Role <span class="text-accent-300">*</span></label><span class="text-[11px] font-mono text-slate-light/70">Single-select for Share Card</span></div><div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" id="role-selector"><button class="role-chip group text-left p-3 rounded-[4px] bg-arena-950 border border-white/[0.1] hover:border-white/[0.25] transition-all flex flex-col justify-between h-20 focus:outline-none focus-visible:ring-2 focus-visible:ring-paper" data-role="IGL" type="button"><div class="flex items-center justify-between w-full"><span class="font-display uppercase text-sm tracking-wider text-steel-100 group-hover:text-paper font-semibold">IGL</span><span class="radio-indicator w-3 h-3 rounded-full border border-white/20 flex items-center justify-center"></span></div><span class="text-[10px] font-mono text-slate-light leading-none">In-Game Leader</span></button><button class="role-chip group text-left p-3 rounded-[4px] bg-accent-600/10 border-2 border-accent-600 transition-all flex flex-col justify-between h-20 focus:outline-none focus-visible:ring-2 focus-visible:ring-paper" data-role="ASSAULTER" type="button"><div class="flex items-center justify-between w-full"><span class="font-display uppercase text-sm tracking-wider text-paper font-bold">Assaulter</span><span class="radio-indicator w-3 h-3 rounded-full bg-accent-600 flex items-center justify-center ring-2 ring-accent-600/30"><span class="w-1.5 h-1.5 bg-paper rounded-full"></span></span></div><span class="text-[10px] font-mono text-accent-300 leading-none">Entry Fragger</span></button><button class="role-chip group text-left p-3 rounded-[4px] bg-arena-950 border border-white/[0.1] hover:border-white/[0.25] transition-all flex flex-col justify-between h-20 focus:outline-none focus-visible:ring-2 focus-visible:ring-paper" data-role="SUPPORT" type="button"><div class="flex items-center justify-between w-full"><span class="font-display uppercase text-sm tracking-wider text-steel-100 group-hover:text-paper font-semibold">Support</span><span class="radio-indicator w-3 h-3 rounded-full border border-white/20 flex items-center justify-center"></span></div><span class="text-[10px] font-mono text-slate-light leading-none">Utility &amp; Cover</span></button><button class="role-chip group text-left p-3 rounded-[4px] bg-arena-950 border border-white/[0.1] hover:border-white/[0.25] transition-all flex flex-col justify-between h-20 focus:outline-none focus-visible:ring-2 focus-visible:ring-paper" data-role="SCOUT" type="button"><div class="flex items-center justify-between w-full"><span class="font-display uppercase text-sm tracking-wider text-steel-100 group-hover:text-paper font-semibold">Scout</span><span class="radio-indicator w-3 h-3 rounded-full border border-white/20 flex items-center justify-center"></span></div><span class="text-[10px] font-mono text-slate-light leading-none">Recon &amp; DMR</span></button></div></div><div><label class="block text-xs uppercase font-mono tracking-wider text-slate-light mb-2">Primary Matchmaking Region / Server</label><div class="flex flex-wrap gap-2" id="server-chips"><button class="server-chip h-9 px-3.5 rounded-[4px] bg-accent-600/15 border border-accent-600 text-xs font-mono font-semibold text-paper flex items-center gap-1.5 focus:outline-none" type="button"><span class="w-1.5 h-1.5 rounded-full bg-accent-600"></span>India</button><button class="server-chip h-9 px-3.5 rounded-[4px] bg-arena-950 border border-white/[0.1] hover:border-white/[0.2] text-xs font-mono text-slate-light hover:text-paper flex items-center gap-1.5 focus:outline-none" type="button">Asia</button><button class="server-chip h-9 px-3.5 rounded-[4px] bg-arena-950 border border-white/[0.1] hover:border-white/[0.2] text-xs font-mono text-slate-light hover:text-paper flex items-center gap-1.5 focus:outline-none" type="button">Europe</button><button class="server-chip h-9 px-3.5 rounded-[4px] bg-arena-950 border border-white/[0.1] hover:border-white/[0.2] text-xs font-mono text-slate-light hover:text-paper flex items-center gap-1.5 focus:outline-none" type="button">North America</button><button class="server-chip h-9 px-3.5 rounded-[4px] bg-arena-950 border border-white/[0.1] hover:border-white/[0.2] text-xs font-mono text-slate-light hover:text-paper flex items-center gap-1.5 focus:outline-none" type="button">South America</button><button class="server-chip h-9 px-3.5 rounded-[4px] bg-arena-950 border border-white/[0.1] hover:border-white/[0.2] text-xs font-mono text-slate-light hover:text-paper flex items-center gap-1.5 focus:outline-none" type="button">Middle East</button></div></div><div class="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-2 border-t border-white/[0.06]"><div><label class="block text-xs uppercase font-mono tracking-wider text-slate-light mb-2">Competitive Play Modes</label><div class="flex flex-wrap gap-1.5"><button class="multi-chip h-8 px-3 rounded-[4px] bg-arena-800 text-paper border border-white/[0.15] text-xs font-mono flex items-center gap-1 select-none" type="button"><span class="material-symbols-outlined text-[13px] text-accent-300">check</span> Squad</button><button class="multi-chip h-8 px-3 rounded-[4px] bg-arena-950 text-slate-light border border-white/[0.08] hover:border-white/[0.18] text-xs font-mono select-none" type="button">Duo</button><button class="multi-chip h-8 px-3 rounded-[4px] bg-arena-950 text-slate-light border border-white/[0.08] hover:border-white/[0.18] text-xs font-mono select-none" type="button">Solo</button><button class="multi-chip h-8 px-3 rounded-[4px] bg-arena-800 text-paper border border-white/[0.15] text-xs font-mono flex items-center gap-1 select-none" type="button"><span class="material-symbols-outlined text-[13px] text-accent-300">check</span> TPP</button><button class="multi-chip h-8 px-3 rounded-[4px] bg-arena-950 text-slate-light border border-white/[0.08] hover:border-white/[0.18] text-xs font-mono select-none" type="button">FPP</button></div></div><div><label class="block text-xs uppercase font-mono tracking-wider text-slate-light mb-2">Scrim &amp; Tourney Availability</label><div class="flex flex-wrap gap-1.5"><button class="multi-chip h-8 px-3 rounded-[4px] bg-arena-800 text-paper border border-white/[0.15] text-xs font-mono flex items-center gap-1 select-none" type="button"><span class="material-symbols-outlined text-[13px] text-accent-300">check</span> Weeknights</button><button class="multi-chip h-8 px-3 rounded-[4px] bg-arena-800 text-paper border border-white/[0.15] text-xs font-mono flex items-center gap-1 select-none" type="button"><span class="material-symbols-outlined text-[13px] text-accent-300">check</span> Weekends</button><button class="multi-chip h-8 px-3 rounded-[4px] bg-arena-950 text-slate-light border border-white/[0.08] hover:border-white/[0.18] text-xs font-mono select-none" type="button">Mornings</button><button class="multi-chip h-8 px-3 rounded-[4px] bg-arena-950 text-slate-light border border-white/[0.08] hover:border-white/[0.18] text-xs font-mono select-none" type="button">Afternoons</button><button class="multi-chip h-8 px-3 rounded-[4px] bg-arena-950 text-slate-light border border-white/[0.08] hover:border-white/[0.18] text-xs font-mono select-none" type="button">Evenings</button><button class="multi-chip h-8 px-3 rounded-[4px] bg-arena-950 text-slate-light border border-white/[0.08] hover:border-white/[0.18] text-xs font-mono select-none" type="button">Flexible</button></div></div></div><div class="pt-2 border-t border-white/[0.06]"><details class="group bg-arena-950 border border-white/[0.08] rounded-[4px] overflow-hidden" open=""><summary class="flex items-center justify-between p-4 cursor-pointer select-none hover:bg-arena-900/60 transition-colors"><div class="flex items-center gap-2"><span class="material-symbols-outlined text-slate-light text-base group-open:text-accent-300">lock</span><span class="font-display uppercase text-sm tracking-wider text-paper font-semibold">Private BGMI Player ID (Numeric)</span><span class="px-2 py-0.5 rounded-[2px] bg-arena-800 text-[10px] font-mono text-slate-light uppercase">Confidential</span></div><span class="material-symbols-outlined text-slate-light group-open:rotate-180 transition-transform">expand_more</span></summary><div class="p-4 pt-1 border-t border-white/[0.04] bg-arena-950/40"><div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center"><div class="sm:col-span-8"><div class="relative"><input class="w-full h-10 px-3 bg-arena-900 border border-white/[0.12] text-paper text-sm font-mono rounded-[4px] focus:outline-none focus:border-accent-600 tracking-wider" type="text" value="5183920194"/><span class="absolute right-3 top-2.5 font-mono text-[10px] text-slate-light/60">10-DIGIT UID</span></div></div><div class="sm:col-span-4"><button class="w-full h-10 px-3 bg-arena-800 hover:bg-arena-800/80 text-steel-100 hover:text-paper text-xs font-mono uppercase tracking-wider rounded-[4px] border border-white/[0.1] transition-colors" type="button">Re-verify ID</button></div></div><p class="text-[11px] text-slate-light font-mono mt-2 leading-relaxed flex items-center gap-1.5"><span class="material-symbols-outlined text-[13px] text-warning">shield</span>Strict policy: This numeric ID is NEVER rendered on your public profile, share cards, or vector exports.</p></div></details></div><div class="pt-2 flex items-center justify-between"><span class="text-[11px] font-mono text-slate-light">Auto-syncs with FRAGIX Arena Scrim Bot</span><button class="h-11 px-6 rounded-[4px] bg-accent-600 hover:bg-accent-700 text-paper font-display uppercase tracking-widest text-sm font-bold transition-all shadow-sm flex items-center gap-2 focus:outline-none focus:ring-2 focus:ring-paper" id="save-bgmi-btn" type="button"><span class="material-symbols-outlined text-base">save</span>Save BGMI Profile</button></div></div></section>
+<!-- MODULE 3: PLAYER DISCOVERY & NETWORK VISIBILITY -->
+<section class="bg-arena-900 border border-white/[0.08] rounded-[4px] p-5 sm:p-6 transition-all">
+<div class="flex items-center justify-between pb-4 border-b border-white/[0.08] mb-5">
+<div class="flex items-center gap-3">
+<span class="font-mono text-xs font-bold px-2 py-0.5 rounded-[2px] bg-arena-800 text-accent-300 border border-white/[0.06]">03</span>
+<div>
+<h2 class="font-display text-xl font-bold uppercase tracking-wide text-paper">Discovery &amp; Network Visibility</h2>
+<p class="text-xs text-slate-light">Manage how team scouts and tournament organizers find your profile.</p>
+</div>
+</div>
+</div>
+<!-- Calm Policy Explainer Box -->
+<div class="p-4 rounded-[4px] bg-arena-950 border border-white/[0.06] mb-5">
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-steel-100 text-lg shrink-0 mt-0.5">explore</span>
+<div class="text-xs text-slate-light leading-relaxed">
+<strong class="text-paper font-medium">Clear separation of link sharing vs. public index:</strong>
+                Sharing your direct profile link or PNG card always works, even without discovery enabled. The FRAGIX Talent Directory requires complete profile, active consent, and verified game ownership.
+              </div>
+</div>
+</div>
+<!-- Main Discovery Opt-in Toggle -->
+<div class="flex items-center justify-between p-4 bg-arena-950 border border-white/[0.08] rounded-[4px] mb-6">
+<div class="pr-4">
+<div class="font-display uppercase text-sm tracking-wider text-paper font-semibold">
+                Appear in Global Player Discovery
+              </div>
+<p class="text-xs text-slate-light font-sans mt-0.5">
+                Allows verified Tier 1 &amp; Tier 2 esports organizations to scout you via role, IGN, and scrim stats.
+              </p>
+</div>
+<!-- Custom Toggle -->
+<label class="relative inline-flex items-center cursor-pointer shrink-0">
+<input checked="" class="sr-only peer" id="discovery-toggle" type="checkbox"/>
+<div class="w-11 h-6 bg-arena-800 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-paper after:border-arena-800 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-accent-600"></div>
+</label>
+</div>
+<!-- Eligibility Checklist (Calm Informational Pills) -->
+<div class="space-y-2">
+<span class="text-[11px] uppercase font-mono tracking-wider text-slate-light">Discovery Eligibility Criteria</span>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+<div class="p-2.5 bg-arena-950 rounded-[4px] border border-white/[0.06] flex items-center gap-2">
+<span class="material-symbols-outlined text-success text-base">check_circle</span>
+<div class="min-w-0">
+<div class="text-xs font-mono font-medium text-paper">Profile Complete</div>
+<div class="text-[10px] text-slate-light font-mono">All required fields</div>
+</div>
+</div>
+<div class="p-2.5 bg-arena-950 rounded-[4px] border border-white/[0.06] flex items-center gap-2">
+<span class="material-symbols-outlined text-success text-base">check_circle</span>
+<div class="min-w-0">
+<div class="text-xs font-mono font-medium text-paper">Consent Active</div>
+<div class="text-[10px] text-slate-light font-mono">Explicit opt-in granted</div>
+</div>
+</div>
+<div class="p-2.5 bg-arena-950 rounded-[4px] border border-warning/20 flex items-center gap-2">
+<span class="material-symbols-outlined text-warning text-base">hourglass_top</span>
+<div class="min-w-0">
+<div class="text-xs font-mono font-medium text-warning">BGMI Ownership</div>
+<div class="text-[10px] text-slate-light font-mono">Review in progress</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Progressive Disclosure: Per-Game Directory Visibility -->
+<details class="group mt-5 pt-4 border-t border-white/[0.06]">
+<summary class="flex items-center justify-between cursor-pointer select-none text-xs font-mono uppercase tracking-wider text-slate-light hover:text-paper transition-colors">
+<span class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">tune</span>
+                Per-Game Directory Visibility Settings
+              </span>
+<span class="material-symbols-outlined text-sm group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<div class="mt-3 p-3 bg-arena-950 rounded-[4px] space-y-3">
+<div class="flex items-center justify-between text-xs font-sans">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-success"></span>
+<span class="text-paper font-medium">Battlegrounds Mobile India (BGMI)</span>
+</div>
+<span class="text-success font-mono text-[11px]">Visible (Pending Final Check)</span>
+</div>
+<div class="flex items-center justify-between text-xs font-sans opacity-50">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-slate-light"></span>
+<span class="text-steel-100 font-medium">Valorant Mobile (Upcoming)</span>
+</div>
+<span class="text-slate-light font-mono text-[11px]">Unlinked</span>
+</div>
+</div>
+</details>
+</section>
+<!-- MODULE 4: BGMI OWNERSHIP TRUST & VERIFICATION -->
+<section class="bg-arena-900 border border-white/[0.08] rounded-[4px] p-5 sm:p-6 transition-all">
+<div class="flex items-center justify-between pb-4 border-b border-white/[0.08] mb-5">
+<div class="flex items-center gap-3">
+<span class="font-mono text-xs font-bold px-2 py-0.5 rounded-[2px] bg-arena-800 text-accent-300 border border-white/[0.06]">04</span>
+<div>
+<h2 class="font-display text-xl font-bold uppercase tracking-wide text-paper">BGMI Account Ownership</h2>
+<p class="text-xs text-slate-light">Esports integrity screening to prevent account sharing and smurfing.</p>
+</div>
+</div>
+</div>
+<!-- Status Banner (Calm Informative Neutral - No loud alarm) -->
+<div class="p-4 rounded-[4px] bg-arena-950 border border-white/[0.1] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-4">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-[4px] bg-warning/10 border border-warning/20 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-warning text-lg">pending</span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<span class="text-xs font-mono uppercase tracking-widest text-warning font-semibold">Status: Pending Manual Review</span>
+<span class="text-white/20">•</span>
+<span class="text-[11px] font-mono text-slate-light">Ticket #FRX-88219</span>
+</div>
+<p class="text-xs text-steel-100 font-sans mt-0.5">
+                  Screenshot evidence submitted on <span class="text-paper font-mono">Oct 24, 2024 (16:40 IST)</span>.
+                </p>
+</div>
+</div>
+<span class="px-2.5 py-1 rounded-[2px] bg-arena-800 text-[10px] font-mono text-slate-light border border-white/[0.08] uppercase whitespace-nowrap">
+              ETA: &lt; 12 Hours
+            </span>
+</div>
+<p class="text-xs text-slate-light font-sans leading-relaxed mb-4">
+            Our referee team verifies that your numeric Player ID matches your in-game profile card screenshot. Verification proofs remain 100% confidential and are never archived in public directories or shown on your share card.
+          </p>
+<div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-white/[0.06]">
+<div class="flex items-center gap-4 text-xs font-mono">
+<button class="text-accent-300 hover:text-paper transition-colors underline underline-offset-4" type="button">
+                Update Proof Screenshot
+              </button>
+<button class="text-slate-light/70 hover:text-danger transition-colors" type="button">
+                Withdraw Submission
+              </button>
+</div>
+<span class="text-[11px] font-mono text-slate-light/60 flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">gavel</span> FRAGIX Fair Play Protocol 2.1
+            </span>
+</div>
+</section>
+<!-- MODULE 5: ACCOUNT & DATA CONTROLS (Visually separated bottom section) -->
+<section class="bg-arena-900 border border-white/[0.08] rounded-[4px] p-5 sm:p-6 transition-all mt-4"><div class="flex items-center gap-3 pb-4 border-b border-white/[0.08] mb-5"><span class="font-mono text-xs font-bold px-2 py-0.5 rounded-[2px] bg-arena-800 text-slate-light border border-white/[0.06]">05</span><div><h2 class="font-display text-xl font-bold uppercase tracking-wide text-paper">Account &amp; Data Controls</h2><p class="text-xs text-slate-light">Handle cooldown locks and player identity management.</p></div></div><div class="p-4 bg-arena-950 rounded-[4px] border border-white/[0.06] mb-6 flex items-start gap-3"><span class="material-symbols-outlined text-slate-light text-lg shrink-0 mt-0.5">schedule</span><div><div class="text-xs font-mono uppercase tracking-wider text-paper font-semibold">Handle Change Cooldown Active</div><p class="text-xs text-slate-light font-sans mt-0.5 leading-relaxed">You recently changed your universal handle to <code class="text-paper font-mono bg-arena-900 px-1 py-0.5 rounded-[2px]">@aarav_fragix</code>. To preserve tournament roster integrity, you may request another handle change in <span class="text-accent-300 font-mono font-semibold">21 days</span>.</p></div></div><div class="rounded-[4px] border border-accent-600/30 bg-arena-950/60 p-4 sm:p-5"><div class="flex items-center gap-2 mb-2"><span class="material-symbols-outlined text-danger text-base">warning</span><span class="font-display uppercase tracking-widest text-danger text-xs font-bold">Destructive Actions</span></div><div class="space-y-4 divide-y divide-white/[0.06]"><div class="pt-3 first:pt-0 flex flex-col sm:flex-row sm:items-center justify-between gap-3"><div><h4 class="text-xs font-medium text-paper">Remove Game Profile</h4><p class="text-[11px] text-slate-light font-sans">Clears BGMI competitive role, IGN, and scrim logs while retaining your core FRAGIX account.</p></div><button class="h-9 px-4 rounded-[4px] bg-arena-800 hover:bg-arena-800/80 text-slate-light hover:text-danger text-xs font-mono uppercase tracking-wider border border-white/[0.1] transition-colors whitespace-nowrap self-start sm:self-auto" type="button">Remove Game Profile</button></div><div class="pt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3"><div><h4 class="text-xs font-medium text-danger">Delete Player Profile</h4><p class="text-[11px] text-slate-light font-sans">Permanently removes your player profile, share cards, and past tournament history. <span class="text-paper font-medium">Does not delete your FRAGIX login account.</span></p></div><button class="h-9 px-4 rounded-[4px] bg-danger/10 hover:bg-danger text-danger hover:text-paper text-xs font-mono uppercase tracking-wider border border-danger/30 transition-all whitespace-nowrap self-start sm:self-auto" type="button">Delete Player Profile</button></div></div></div></section>
+</main>
+<!-- ============================================================== -->
+<!-- RIGHT COLUMN: STICKY LIVE PLAYER-CARD PREVIEW (~40% width)   -->
+<!-- ============================================================== -->
+<aside class="lg:col-span-5 sticky top-20 flex flex-col gap-4" id="preview-card"><div class="bg-arena-900 border border-white/[0.08] rounded-[4px] p-4 flex items-center justify-between"><div class="flex items-center gap-2"><span class="relative flex h-2 w-2"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent-600 opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-accent-600"></span></span><span class="font-display uppercase text-sm tracking-wider text-paper font-bold">Live Player Card</span></div><div class="flex items-center bg-arena-950 p-0.5 rounded-[4px] border border-white/[0.08] text-[11px] font-mono"><button class="px-2.5 py-1 rounded-[2px] bg-arena-800 text-paper font-medium transition-all" id="btn-view-card" type="button">Card View</button><button class="px-2.5 py-1 rounded-[2px] text-slate-light hover:text-paper transition-all" id="btn-view-share" type="button">Share Card</button></div></div><div class="relative group"><div class="absolute -inset-0.5 bg-gradient-to-b from-white/[0.1] to-accent-600/20 rounded-[6px] blur-sm opacity-50 group-hover:opacity-100 transition duration-500"></div><div class="relative bg-arena-900 border border-white/[0.14] rounded-[4px] overflow-hidden p-6 shadow-2xl flex flex-col justify-between"><div class="absolute top-0 right-0 w-64 h-64 bg-white/[0.02] -mr-16 -mt-16 rounded-full pointer-events-none"></div><div class="absolute inset-0 bg-[radial-gradient(#ffffff08_1px,transparent_1px)] [background-size:16px_16px] pointer-events-none opacity-40"></div><div class="relative z-10 flex items-center justify-between pb-4 border-b border-white/[0.08]"><div class="flex items-center gap-2"><span class="font-display text-xl font-bold tracking-wider text-paper uppercase">FRAGIX</span></div><div class="text-[10px] font-mono text-slate-light uppercase tracking-wider">Player Identity</div></div><div class="relative z-10 my-6 flex items-center gap-4"><div class="w-20 h-20 rounded-[4px] bg-arena-800 border-2 border-accent-600/80 overflow-hidden shrink-0 shadow-lg relative"><img alt="Aarav Mehta" class="w-full h-full object-cover" id="card-avatar-img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCEWIDRjnJeK2z6hDuw4lKVVZQufSMmKgai1A25sagJY7nsZJ4oheM0nu-Iz4lxIf23O0z7qnKdxsB7yb1JRW9Ew4w_ajrxR2gwNjdraa_U1JEhFQ0JMvUFioKwnMDfxvA0-Rj8803TzLqMf3_MHTjM4B-S2tXZ2xHffaPleUCTJS6eovs7Ze2OZvU0Vaqv7pyhCANtcfllNzHeiWyKWAVrEKWFIjn9EmY5urweu4D3stSri7NwvKvR2e5pgp4S"/></div><div class="min-w-0 flex-1"><div class="text-[10px] font-mono text-slate-light uppercase tracking-wider">Player Name</div><div class="font-display text-2xl font-bold uppercase tracking-tight text-paper truncate leading-none mt-0.5" id="card-display-name">Aarav Mehta</div><div class="font-mono text-xs text-accent-300 mt-1 flex items-center gap-1.5"><span id="card-handle">@aarav_fragix</span><span class="text-white/20">•</span><span class="text-slate-light" id="card-country">India (IN)</span></div></div></div><div class="relative z-10 bg-arena-950 p-3.5 rounded-[4px] border border-white/[0.08] mb-5"><div class="grid grid-cols-2 gap-3 pb-3 border-b border-white/[0.06]"><div><div class="text-[9px] font-mono uppercase tracking-widest text-slate-light">Game</div><div class="text-xs font-mono font-bold text-paper flex items-center gap-1 mt-0.5"><span class="w-1.5 h-1.5 rounded-full bg-accent-600"></span>Battlegrounds Mobile India</div></div><div><div class="text-[9px] font-mono uppercase tracking-widest text-slate-light">In-Game Alias</div><div class="text-xs font-mono font-bold text-accent-300 truncate mt-0.5" id="card-ign">AaravBGMI</div></div></div><div class="pt-3"><div><div class="text-[9px] font-mono uppercase tracking-widest text-slate-light">Primary Role</div><div class="mt-1"><span class="inline-block px-2.5 py-0.5 rounded-[2px] bg-accent-600/20 border border-accent-600 text-[11px] font-mono uppercase font-bold text-paper" id="card-role">Assaulter</span></div></div></div></div><div class="relative z-10 mb-5"><div class="text-[9px] font-mono uppercase tracking-widest text-slate-light mb-1">Roster Scouting Bio</div><p class="text-xs text-steel-100/90 font-sans italic leading-relaxed line-clamp-2" id="card-bio">“Competitive BGMI Assaulter for Team Vanguard. 3+ years competitive scrims. PMGC aspirant.”</p></div><div class="relative z-10 pt-4 border-t border-white/[0.08] flex items-center justify-between text-[10px] font-mono text-slate-light"><span class="flex items-center gap-1 text-slate-light"><span class="material-symbols-outlined text-[13px]">public</span>Public Share Projection</span><span class="text-white/40 tracking-wider">FRAGIX ID STUDIO</span></div></div></div><div class="p-3 bg-arena-900 border border-white/[0.06] rounded-[4px] flex items-start gap-2 text-[11px] font-mono text-slate-light"><span class="material-symbols-outlined text-xs text-accent-300 mt-0.5">shield</span><span>Never displays numeric BGMI ID, email, or verification submission evidence.</span></div><div class="grid grid-cols-2 gap-2.5"><button class="h-10 px-3 rounded-[4px] bg-arena-800 hover:bg-arena-800/80 text-paper text-xs font-mono uppercase tracking-wider border border-white/[0.1] transition-all flex items-center justify-center gap-1.5 focus:outline-none focus:ring-2 focus:ring-paper" id="copy-link-btn" type="button"><span class="material-symbols-outlined text-sm">link</span><span id="copy-btn-text">Copy Link</span></button><button class="h-10 px-3 rounded-[4px] bg-arena-800 hover:bg-arena-800/80 text-paper text-xs font-mono uppercase tracking-wider border border-white/[0.1] transition-all flex items-center justify-center gap-1.5 focus:outline-none focus:ring-2 focus:ring-paper" id="export-png-btn" type="button"><span class="material-symbols-outlined text-sm">download</span><span>Export PNG</span></button></div></aside>
+</div>
+</div>
+</div>
+<!-- CLIENT-SIDE SCRIPT FOR DYNAMIC CARD SYNC AND MICRO-INTERACTIONS -->
+<script>
+  (function initIdentityStudio() {
+    // Inputs & Target Preview elements
+    const displayNameInput = document.getElementById('display-name-input');
+    const ignInput = document.getElementById('ign-input');
+    const bioInput = document.getElementById('bio-input');
+    const regionSelect = document.getElementById('region-select');
+    
+    // Live preview targets
+    const headerDisplayName = document.getElementById('header-display-name');
+    const cardDisplayName = document.getElementById('card-display-name');
+    const cardIgn = document.getElementById('card-ign');
+    const cardBio = document.getElementById('card-bio');
+    const cardCountry = document.getElementById('card-country');
+    const cardRole = document.getElementById('card-role');
+    const bioCharCount = document.getElementById('bio-char-count');
+    const saveStatus = document.getElementById('save-status');
+
+    // Real-time Display Name update
+    if (displayNameInput && cardDisplayName && headerDisplayName) {
+      displayNameInput.addEventListener('input', (e) => {
+        const val = e.target.value.trim() || 'Player Name';
+        cardDisplayName.textContent = val;
+        headerDisplayName.textContent = val;
+        markUnsaved();
+      });
+    }
+
+    // Real-time IGN update
+    if (ignInput && cardIgn) {
+      ignInput.addEventListener('input', (e) => {
+        const val = e.target.value.trim() || 'AaravBGMI';
+        cardIgn.textContent = val;
+        markUnsaved();
+      });
+    }
+
+    // Real-time Bio update + counter
+    if (bioInput && cardBio && bioCharCount) {
+      bioInput.addEventListener('input', (e) => {
+        const text = e.target.value;
+        bioCharCount.textContent = `${text.length} / 160`;
+        cardBio.textContent = text.trim() ? `“${text.trim()}”` : '“No bio provided yet.”';
+        markUnsaved();
+      });
+    }
+
+    // Country select change
+    if (regionSelect && cardCountry) {
+      regionSelect.addEventListener('change', (e) => {
+        cardCountry.textContent = e.target.value;
+        markUnsaved();
+      });
+    }
+
+    // Role selection chips
+    const roleChips = document.querySelectorAll('.role-chip');
+    roleChips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        // Reset all chips
+        roleChips.forEach(c => {
+          c.classList.remove('bg-accent-600/10', 'border-accent-600', 'border-2');
+          c.classList.add('bg-arena-950', 'border', 'border-white/[0.1]');
+          const textSpan = c.querySelector('.font-display');
+          if (textSpan) {
+            textSpan.classList.remove('text-paper', 'font-bold');
+            textSpan.classList.add('text-steel-100');
+          }
+          const radio = c.querySelector('.radio-indicator');
+          if (radio) {
+            radio.className = 'radio-indicator w-3 h-3 rounded-full border border-white/20 flex items-center justify-center';
+            radio.innerHTML = '';
+          }
+        });
+
+        // Activate clicked chip
+        chip.classList.remove('bg-arena-950', 'border-white/[0.1]', 'border');
+        chip.classList.add('bg-accent-600/10', 'border-accent-600', 'border-2');
+        const activeText = chip.querySelector('.font-display');
+        if (activeText) {
+          activeText.classList.remove('text-steel-100');
+          activeText.classList.add('text-paper', 'font-bold');
+        }
+        const activeRadio = chip.querySelector('.radio-indicator');
+        if (activeRadio) {
+          activeRadio.className = 'radio-indicator w-3 h-3 rounded-full bg-accent-600 flex items-center justify-center ring-2 ring-accent-600/30';
+          activeRadio.innerHTML = '<span class="w-1.5 h-1.5 bg-paper rounded-full"></span>';
+        }
+
+        const selectedRole = chip.getAttribute('data-role');
+        if (cardRole && selectedRole) {
+          cardRole.textContent = selectedRole;
+        }
+        markUnsaved();
+      });
+    });
+
+    // Server chips single select
+    const serverChips = document.querySelectorAll('.server-chip');
+    serverChips.forEach(btn => {
+      btn.addEventListener('click', () => {
+        serverChips.forEach(b => {
+          b.className = 'server-chip h-9 px-3.5 rounded-[4px] bg-arena-950 border border-white/[0.1] hover:border-white/[0.2] text-xs font-mono text-slate-light hover:text-paper flex items-center gap-1.5 focus:outline-none';
+          const dot = b.querySelector('.rounded-full');
+          if (dot) dot.remove();
+        });
+        btn.className = 'server-chip h-9 px-3.5 rounded-[4px] bg-accent-600/15 border border-accent-600 text-xs font-mono font-semibold text-paper flex items-center gap-1.5 focus:outline-none';
+        const newDot = document.createElement('span');
+        newDot.className = 'w-1.5 h-1.5 rounded-full bg-accent-600';
+        btn.prepend(newDot);
+        markUnsaved();
+      });
+    });
+
+    // Multi-select chips toggle
+    const multiChips = document.querySelectorAll('.multi-chip');
+    multiChips.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const isSelected = btn.classList.contains('bg-arena-800');
+        if (isSelected) {
+          btn.classList.remove('bg-arena-800', 'text-paper', 'border-white/[0.15]');
+          btn.classList.add('bg-arena-950', 'text-slate-light', 'border-white/[0.08]');
+          const checkIcon = btn.querySelector('.material-symbols-outlined');
+          if (checkIcon) checkIcon.remove();
+        } else {
+          btn.classList.remove('bg-arena-950', 'text-slate-light', 'border-white/[0.08]');
+          btn.classList.add('bg-arena-800', 'text-paper', 'border-white/[0.15]');
+          const icon = document.createElement('span');
+          icon.className = 'material-symbols-outlined text-[13px] text-accent-300 mr-1';
+          icon.textContent = 'check';
+          btn.prepend(icon);
+        }
+        markUnsaved();
+      });
+    });
+
+    // Save simulation handler
+    let saveTimeout = null;
+    function markUnsaved() {
+      if (!saveStatus) return;
+      saveStatus.innerHTML = `
+        <span class="w-2 h-2 rounded-full bg-warning animate-pulse"></span>
+        <span class="text-steel-100 font-medium">Unsaved changes...</span>
+      `;
+      clearTimeout(saveTimeout);
+      saveTimeout = setTimeout(() => {
+        saveStatus.innerHTML = `
+          <span class="w-2 h-2 rounded-full bg-success"></span>
+          <span class="text-steel-100 font-medium">All changes saved</span>
+          <span class="text-[10px] text-slate-light/60">Just now</span>
+        `;
+      }, 1400);
+    }
+
+    const saveBgmiBtn = document.getElementById('save-bgmi-btn');
+    if (saveBgmiBtn) {
+      saveBgmiBtn.addEventListener('click', () => {
+        saveBgmiBtn.innerHTML = '<span class="material-symbols-outlined text-base animate-spin">refresh</span> Saving...';
+        setTimeout(() => {
+          saveBgmiBtn.innerHTML = '<span class="material-symbols-outlined text-base">check</span> Saved';
+          markUnsaved();
+          setTimeout(() => {
+            saveBgmiBtn.innerHTML = '<span class="material-symbols-outlined text-base">save</span> Save BGMI Profile';
+          }, 1500);
+        }, 600);
+      });
+    }
+
+    // Copy link helper
+    const copyBtn = document.getElementById('copy-link-btn');
+    const copyBtnText = document.getElementById('copy-btn-text');
+    if (copyBtn && copyBtnText) {
+      copyBtn.addEventListener('click', () => {
+        copyBtnText.textContent = 'Copied!';
+        setTimeout(() => {
+          copyBtnText.textContent = 'Copy Link';
+        }, 1800);
+      });
+    }
+
+    // Export PNG visual feedback
+    const exportBtn = document.getElementById('export-png-btn');
+    if (exportBtn) {
+      exportBtn.addEventListener('click', () => {
+        const origText = exportBtn.innerHTML;
+        exportBtn.innerHTML = '<span class="material-symbols-outlined text-sm animate-spin">refresh</span> <span>Generating...</span>';
+        setTimeout(() => {
+          exportBtn.innerHTML = '<span class="material-symbols-outlined text-sm">check</span> <span>Downloaded</span>';
+          setTimeout(() => {
+            exportBtn.innerHTML = origText;
+          }, 1500);
+        }, 800);
+      });
+    }
+  })();
+</script></main><footer class="w-full border-t border-white/[0.08] bg-arena-900/60 py-8"><div class="max-w-[1440px] mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-light font-mono"><div class="flex items-center gap-4"><span>FRAGIX © 2025</span><span class="text-white/[0.14]">/</span><span>WHERE COMPETITION CONNECTS</span></div><div class="flex items-center gap-6 uppercase tracking-wider text-[11px]"><a class="hover:text-paper transition-colors" href="#">Terms</a><a class="hover:text-paper transition-colors" href="#">Privacy</a><a class="hover:text-paper transition-colors" href="#">Esports Integrity</a><a class="hover:text-paper transition-colors" href="#">Server Status: Online</a></div></div></footer></body></html>

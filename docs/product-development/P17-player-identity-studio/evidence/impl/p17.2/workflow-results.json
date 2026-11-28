@@ -1,0 +1,136 @@
+{
+  "auth": {
+    "login": {
+      "verdict": "PASS",
+      "detail": "http://localhost:3017/workspace/teams"
+    },
+    "sessionPersist": {
+      "verdict": "PASS",
+      "detail": null
+    },
+    "logout": {
+      "verdict": "BLOCKED",
+      "detail": "sign out control not found"
+    }
+  },
+  "profile": {
+    "onboarding": {
+      "verdict": "PASS",
+      "detail": "profile already present"
+    },
+    "editDetails": {
+      "verdict": "PASS",
+      "detail": null
+    },
+    "avatarUpload": {
+      "verdict": "PASS",
+      "detail": null
+    }
+  },
+  "bgmi": {
+    "gameDetails": {
+      "verdict": "PASS",
+      "detail": null
+    },
+    "privatePlayerId": {
+      "verdict": "PASS",
+      "detail": null
+    }
+  },
+  "shareKit": {
+    "livePreview": {
+      "verdict": "PASS",
+      "detail": null
+    },
+    "liveNoPrivateId": {
+      "verdict": "PASS",
+      "detail": "public fields present"
+    },
+    "copyUrl": {
+      "verdict": "PASS",
+      "detail": "/players/p172mx0ofkjcpl"
+    },
+    "exportPng": {
+      "verdict": "PASS",
+      "detail": {
+        "width": 1080,
+        "height": 1080
+      }
+    }
+  },
+  "discovery": {
+    "initialOffOrGated": {
+      "verdict": "PASS",
+      "detail": {
+        "enableDisabled": false
+      }
+    },
+    "registryOwnershipGated": {
+      "verdict": "PASS",
+      "detail": "temp handle must not appear without approved ownership"
+    }
+  },
+  "security": {
+    "publicNoPlayerId": {
+      "verdict": "PASS",
+      "detail": null
+    },
+    "moderationDenied": {
+      "verdict": "PASS",
+      "detail": {
+        "approve": 0,
+        "deniedCopy": 1,
+        "url": "http://localhost:3017/workspace/moderation/bgmi-ownership"
+      }
+    }
+  },
+  "a11y": {
+    "viewport_1440x900": {
+      "verdict": "PASS",
+      "detail": {
+        "overflow": false,
+        "hydrationErrorsSoFar": 0
+      }
+    },
+    "viewport_1024x768": {
+      "verdict": "PASS",
+      "detail": {
+        "overflow": false,
+        "hydrationErrorsSoFar": 0
+      }
+    },
+    "viewport_390x844": {
+      "verdict": "PASS",
+      "detail": {
+        "overflow": false,
+        "hydrationErrorsSoFar": 0
+      }
+    },
+    "viewport_375x812": {
+      "verdict": "PASS",
+      "detail": {
+        "overflow": false,
+        "hydrationErrorsSoFar": 0
+      }
+    },
+    "unlabeledInputs": {
+      "verdict": "PASS",
+      "detail": {
+        "unlabeled": 0
+      }
+    }
+  },
+  "hydration": {
+    "studioConsole": {
+      "verdict": "PASS",
+      "detail": []
+    },
+    "issueBadge": {
+      "verdict": "PASS",
+      "detail": {
+        "issueBadge": 0
+      }
+    }
+  },
+  "errors": []
+}

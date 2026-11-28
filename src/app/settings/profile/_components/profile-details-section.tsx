@@ -1,16 +1,24 @@
 "use client";
 
 import { useActionState } from "react";
-import { Button } from "@/components/ui/button";
 import {
   updateProfileDetailsAction,
   type SettingsActionState,
 } from "../actions";
+import {
+  studioBody,
+  studioHelp,
+  studioHeading,
+  studioInput,
+  studioLabel,
+  studioMuted,
+  studioPanel,
+  studioPrimaryBtn,
+  studioStatusErr,
+  studioStatusOk,
+} from "./studio/classes";
 
 const initialState: SettingsActionState = { ok: false, message: "" };
-
-const inputClass =
-  "mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-slate-900";
 
 export function ProfileDetailsSection({
   displayName,
@@ -25,19 +33,21 @@ export function ProfileDetailsSection({
 
   return (
     <section
+      id="studio-personal"
       aria-labelledby="profile-details-heading"
-      className="rounded-lg border border-slate-200 bg-white p-5"
+      className={studioPanel}
     >
-      <h2 id="profile-details-heading" className="text-lg font-semibold">
-        Profile details
+      <h2 id="profile-details-heading" className={studioHeading}>
+        Personal identity
       </h2>
-      <p className="mt-2 text-sm text-slate-600">
-        Public display name, bio, and country. Completeness needs a display name plus an avatar or
-        bio. This is self-reported — not a verification badge.
+      <p className={`mt-2 ${studioMuted}`}>
+        Public display name, bio, and country (ISO alpha-2). Completeness needs a display name plus
+        an avatar or bio. Self-reported — not a verification badge. Handle changes live under
+        Account controls.
       </p>
-      <form action={action} className="mt-4 grid gap-4">
+      <form action={action} className="mt-5 grid gap-4">
         <div>
-          <label htmlFor="settings-display-name" className="text-sm font-medium">
+          <label htmlFor="settings-display-name" className={studioLabel}>
             Display name
           </label>
           <input
@@ -48,12 +58,12 @@ export function ProfileDetailsSection({
             maxLength={40}
             defaultValue={displayName}
             autoComplete="nickname"
-            className={inputClass}
+            className={studioInput}
           />
         </div>
         <div>
-          <label htmlFor="settings-bio" className="text-sm font-medium">
-            Short bio <span className="font-normal text-slate-500">(optional)</span>
+          <label htmlFor="settings-bio" className={studioLabel}>
+            Short bio <span className="normal-case tracking-normal text-slate-mid">(optional)</span>
           </label>
           <textarea
             id="settings-bio"
@@ -61,12 +71,14 @@ export function ProfileDetailsSection({
             rows={3}
             maxLength={280}
             defaultValue={bio ?? ""}
-            className={inputClass}
+            className={`${studioInput} min-h-[6rem]`}
           />
+          <p className={studioHelp}>Max 280 characters.</p>
         </div>
         <div>
-          <label htmlFor="settings-country" className="text-sm font-medium">
-            Country code <span className="font-normal text-slate-500">(optional, ISO alpha-2)</span>
+          <label htmlFor="settings-country" className={studioLabel}>
+            Country code{" "}
+            <span className="normal-case tracking-normal text-slate-mid">(optional, ISO alpha-2)</span>
           </label>
           <input
             id="settings-country"
@@ -76,23 +88,27 @@ export function ProfileDetailsSection({
             defaultValue={countryCode ?? ""}
             placeholder="IN"
             autoComplete="country"
-            className={`${inputClass} uppercase`}
+            className={`${studioInput} uppercase`}
           />
+          <p className={studioHelp}>Example: IN. Not a national circuit or zone label.</p>
         </div>
         <div>
-          <Button type="submit" disabled={pending}>
+          <button type="submit" disabled={pending} className={studioPrimaryBtn}>
             {pending ? "Saving…" : "Save profile details"}
-          </Button>
+          </button>
         </div>
       </form>
       {state.message.length > 0 ? (
         <p
           role={state.ok ? "status" : "alert"}
-          className={`mt-3 text-sm ${state.ok ? "text-emerald-800" : "text-accent-600"}`}
+          className={`mt-3 ${state.ok ? studioStatusOk : studioStatusErr}`}
         >
           {state.message}
         </p>
       ) : null}
+      <p className={`mt-4 ${studioBody}`}>
+        Avatar upload is in the panel below — large preview with clear upload and remove actions.
+      </p>
     </section>
   );
 }

@@ -1,7 +1,6 @@
 "use client";
 
 import { useActionState, useState, useTransition } from "react";
-import { Button } from "@/components/ui/button";
 import type {
   BgmiOwnershipCaseStatusView,
   BgmiOwnershipEvidenceSummary,
@@ -18,17 +17,28 @@ import {
   withdrawBgmiOwnershipCaseAction,
   type SettingsActionState,
 } from "../actions";
+import {
+  studioHeading,
+  studioMuted,
+  studioPanel,
+  studioPrimaryBtn,
+  studioSecondaryBtn,
+  studioStatusErr,
+  studioStatusOk,
+} from "./studio/classes";
 
 const initialState: SettingsActionState = { ok: false, message: "" };
 
 const maxMb = Math.floor(BGMI_OWNERSHIP_MAX_ORIGINAL_BYTES / (1024 * 1024));
 
-function formatSubmittedAt(iso: string | null): string {
+/** Stable SSR/CSR date text — never use runtime locale (`undefined`). */
+export function formatSubmittedAt(iso: string | null): string {
   if (!iso) return "—";
   try {
-    return new Intl.DateTimeFormat(undefined, {
+    return new Intl.DateTimeFormat("en-IN", {
       dateStyle: "medium",
       timeStyle: "short",
+      timeZone: "UTC",
     }).format(new Date(iso));
   } catch {
     return "—";
@@ -132,14 +142,16 @@ export function BgmiOwnershipVerificationView({
   return (
     <section
       aria-labelledby="bgmi-ownership-heading"
-      className="rounded-lg border border-slate-200 bg-white p-5"
+      className={studioPanel}
       id="bgmi-ownership-verification"
     >
-      <h2 id="bgmi-ownership-heading" className="text-lg font-semibold">
-        BGMI ownership evidence{" "}
-        <span className="font-normal text-slate-500">(private)</span>
+      <h2 id="bgmi-ownership-heading" className={studioHeading}>
+        BGMI ownership{" "}
+        <span className="font-sans text-sm font-normal tracking-normal text-slate-light normal-case">
+          (private)
+        </span>
       </h2>
-      <p className="mt-2 text-sm text-slate-600">
+      <p className={`mt-2 ${studioMuted}`}>
         Submit up to two screenshots that show your in-game IGN and BGMI Player ID together when
         possible. Screenshots are private — they are not shown on public profiles, the directory,
         or Share Kit cards. Manual review comes later; this is not official BGMI verification and
@@ -199,7 +211,7 @@ export function BgmiOwnershipVerificationView({
         <p
           role={feedbackOk ? "status" : "alert"}
           aria-live="polite"
-          className={`mt-4 text-sm ${feedbackOk ? "text-emerald-800" : "text-accent-600"}`}
+          className={`mt-4 ${feedbackOk ? studioStatusOk : studioStatusErr}`}
         >
           {feedback}
         </p>
@@ -210,14 +222,14 @@ export function BgmiOwnershipVerificationView({
 
 function NoIdState() {
   return (
-    <div className="mt-4 rounded-md border border-dashed border-slate-300 bg-slate-50 p-4">
-      <p className="text-sm text-slate-700">
+    <div className="mt-4 rounded-[4px] border border-dashed border-arena-line bg-arena-800 p-4">
+      <p className="text-sm text-steel-100">
         Save your BGMI Player ID before you can upload ownership evidence.
       </p>
       <p className="mt-3">
         <a
           href="#bgmi-player-id-settings"
-          className="text-sm font-semibold text-slate-900 underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900"
+          className="text-sm font-semibold text-accent-300 underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paper"
         >
           Go to BGMI Player ID settings
         </a>
@@ -241,7 +253,7 @@ function ReadyState({
         Saved Player ID (private):{" "}
         <strong className="font-mono tracking-wide">{gameUserId}</strong>
       </p>
-      <ol className="list-decimal space-y-2 pl-5 text-sm text-slate-700">
+      <ol className="list-decimal space-y-2 pl-5 text-sm text-steel-100">
         <li>Open your in-game BGMI profile so IGN and Player ID are visible.</li>
         <li>Capture one screenshot (required). Add a second only if needed for clarity.</li>
         <li>
@@ -250,9 +262,9 @@ function ReadyState({
         </li>
       </ol>
       <form action={createAction}>
-        <Button type="submit" disabled={createPending}>
+        <button type="submit" disabled={createPending} className={studioPrimaryBtn}>
           {createPending ? "Starting…" : "Start evidence submission"}
-        </Button>
+        </button>
       </form>
     </div>
   );
@@ -314,19 +326,19 @@ function DraftState({
               type="file"
               accept="image/jpeg,image/png,image/webp"
               required
-              className="mt-1 block w-full text-sm text-slate-700 file:mr-3 file:rounded-md file:border-0 file:bg-slate-900 file:px-3 file:py-2 file:text-sm file:font-medium file:text-white"
+              className="mt-1 block w-full text-sm text-steel-100 file:mr-3 file:rounded-[4px] file:border-0 file:bg-accent-600 file:px-3 file:py-2 file:text-sm file:font-semibold file:text-paper"
             />
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-1 text-xs text-slate-light">
               JPEG, PNG, or WebP up to {maxMb} MB. Client checks are for guidance only; the server
               re-encodes and validates every upload.
             </p>
           </div>
-          <Button type="submit" disabled={uploadPending}>
+          <button type="submit" disabled={uploadPending} className={studioPrimaryBtn}>
             {uploadPending ? "Uploading…" : "Upload screenshot"}
-          </Button>
+          </button>
         </form>
       ) : (
-        <p className="text-sm text-slate-600" role="status">
+        <p className="text-sm text-slate-light" role="status">
           Maximum of {BGMI_OWNERSHIP_MAX_EVIDENCE} screenshots reached.
         </p>
       )}
@@ -334,11 +346,11 @@ function DraftState({
       {canSubmit ? (
         <form
           action={submitAction}
-          className="space-y-3 rounded-md border border-slate-200 bg-slate-50 p-4"
+          className="space-y-3 rounded-[4px] border border-arena-line bg-arena-800 p-4"
         >
           <input type="hidden" name="case_id" value={caseStatus.id} />
           <h3 className="text-sm font-semibold">Confirm submission</h3>
-          <ul className="list-disc space-y-1 pl-5 text-sm text-slate-700">
+          <ul className="list-disc space-y-1 pl-5 text-sm text-steel-100">
             <li>
               Associated Player ID: <span className="font-mono">{gameUserId}</span> (captured
               server-side on submit)
@@ -355,17 +367,17 @@ function DraftState({
               I understand evidence cannot be replaced while this submission is pending.
             </span>
           </label>
-          <Button type="submit" disabled={submitPending}>
+          <button type="submit" disabled={submitPending} className={studioPrimaryBtn}>
             {submitPending ? "Submitting…" : "Submit for review"}
-          </Button>
+          </button>
         </form>
       ) : null}
 
       <form action={withdrawAction}>
         <input type="hidden" name="case_id" value={caseStatus.id} />
-        <Button type="submit" variant="secondary" disabled={withdrawPending}>
+        <button type="submit" disabled={withdrawPending} className={studioSecondaryBtn}>
           {withdrawPending ? "Cancelling…" : "Cancel draft"}
-        </Button>
+        </button>
       </form>
     </div>
   );
@@ -381,14 +393,14 @@ function EvidenceList({
   enableEvidencePreview: boolean;
 }) {
   if (evidence.length === 0) {
-    return <p className="text-sm text-slate-600">No screenshots uploaded yet.</p>;
+    return <p className="text-sm text-slate-light">No screenshots uploaded yet.</p>;
   }
   return (
     <ul className="space-y-2">
       {evidence.map((item) => (
         <li
           key={item.id}
-          className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-slate-200 px-3 py-2 text-sm"
+          className="flex flex-wrap items-center justify-between gap-2 rounded-[4px] border border-arena-line bg-arena-800 px-3 py-2 text-sm text-steel-100"
         >
           <span>
             Image {item.sort_order}: {item.content_type.replace("image/", "").toUpperCase()} ·{" "}
@@ -416,10 +428,10 @@ function EvidencePreviewButton({
 
   return (
     <div className="flex flex-col items-end gap-1">
-      <Button
+      <button
         type="button"
-        variant="secondary"
         disabled={pending}
+        className={studioSecondaryBtn}
         onClick={() => {
           setError(null);
           startTransition(async () => {
@@ -434,19 +446,19 @@ function EvidencePreviewButton({
         }}
       >
         {pending ? "Opening…" : "Preview"}
-      </Button>
+      </button>
       {url ? (
         <a
           href={url}
           target="_blank"
           rel="noreferrer"
-          className="text-xs font-medium text-slate-900 underline underline-offset-2"
+          className="text-xs font-medium text-accent-300 underline underline-offset-2"
         >
           Open preview (expires in 60s)
         </a>
       ) : null}
       {error ? (
-        <p role="alert" className="text-xs text-accent-600">
+        <p role="alert" className="text-xs text-danger">
           {error}
         </p>
       ) : null}
@@ -465,10 +477,10 @@ function PendingState({
 }) {
   return (
     <div className="mt-4 space-y-4">
-      <p className="text-sm font-medium text-slate-900" role="status">
+      <p className="text-sm font-medium text-paper" role="status">
         Status: Pending manual review
       </p>
-      <p className="text-sm text-slate-600">
+      <p className="text-sm text-slate-light">
         Submitted {formatSubmittedAt(caseStatus.submitted_at)}. A reviewer will assess your
         evidence later. There is no automatic approval from this screen.
       </p>
@@ -479,20 +491,20 @@ function PendingState({
         </p>
       ) : null}
       {caseStatus.live_id_matches_claim === false ? (
-        <p role="alert" className="text-sm text-accent-600">
+        <p role="alert" className="text-sm text-danger">
           Your saved Player ID no longer matches this submission. Withdraw and start again after
           updating your ID.
         </p>
       ) : null}
-      <p className="text-sm text-slate-600">
+      <p className="text-sm text-slate-light">
         Evidence cannot be replaced while pending. Withdraw to delete evidence files and submit
         again.
       </p>
       <form action={withdrawAction}>
         <input type="hidden" name="case_id" value={caseStatus.id} />
-        <Button type="submit" variant="secondary" disabled={pending}>
+        <button type="submit" disabled={pending} className={studioSecondaryBtn}>
           {pending ? "Withdrawing…" : "Withdraw submission"}
-        </Button>
+        </button>
       </form>
     </div>
   );
@@ -509,10 +521,10 @@ function MismatchState({
 }) {
   return (
     <div className="mt-4 space-y-4">
-      <p className="text-sm font-medium text-slate-900" role="status">
+      <p className="text-sm font-medium text-paper" role="status">
         Status: Player ID changed after submission
       </p>
-      <p className="text-sm text-slate-700">
+      <p className="text-sm text-steel-100">
         Your BGMI Player ID changed after this evidence was submitted. The original snapshot is not
         rewritten, and this submission cannot be approved. Withdraw to delete the evidence files,
         then start a new submission with your current ID.
@@ -525,9 +537,9 @@ function MismatchState({
       ) : null}
       <form action={withdrawAction}>
         <input type="hidden" name="case_id" value={caseStatus.id} />
-        <Button type="submit" disabled={pending}>
+        <button type="submit" disabled={pending} className={studioPrimaryBtn}>
           {pending ? "Withdrawing…" : "Withdraw and restart"}
-        </Button>
+        </button>
       </form>
     </div>
   );
@@ -547,17 +559,17 @@ function WithdrawnState({
       <p className="text-sm font-medium" role="status">
         Status: Withdrawn
       </p>
-      <p className="text-sm text-slate-600">
+      <p className="text-sm text-slate-light">
         Evidence files for this submission were deleted through the withdrawal lifecycle. Minimal
         non-sensitive audit metadata may remain. You can start a new submission anytime.
       </p>
-      <p className="text-xs text-slate-500">
+      <p className="text-xs text-slate-light">
         Withdrawn {formatSubmittedAt(caseStatus.withdrawn_at)}
       </p>
       <form action={createAction}>
-        <Button type="submit" disabled={createPending}>
+        <button type="submit" disabled={createPending} className={studioPrimaryBtn}>
           {createPending ? "Starting…" : "Start a new submission"}
-        </Button>
+        </button>
       </form>
     </div>
   );
@@ -566,15 +578,15 @@ function WithdrawnState({
 function ApprovedState({ caseStatus }: { caseStatus: BgmiOwnershipCaseStatusView }) {
   return (
     <div className="mt-4 space-y-3">
-      <p className="text-sm font-medium text-emerald-900" role="status">
+      <p className="text-sm font-medium text-success" role="status">
         Status: BGMI ownership evidence reviewed
       </p>
-      <p className="text-sm text-slate-600">
+      <p className="text-sm text-slate-light">
         A platform reviewer accepted your evidence for the Player ID you submitted. This is not
         official BGMI endorsement. If you change your saved Player ID, the public status is
         invalidated.
       </p>
-      <p className="text-xs text-slate-500">
+      <p className="text-xs text-slate-light">
         Decided {formatSubmittedAt(caseStatus.decided_at)}
       </p>
     </div>
@@ -592,23 +604,23 @@ function RejectedState({
 }) {
   return (
     <div className="mt-4 space-y-4">
-      <p className="text-sm font-medium text-slate-900" role="status">
+      <p className="text-sm font-medium text-paper" role="status">
         Status: Not approved
       </p>
       {caseStatus.player_facing_message ? (
-        <p className="text-sm text-slate-700">{caseStatus.player_facing_message}</p>
+        <p className="text-sm text-steel-100">{caseStatus.player_facing_message}</p>
       ) : (
-        <p className="text-sm text-slate-700">
+        <p className="text-sm text-steel-100">
           Your evidence was not approved. You may start a new submission with clearer screenshots.
         </p>
       )}
-      <p className="text-xs text-slate-500">
+      <p className="text-xs text-slate-light">
         Decided {formatSubmittedAt(caseStatus.decided_at)}
       </p>
       <form action={createAction}>
-        <Button type="submit" disabled={createPending}>
+        <button type="submit" disabled={createPending} className={studioPrimaryBtn}>
           {createPending ? "Starting…" : "Start a new submission"}
-        </Button>
+        </button>
       </form>
     </div>
   );
