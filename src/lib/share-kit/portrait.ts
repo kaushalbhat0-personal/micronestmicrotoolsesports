@@ -3,10 +3,17 @@
 
 import { SHARE_COLORS } from "./colors";
 
+/** Legacy tool-adjacent portrait stamp (pre-P18). */
 const PORTRAIT_SIZE = 240 as const;
+/** P18 C+ player hero portrait (left column). */
+const PLAYER_PORTRAIT_SIZE = 320 as const;
 
 export function sharePortraitSize(): number {
   return PORTRAIT_SIZE;
+}
+
+export function sharePlayerPortraitSize(): number {
+  return PLAYER_PORTRAIT_SIZE;
 }
 
 /** True for plain http(s) URLs that are safe to draw onto canvas with CORS. */

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>P18 Studio CSS Preview Harness</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: "#FFFFFF",
+            "arena-950": "#0A0E14",
+            "arena-900": "#11161F",
+            "arena-800": "#1C2534",
+            "arena-line": "rgba(255,255,255,0.14)",
+            "accent-600": "#C8102E",
+            "accent-300": "#FF8A96",
+            "slate-light": "#94A3B8",
+            "slate-mid": "#64748B",
+          },
+          fontFamily: {
+            display: ["Oswald", "sans-serif"],
+            sans: ["Geist", "system-ui", "sans-serif"],
+            mono: ["ui-monospace", "monospace"],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body { margin: 0; background: #0A0E14; color: #fff; font-family: Geist, system-ui, sans-serif; }
+    .shell { min-height: 100vh; padding: 24px; }
+  </style>
+</head>
+<body>
+  <div class="shell" id="shell">
+    <aside class="rounded-[4px] border border-arena-line bg-arena-900 p-4 sm:p-5" style="max-width:420px">
+      <h2 class="font-display text-lg font-bold tracking-tight text-paper uppercase">Live player card</h2>
+      <p class="mt-1 text-sm text-slate-light">Public projection only. Private Player ID and ownership evidence never appear here.</p>
+      <div class="relative mt-4 overflow-hidden rounded-[4px] border border-arena-line bg-arena-950">
+        <div class="pointer-events-none absolute inset-[10px] border border-white/10" aria-hidden="true"></div>
+        <div class="relative p-4 sm:p-5">
+          <header class="flex items-start justify-between gap-3 border-b border-arena-line pb-3">
+            <div class="flex min-w-0 items-center gap-2">
+              <span class="relative flex size-7 shrink-0 items-center justify-center rounded-[3px] border border-arena-line bg-arena-950 font-display text-xs font-bold text-paper">F<span class="absolute inset-x-1 bottom-0.5 h-0.5 bg-accent-600"></span></span>
+              <p class="font-display text-[11px] font-bold tracking-[0.12em] text-paper uppercase">FRAGIX<span class="ml-2 font-sans font-medium tracking-[0.14em] text-slate-light">Player Identity</span></p>
+            </div>
+            <p class="hidden text-[10px] tracking-[0.12em] text-slate-light uppercase sm:block">Global Esports Network</p>
+          </header>
+          <div class="mt-4 flex items-start gap-3 sm:gap-4">
+            <div class="flex size-[88px] shrink-0 items-center justify-center rounded-[8px] border border-arena-line bg-arena-800 font-display text-2xl font-bold text-paper sm:size-[112px]">KA</div>
+            <div class="min-w-0 flex-1">
+              <p class="flex items-center gap-2 text-[10px] font-semibold tracking-[0.14em] text-accent-300 uppercase"><span class="inline-block h-0.5 w-4 bg-accent-600"></span>FRAGIX player identity</p>
+              <p class="font-display mt-2 text-xl leading-[0.95] font-bold tracking-tight text-paper uppercase sm:text-2xl">Kaushal G Bhat</p>
+              <div class="mt-2 h-0.5 w-16 bg-accent-600"></div>
+              <div class="mt-3 flex flex-wrap items-center gap-2">
+                <span class="text-sm font-medium text-paper">@kaushal1701</span>
+                <span class="rounded-[4px] border border-arena-line px-2 py-0.5 text-[10px] tracking-[0.1em] text-slate-light uppercase">BGMI</span>
+              </div>
+            </div>
+          </div>
+          <dl class="mt-4 grid grid-cols-2 gap-x-3 gap-y-3 border-y border-arena-line py-3 sm:grid-cols-4">
+            <div><dt class="text-[10px] tracking-[0.12em] text-slate-light uppercase">IGN</dt><dd class="font-display mt-1 truncate text-sm font-semibold text-paper uppercase">DaZzL3R.fTw</dd></div>
+            <div><dt class="text-[10px] tracking-[0.12em] text-slate-light uppercase">Primary role</dt><dd class="font-display mt-1 truncate text-sm font-semibold text-accent-300 uppercase"><span class="mr-1.5 inline-block size-1.5 bg-accent-600"></span>Assaulter</dd></div>
+            <div><dt class="text-[10px] tracking-[0.12em] text-slate-light uppercase">Region</dt><dd class="font-display mt-1 truncate text-sm font-semibold text-paper uppercase">india · IN</dd></div>
+            <div><dt class="text-[10px] tracking-[0.12em] text-slate-light uppercase">Play modes</dt><dd class="font-display mt-1 truncate text-sm font-semibold text-paper uppercase">squad · solo</dd></div>
+          </dl>
+          <footer class="mt-3 space-y-2">
+            <div class="flex flex-wrap items-end justify-between gap-2">
+              <div>
+                <p class="font-display text-xs font-bold tracking-[0.1em] text-paper uppercase">FRAGIX</p>
+                <p class="text-[10px] tracking-[0.08em] text-slate-light uppercase">Where Competition Connects</p>
+              </div>
+              <p class="rounded-[4px] border border-accent-600/40 px-2 py-1 font-mono text-[10px] text-accent-300">fragix.gg/players/kaushal1701</p>
+            </div>
+            <p class="text-[11px] leading-snug text-slate-mid">FRAGIX player identity card. Sharing does not require ownership review. Not official BGMI endorsement.</p>
+          </footer>
+        </div>
+      </div>
+    </aside>
+  </div>
+</body>
+</html>

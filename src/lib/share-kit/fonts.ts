@@ -36,13 +36,18 @@ export async function ensureShareFonts(timeoutMs = 2000): Promise<void> {
   const primaryDisplay = display.split(",")[0]?.trim() || "Oswald";
   const primaryBody = body.split(",")[0]?.trim() || "Geist";
   const specs = [
+    `700 96px ${primaryDisplay}`,
+    `700 72px ${primaryDisplay}`,
     `700 64px ${primaryDisplay}`,
     `600 36px ${primaryDisplay}`,
+    `600 24px ${primaryDisplay}`,
     `500 28px ${primaryDisplay}`,
     `700 28px Oswald`,
     `400 28px ${primaryBody}`,
     `500 24px ${primaryBody}`,
+    `500 14px ${primaryBody}`,
     `400 22px Geist`,
+    `400 15px Geist`,
   ];
   const loads = specs.map((spec) => document.fonts.load(spec).catch(() => undefined));
   await Promise.race([

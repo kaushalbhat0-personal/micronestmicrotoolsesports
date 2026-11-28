@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FRAGIX — Player Identity Card | Kaushal G Bhat</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&amp;family=Oswald:wght@500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+    body {
+      background-color: #05070a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      font-family: 'Geist', sans-serif;
+      padding: 20px;
+    }
+    .font-oswald {
+      font-family: 'Oswald', sans-serif;
+    }
+    .font-mono-code {
+      font-family: 'Space Mono', monospace;
+    }
+    .card-canvas {
+      width: 1080px;
+      height: 1080px;
+      position: relative;
+      background-color: #0A0E14;
+      overflow: hidden;
+      box-shadow: 0 35px 80px -15px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.08);
+      border-radius: 4px;
+    }
+    /* Subtle competitive grid pattern */
+    .bg-grid {
+      background-size: 36px 36px;
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+    }
+    /* Angular subtle charcoal shard */
+    .angular-shard {
+      clip-path: polygon(0 0, 100% 0, 82% 100%, 0% 100%);
+    }
+    .angular-cut-corner {
+      clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+    }
+    .corner-bracket {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+<!-- 1080x1080 EXACT COLLECTIBLE CARD CANVAS -->
+<div class="card-canvas flex flex-col justify-between p-12 text-[#E6E8EC] bg-grid select-none">
+<!-- SUBTLE BACKGROUND ENERGY (NO NEON, NO BLOOM) -->
+<div class="absolute inset-0 pointer-events-none overflow-hidden">
+<!-- Dark diagonal structural polygon -->
+<div class="absolute -top-24 -left-20 w-[680px] h-[780px] bg-[#0E141D] opacity-70 angular-shard -rotate-6"></div>
+<div class="absolute top-[320px] right-0 w-[540px] h-[520px] bg-[#0d1218] opacity-50 angular-shard rotate-12"></div>
+<!-- Subtle edge framing lines -->
+<div class="absolute top-12 left-12 right-12 h-[1px] bg-white/5"></div>
+<div class="absolute bottom-12 left-12 right-12 h-[1px] bg-white/5"></div>
+<div class="absolute top-12 bottom-12 left-12 w-[1px] bg-white/5"></div>
+<div class="absolute top-12 bottom-12 right-12 w-[1px] bg-white/5"></div>
+<!-- Corner notches -->
+<div class="absolute top-12 left-12 w-2 h-2 border-t-2 border-l-2 border-[#C8102E]"></div>
+<div class="absolute top-12 right-12 w-2 h-2 border-t-2 border-r-2 border-[#C8102E]"></div>
+<div class="absolute bottom-12 left-12 w-2 h-2 border-b-2 border-l-2 border-[#C8102E]"></div>
+<div class="absolute bottom-12 right-12 w-2 h-2 border-b-2 border-r-2 border-[#C8102E]"></div>
+</div>
+<!-- ZONE 1: BRAND HEADER -->
+<header class="relative z-10 flex items-center justify-between pb-6 border-b border-white/10">
+<div class="flex items-center gap-4">
+<!-- FRAGIX BRAND MARK -->
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 bg-[#C8102E] flex items-center justify-center rounded-[3px]">
+<svg class="text-white" fill="none" height="20" viewbox="0 0 24 24" width="20">
+<path d="M4 4H20V8H8V11H18V15H8V20H4V4Z" fill="currentColor"></path>
+</svg>
+</div>
+<div class="flex flex-col">
+<div class="flex items-baseline gap-2">
+<span class="font-oswald text-2xl font-bold tracking-[0.14em] text-white leading-none">FRAGIX</span>
+<span class="w-1.5 h-1.5 rounded-full bg-[#C8102E]"></span>
+<span class="text-[12px] font-mono-code font-bold tracking-[0.2em] text-[#8C96A5] uppercase">ID CARD V2</span>
+</div>
+<span class="text-[11px] font-medium tracking-[0.12em] text-[#5A6472] uppercase mt-0.5">Where Competition Connects</span>
+</div>
+</div>
+</div>
+<!-- HEADER META CHIPS (NON-VERIFICATION / STRUCTURAL) -->
+<div class="flex items-center gap-3">
+<div class="px-3.5 py-1.5 bg-[#121820] border border-white/10 rounded-[3px] flex items-center gap-2">
+<span class="w-2 h-2 rounded-sm bg-[#C8102E]"></span>
+<span class="text-[11px] font-mono-code tracking-[0.18em] text-[#A6AFBC] uppercase">GLOBAL ESPORTS NETWORK</span>
+</div>
+</div>
+</header>
+<!-- ZONE 2: PLAYER HERO (DOMINANT PORTRAIT + PROMINENT OSWALD DISPLAY NAME) -->
+<section class="relative z-10 grid grid-cols-12 gap-8 items-center my-auto py-2">
+<!-- AVATAR ZONE (LEFT ~48% OF CARD WIDTH / 420px) -->
+<div class="col-span-5 relative">
+<div class="relative w-[390px] h-[390px] mx-auto">
+<!-- Outer Crimson Corner Brackets -->
+<div class="absolute -top-2 -left-2 w-6 h-6 border-t-2 border-l-2 border-[#C8102E] z-20"></div>
+<div class="absolute -top-2 -right-2 w-6 h-6 border-t-2 border-r-2 border-[#C8102E] z-20"></div>
+<div class="absolute -bottom-2 -left-2 w-6 h-6 border-b-2 border-l-2 border-[#C8102E] z-20"></div>
+<div class="absolute -bottom-2 -right-2 w-6 h-6 border-b-2 border-r-2 border-[#C8102E] z-20"></div>
+<!-- Avatar Image Container with Safe Border & Rounded-Square Crop -->
+<div class="relative w-full h-full rounded-[8px] overflow-hidden bg-[#10161F] border border-white/10">
+<img alt="Stylized esports gamer avatar portrait illustration" class="w-full h-full object-cover object-center filter contrast-105 brightness-95" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB5rohBKAbNx2kMkYbYAT5PqPR7709o5fzpjaTrUvLhSvjepdkWupp7k-B5gB96lj9XU70aDC8PoU006epa8eMNrLImqGxa6IfT7w6zUqpBnei43OHsqnZPddZmwB88ns4SY3RHXy54GR-OSYM_Sxhz5s_4y2qjjuZia5xlExloCgD9JIK6P8bs1OzeaHPmFi4M-nZ55yEtCcLQ1XeFBGb1FD1U6WbkvpMwZZ_D_glzkIRncqvfdkb1SmhGgPVxIQg"/>
+<!-- Soft inner vignette into charcoal -->
+<div class="absolute inset-0 bg-gradient-to-t from-[#0A0E14] via-transparent to-transparent opacity-80"></div>
+<div class="absolute inset-0 border border-white/5 rounded-[8px] pointer-events-none"></div>
+<!-- Stylized illustration label flag (explicitly generic portrait) -->
+<div class="absolute bottom-3 left-3 px-2 py-0.5 bg-[#0A0E14]/90 border border-white/10 rounded-[2px]">
+<span class="text-[9px] font-mono-code tracking-[0.16em] text-[#717D8E] uppercase">ILLUSTRATIVE PORTRAIT</span>
+</div>
+</div>
+<!-- Decorative hairline side guide -->
+<div class="absolute -right-5 top-8 bottom-8 w-[1px] bg-gradient-to-b from-transparent via-[#C8102E]/60 to-transparent"></div>
+</div>
+</div>
+<!-- PLAYER IDENTITY TYPOGRAPHY & META (RIGHT ~52%) -->
+<div class="col-span-7 flex flex-col justify-center pl-3">
+<!-- Category & Tier tag -->
+<div class="flex items-center gap-2 mb-3">
+<div class="w-1.5 h-3.5 bg-[#C8102E]"></div>
+<span class="text-[12px] font-mono-code font-bold tracking-[0.22em] text-[#FF8A96] uppercase">PLAYER PROFILE</span>
+<span class="text-[#3E4756] text-xs">/</span>
+<span class="text-[11px] font-mono-code tracking-[0.18em] text-[#8C96A5] uppercase">DIRECTION A • COMPETITIVE HERO</span>
+</div>
+<!-- STRONGEST DISPLAY NAME: KAUSHAL G BHAT (Largest Oswald Condensed Uppercase) -->
+<h1 class="font-oswald text-[78px] font-bold tracking-[0.03em] uppercase text-white leading-[0.92] drop-shadow-sm mb-4">
+          KAUSHAL<br/>
+<span class="text-[#F1F3F6]">G BHAT</span>
+</h1>
+<!-- META ROW: HANDLE + CRIMSON KEYLINE + GAME BADGE -->
+<div class="flex items-center gap-4 py-3 px-4 bg-[#0F141D] border-l-2 border-[#C8102E] border-y border-r border-white/5 rounded-r-[4px] mb-6">
+<div class="flex items-center gap-1.5">
+<span class="text-[13px] font-mono-code text-[#7E8B9D]">HANDLE:</span>
+<span class="text-[16px] font-mono-code font-bold tracking-[0.06em] text-white">@kaushal1701</span>
+</div>
+<div class="w-[1px] h-4 bg-white/20"></div>
+<div class="flex items-center gap-2">
+<span class="text-[13px] font-mono-code text-[#7E8B9D]">TITLE:</span>
+<div class="px-2.5 py-0.5 bg-[#C8102E]/15 border border-[#C8102E]/40 rounded-[2px]">
+<span class="font-oswald text-[15px] font-bold tracking-[0.12em] text-[#FF8A96] uppercase">BGMI FIRST</span>
+</div>
+</div>
+</div>
+<!-- CALLOUT STATEMENT / COLLECTIBLE SPEC -->
+<div class="flex items-center gap-3 text-[#6A7686] text-[12px] font-mono-code"><span class="w-1.5 h-1.5 rounded-full bg-[#3B4758]"></span><span class="tracking-[0.18em] uppercase text-[#8C96A5]">ESPORTS COMPETITOR</span></div>
+</div>
+</section>
+<!-- ZONE 3: COMPACT INFO GRID (2x2 BALANCED MODULE UNDER HERO) -->
+<section class="relative z-10 bg-[#0E131B] border border-white/10 rounded-[4px] p-6 shadow-xl">
+<!-- Section subhead with hairline accent -->
+<div class="flex items-center justify-between pb-3.5 mb-4 border-b border-white/5">
+<div class="flex items-center gap-2">
+<span class="w-1 h-3 bg-[#C8102E]"></span>
+<span class="text-[11px] font-mono-code font-bold tracking-[0.24em] text-[#8C96A5] uppercase">PLAYER DETAILS</span>
+</div>
+<span class="text-[10px] font-mono-code tracking-[0.16em] text-[#556070] uppercase">COMPACT SPEC 04</span>
+</div>
+<!-- 4 Core Modules (IGN / Primary Role / Region / Play Modes) -->
+<div class="grid grid-cols-4 gap-6">
+<!-- Module 1: IGN -->
+<div class="border-l-2 border-white/10 pl-4 py-0.5">
+<span class="block text-[11px] font-mono-code tracking-[0.2em] text-[#717E91] uppercase mb-1">IN-GAME NAME</span>
+<p class="font-oswald text-[24px] font-bold tracking-[0.06em] text-white uppercase leading-tight truncate">
+            DaZzL3R.fTw
+          </p>
+</div>
+<!-- Module 2: Primary Role -->
+<div class="border-l-2 border-[#C8102E] pl-4 py-0.5 bg-[#C8102E]/5 rounded-r-[2px]">
+<span class="block text-[11px] font-mono-code tracking-[0.2em] text-[#FF8A96] uppercase mb-1">PRIMARY ROLE</span>
+<p class="font-oswald text-[24px] font-bold tracking-[0.06em] text-white uppercase leading-tight">
+            Assaulter
+          </p>
+</div>
+<!-- Module 3: Region -->
+<div class="border-l-2 border-white/10 pl-4 py-0.5">
+<span class="block text-[11px] font-mono-code tracking-[0.2em] text-[#717E91] uppercase mb-1">REGION</span>
+<div class="flex items-center gap-2">
+<span class="font-oswald text-[24px] font-bold tracking-[0.06em] text-white uppercase leading-tight">
+              India
+            </span>
+<span class="text-[11px] font-mono-code px-1.5 py-0.5 bg-[#17202C] text-[#8B98AA] rounded-[2px]">IN</span>
+</div>
+</div>
+<!-- Module 4: Play Modes -->
+<div class="border-l-2 border-white/10 pl-4 py-0.5">
+<span class="block text-[11px] font-mono-code tracking-[0.2em] text-[#717E91] uppercase mb-1">PLAY MODES</span>
+<p class="font-oswald text-[24px] font-bold tracking-[0.06em] text-white uppercase leading-tight">
+            Squad, Solo
+          </p>
+</div>
+</div>
+</section>
+<!-- ZONE 4 & 5: DENSE FOOTER BAR (CRIMSON KEYLINE, TAGLINE, PUBLIC URL & LEGIBLE DISCLAIMER) -->
+<footer class="relative z-10 pt-5 mt-2 border-t border-white/10">
+<div class="flex items-center justify-between pb-3.5 mb-3 border-b border-white/5">
+<!-- Brand & Tagline with Crimson Left Keyline -->
+<div class="flex items-center gap-3 border-l-2 border-[#C8102E] pl-3">
+<span class="font-oswald text-[20px] font-bold tracking-[0.14em] text-white uppercase">FRAGIX</span>
+<span class="text-white/20">•</span>
+<span class="text-[13px] font-medium tracking-[0.08em] text-[#9AA5B5]">Where Competition Connects</span>
+</div>
+<!-- Accent-Readable Public URL in #FF8A96 -->
+<div class="flex items-center gap-2 bg-[#121822] px-4 py-1.5 border border-[#C8102E]/30 rounded-[3px]">
+<span class="text-[12px] font-mono-code text-[#7A8799]">URL:</span>
+<span class="font-mono-code text-[14px] font-bold tracking-[0.08em] text-[#FF8A96]">
+            fragix.gg/players/kaushal1701
+          </span>
+</div>
+</div>
+<!-- MANDATORY LEGIBLE DISCLAIMER (≥14px) -->
+<div class="flex items-center justify-between text-[#687383] text-[14px] font-normal leading-relaxed">
+<p>
+          FRAGIX player identity card. Sharing does not require ownership review. Not official BGMI endorsement.
+        </p>
+<span class="text-[12px] font-mono-code text-[#4D5766] uppercase tracking-[0.15em] whitespace-nowrap ml-4">
+          CARD ARCHIVE #01
+        </span>
+</div>
+</footer>
+</div>
+</body>
+</html>

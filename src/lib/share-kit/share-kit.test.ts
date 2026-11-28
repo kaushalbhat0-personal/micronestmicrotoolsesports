@@ -39,6 +39,7 @@ function mockCanvas(options?: {
     textBaseline: "alphabetic",
     textAlign: "left",
     fillRect: () => undefined,
+    strokeRect: () => undefined,
     stroke: () => undefined,
     beginPath: () => undefined,
     moveTo: () => undefined,
@@ -49,6 +50,9 @@ function mockCanvas(options?: {
     clip: () => undefined,
     save: () => undefined,
     restore: () => undefined,
+    createRadialGradient: () => ({
+      addColorStop: () => undefined,
+    }),
     drawImage: () => {
       if (track) {
         track.drawImage += 1;
@@ -264,6 +268,31 @@ describe("player share portrait rendering path", () => {
     await renderShareCardBlob(sampleSpec, () => mockCanvas({ track }), loadImage);
     expect(loadImage).not.toHaveBeenCalled();
     expect(track.drawImage).toBe(0);
+  });
+
+  it("renders P18 C+ player chrome without private identifiers", async () => {
+    const track = { drawImage: 0, fillText: [] as string[] };
+    const input = toPlayerShareInput(playerCard, "https://example.test/players/fragix_qa")!;
+    const spec = buildPlayerShareSpec(input);
+    await renderShareCardBlob(spec, () => mockCanvas({ track }), async () => null);
+    const drawn = track.fillText.join(" ");
+    expect(drawn).toContain("PLAYER IDENTITY");
+    expect(drawn).toContain("FRAGIX AVATAR QA");
+    expect(drawn.toLowerCase()).toContain("@fragix_qa");
+    expect(drawn).toContain("IGN");
+    expect(drawn.toLowerCase()).not.toContain("bgmi player id");
+    expect(drawn.toLowerCase()).not.toMatch(/\bplayer id\b/);
+    expect(drawn.toLowerCase()).not.toContain("verified");
+    expect(drawn.toLowerCase()).not.toContain("evidence");
+  });
+
+  it("omits empty optional attribute modules from player rows", () => {
+    const input = toPlayerShareInput(
+      { ...playerCard, primary_role: null, region_code: null, country_code: null, play_modes: [] },
+      "https://example.test/players/fragix_qa",
+    )!;
+    const spec = buildPlayerShareSpec(input);
+    expect(spec.rows.map((r) => r.label)).toEqual(["IGN"]);
   });
 
   it("rejects signed portrait URLs as unsafe for canvas", () => {

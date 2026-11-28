@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>FRAGIX P18 Truth — C Minimal Signature</title>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --arena-950: #0A0E14; --arena-900: #11161F; --line: rgba(255,255,255,0.14);
+      --paper: #FFFFFF; --slate: #94A3B8; --crimson: #C8102E; --accent-text: #FF8A96;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { min-height: 100vh; display: grid; place-items: center; background: #05070a; font-family: Geist, system-ui, sans-serif; color: var(--paper); }
+    .card {
+      width: 1080px; height: 1080px; padding: 64px 64px 52px; position: relative; overflow: hidden;
+      background:
+        radial-gradient(ellipse at 88% 18%, rgba(200,16,46,0.08), transparent 42%),
+        var(--arena-950);
+      display: flex; flex-direction: column;
+    }
+    .frame { position: absolute; inset: 28px; border: 1px solid rgba(255,255,255,0.08); pointer-events: none; }
+    .frame::before, .frame::after { content: ""; position: absolute; width: 24px; height: 24px; border: 1.5px solid rgba(255,255,255,0.35); }
+    .frame::before { top: -1px; left: -1px; border-right: 0; border-bottom: 0; }
+    .frame::after { bottom: -1px; right: -1px; border-left: 0; border-top: 0; }
+    .header { display: flex; justify-content: space-between; align-items: center; position: relative; z-index: 1; }
+    .brand { display: flex; gap: 12px; align-items: center; }
+    .mark { width: 30px; height: 30px; border: 1px solid var(--line); border-radius: 3px; display: grid; place-items: center; position: relative; }
+    .mark span { font-family: Oswald, sans-serif; font-weight: 700; font-size: 16px; }
+    .mark::after { content: ""; position: absolute; left: 5px; right: 5px; bottom: 3px; height: 2.5px; background: var(--crimson); }
+    .brand strong { font-family: Oswald, sans-serif; letter-spacing: 0.12em; font-size: 18px; }
+    .brand em { font-style: normal; margin-left: 10px; color: var(--slate); font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; }
+    .meta-top { color: var(--slate); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; }
+    .meta-top b { color: var(--accent-text); font-weight: 500; border: 1px solid rgba(200,16,46,0.4); padding: 6px 10px; border-radius: 4px; margin-left: 12px; }
+    .hero {
+      margin-top: 72px; display: grid; grid-template-columns: 1fr 230px; gap: 40px;
+      align-items: start; position: relative; z-index: 1; flex: 1;
+    }
+    .label { display: flex; align-items: center; gap: 10px; color: var(--accent-text); font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; margin-bottom: 18px; }
+    .label i { width: 28px; height: 2px; background: var(--crimson); display: inline-block; }
+    .name {
+      font-family: Oswald, sans-serif; font-weight: 700; font-size: 96px; line-height: 0.9;
+      text-transform: uppercase; letter-spacing: -0.01em; max-width: 640px;
+    }
+    .rule { width: 120px; height: 2px; background: var(--crimson); margin: 28px 0 22px; }
+    .sub { display: flex; gap: 14px; align-items: center; color: var(--steel, #F1F5F9); font-size: 18px; }
+    .sub .game { border: 1px solid var(--line); padding: 6px 10px; border-radius: 4px; color: var(--slate); font-size: 13px; letter-spacing: 0.1em; }
+    .avatar {
+      width: 230px; height: 230px; margin-top: 18px; border-radius: 8px; border: 1px solid var(--line);
+      background: linear-gradient(160deg, #1a2230, #0c1018); position: relative;
+      display: grid; place-items: end center; padding-bottom: 12px;
+    }
+    .avatar span { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--slate); }
+    .avatar::before, .avatar::after { content: ""; position: absolute; width: 18px; height: 18px; border: 1.5px solid var(--crimson); }
+    .avatar::before { top: 8px; right: 8px; border-left: 0; border-bottom: 0; }
+    .avatar::after { bottom: 8px; left: 8px; border-right: 0; border-top: 0; }
+    .info {
+      margin-top: 48px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0;
+      border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 28px 0;
+      position: relative; z-index: 1;
+    }
+    .cell { padding: 0 22px; border-left: 1px solid rgba(255,255,255,0.08); }
+    .cell:first-child { border-left: 0; padding-left: 0; }
+    .cell .l { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--slate); margin-bottom: 10px; }
+    .cell .v { font-family: Oswald, sans-serif; font-size: 22px; font-weight: 600; text-transform: uppercase; }
+    .cell.role .v::before { content: ""; display: inline-block; width: 8px; height: 8px; background: var(--crimson); margin-right: 10px; vertical-align: 2px; }
+    .footer { margin-top: auto; padding-top: 28px; position: relative; z-index: 1; display: grid; gap: 14px; }
+    .footer-row { display: flex; justify-content: space-between; align-items: center; }
+    .footer-brand { font-family: Oswald, sans-serif; letter-spacing: 0.1em; font-size: 18px; }
+    .footer-brand small { display: block; font-family: Geist, sans-serif; color: var(--slate); font-size: 12px; margin-top: 4px; letter-spacing: 0.08em; text-transform: uppercase; }
+    .url { color: var(--accent-text); background: rgba(17,22,31,0.8); border: 1px solid rgba(200,16,46,0.35); padding: 10px 14px; border-radius: 4px; font-size: 15px; }
+    .disclaimer { font-size: 14px; color: #7B8798; line-height: 1.45; max-width: 780px; }
+  </style>
+</head>
+<body>
+  <article class="card" aria-label="FRAGIX player identity card direction C">
+    <div class="frame" aria-hidden="true"></div>
+    <header class="header">
+      <div class="brand">
+        <div class="mark" aria-hidden="true"><span>F</span></div>
+        <strong>FRAGIX</strong>
+        <em>Player Identity</em>
+      </div>
+      <div class="meta-top">Global Esports Network <b>Minimal Signature</b></div>
+    </header>
+
+    <section class="hero">
+      <div>
+        <div class="label"><i></i> Competitive archetype</div>
+        <h1 class="name">Kaushal<br />G Bhat</h1>
+        <div class="rule" aria-hidden="true"></div>
+        <div class="sub">
+          <span>@kaushal1701</span>
+          <span class="game">GAME · BGMI</span>
+        </div>
+      </div>
+      <div class="avatar"><span>Illustrative portrait</span></div>
+    </section>
+
+    <section class="info">
+      <div class="cell"><div class="l">IGN</div><div class="v">DaZzL3R.fTw</div></div>
+      <div class="cell role"><div class="l">Primary role</div><div class="v">Assaulter</div></div>
+      <div class="cell"><div class="l">Region</div><div class="v">India</div></div>
+      <div class="cell"><div class="l">Play modes</div><div class="v">Squad, Solo</div></div>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-row">
+        <div class="footer-brand">FRAGIX<small>Where Competition Connects</small></div>
+        <div class="url">fragix.gg/players/kaushal1701</div>
+      </div>
+      <p class="disclaimer">FRAGIX player identity card. Sharing does not require ownership review. Not official BGMI endorsement.</p>
+    </footer>
+  </article>
+</body>
+</html>

@@ -14,6 +14,11 @@ import {
   studioSecondaryBtn,
 } from "./classes";
 
+/**
+ * CSS approximation of Share Kit P18 C+ player card.
+ * Deliberate differences vs 1080 PNG: scaled typography, no canvas font metrics,
+ * responsive stacking under ~360px preview width. Hierarchy and field order match.
+ */
 export function LiveCardPreview({
   input,
   ownershipReviewed = false,
@@ -28,6 +33,10 @@ export function LiveCardPreview({
   const spec = buildPlayerShareSpec(input, { ownershipReviewed });
   const portraitUrl = sanitizePublicPortraitUrl(input.avatar_url);
   const monogram = playerPortraitFallback(input.display_name);
+  const subtitleParts = (spec.subtitle ?? "").split("·").map((p) => p.trim());
+  const gameLabel = subtitleParts[0] ?? input.game_name;
+  const handleLabel =
+    subtitleParts.length > 1 ? subtitleParts.slice(1).join(" · ") : `@${input.handle}`;
 
   async function copyProfileUrl(): Promise<void> {
     try {
@@ -42,61 +51,113 @@ export function LiveCardPreview({
   }
 
   const card = (
-    <div className="overflow-hidden rounded-[4px] border border-arena-line bg-arena-950">
-      <div className="h-1.5 bg-accent-600" aria-hidden="true" />
-      <div className="p-4 sm:p-5">
-        <div className="flex items-start justify-between gap-3">
-          <div>
-            <p className="font-display text-[11px] font-semibold tracking-[0.14em] text-accent-300 uppercase">
-              {spec.eyebrow}
-            </p>
-            <p className="font-display mt-2 text-2xl font-bold tracking-tight text-paper uppercase">
-              {input.display_name}
-            </p>
-            <p className="mt-1 text-sm text-slate-light">
-              {input.game_name} · @{input.handle}
-            </p>
+    <div className="relative overflow-hidden rounded-[4px] border border-arena-line bg-arena-950">
+      <div
+        className="pointer-events-none absolute inset-[10px] border border-white/10"
+        aria-hidden="true"
+      />
+      <div className="relative p-4 sm:p-5">
+        <header className="flex items-start justify-between gap-3 border-b border-arena-line pb-3">
+          <div className="flex min-w-0 items-center gap-2">
+            <span
+              className="relative flex size-7 shrink-0 items-center justify-center rounded-[3px] border border-arena-line bg-arena-950 font-display text-xs font-bold text-paper"
+              aria-hidden="true"
+            >
+              F
+              <span className="absolute inset-x-1 bottom-0.5 h-0.5 bg-accent-600" />
+            </span>
+            <div className="min-w-0">
+              <p className="font-display text-[11px] font-bold tracking-[0.12em] text-paper uppercase">
+                FRAGIX
+                <span className="ml-2 font-sans font-medium tracking-[0.14em] text-slate-light">
+                  Player Identity
+                </span>
+              </p>
+            </div>
           </div>
+          <p className="hidden text-[10px] tracking-[0.12em] text-slate-light uppercase sm:block">
+            Global Esports Network
+          </p>
+        </header>
+
+        <div className="mt-4 flex items-start gap-3 sm:gap-4">
           {portraitUrl ? (
             // eslint-disable-next-line @next/next/no-img-element -- public avatar only
             <img
               src={portraitUrl}
               alt=""
-              width={72}
-              height={72}
-              className="size-[72px] shrink-0 rounded-[8px] border border-arena-line object-cover"
+              width={112}
+              height={112}
+              className="size-[88px] shrink-0 rounded-[8px] border border-arena-line object-cover sm:size-[112px]"
             />
           ) : (
             <div
-              className="flex size-[72px] shrink-0 items-center justify-center rounded-[8px] border border-arena-line bg-arena-800 font-display text-xl font-bold text-paper"
+              className="flex size-[88px] shrink-0 items-center justify-center rounded-[8px] border border-arena-line bg-arena-800 font-display text-2xl font-bold text-paper sm:size-[112px]"
               aria-hidden="true"
             >
               {monogram}
             </div>
           )}
-        </div>
-        <dl className="mt-4 grid gap-2 text-sm">
-          <div className="flex justify-between gap-3 border-t border-arena-line pt-2">
-            <dt className="text-slate-light">IGN</dt>
-            <dd className="text-right font-medium text-paper">{input.ign}</dd>
+
+          <div className="min-w-0 flex-1">
+            <p className="flex items-center gap-2 text-[10px] font-semibold tracking-[0.14em] text-accent-300 uppercase">
+              <span className="inline-block h-0.5 w-4 bg-accent-600" aria-hidden="true" />
+              {spec.eyebrow}
+            </p>
+            <p className="font-display mt-2 text-xl leading-[0.95] font-bold tracking-tight text-paper uppercase sm:text-2xl">
+              {spec.title}
+            </p>
+            <div className="mt-2 h-0.5 w-16 bg-accent-600" aria-hidden="true" />
+            <div className="mt-3 flex flex-wrap items-center gap-2">
+              <span className="text-sm font-medium text-paper">{handleLabel}</span>
+              <span className="rounded-[4px] border border-arena-line px-2 py-0.5 text-[10px] tracking-[0.1em] text-slate-light uppercase">
+                {gameLabel}
+              </span>
+            </div>
           </div>
-          {input.primary_role ? (
-            <div className="flex justify-between gap-3 border-t border-arena-line pt-2">
-              <dt className="text-slate-light">Primary role</dt>
-              <dd className="text-right font-medium text-paper">{input.primary_role}</dd>
+        </div>
+
+        {spec.rows.length > 0 ? (
+          <dl className="mt-4 grid grid-cols-2 gap-x-3 gap-y-3 border-y border-arena-line py-3 sm:grid-cols-4">
+            {spec.rows.map((row) => {
+              const isRole = row.label.toLowerCase().includes("role");
+              return (
+                <div key={row.label} className="min-w-0">
+                  <dt className="text-[10px] tracking-[0.12em] text-slate-light uppercase">
+                    {row.label}
+                  </dt>
+                  <dd
+                    className={`font-display mt-1 truncate text-sm font-semibold uppercase ${
+                      isRole ? "text-accent-300" : "text-paper"
+                    }`}
+                  >
+                    {isRole ? (
+                      <span className="mr-1.5 inline-block size-1.5 bg-accent-600" aria-hidden="true" />
+                    ) : null}
+                    {row.value}
+                  </dd>
+                </div>
+              );
+            })}
+          </dl>
+        ) : null}
+
+        <footer className="mt-3 space-y-2">
+          <div className="flex flex-wrap items-end justify-between gap-2">
+            <div>
+              <p className="font-display text-xs font-bold tracking-[0.1em] text-paper uppercase">
+                FRAGIX
+              </p>
+              <p className="text-[10px] tracking-[0.08em] text-slate-light uppercase">
+                Where Competition Connects
+              </p>
             </div>
-          ) : null}
-          {input.region_code || input.country_code ? (
-            <div className="flex justify-between gap-3 border-t border-arena-line pt-2">
-              <dt className="text-slate-light">Region</dt>
-              <dd className="text-right font-medium text-paper">
-                {[input.region_code, input.country_code].filter(Boolean).join(" · ")}
-              </dd>
-            </div>
-          ) : null}
-        </dl>
-        <p className={`mt-4 text-xs ${studioMuted}`}>{spec.disclaimer}</p>
-        <p className="mt-1 text-[10px] tracking-wide text-slate-mid uppercase">FRAGIX</p>
+            <p className="rounded-[4px] border border-accent-600/40 px-2 py-1 font-mono text-[10px] text-accent-300">
+              {spec.destinationLabel}
+            </p>
+          </div>
+          <p className={`text-[11px] leading-snug ${studioMuted}`}>{spec.disclaimer}</p>
+        </footer>
       </div>
     </div>
   );

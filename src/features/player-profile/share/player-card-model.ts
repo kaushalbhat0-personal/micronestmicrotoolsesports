@@ -133,10 +133,9 @@ export function buildPlayerShareSpec(
   const location = [input.region_code, input.country_code].filter(
     (part): part is string => part !== null && part.trim() !== "",
   );
+  // P18 C+: handle + game live in hero meta (subtitle). Attribute modules only.
   const rows: Array<{ label: string; value: string }> = [
     { label: "IGN", value: input.ign },
-    { label: "Handle", value: `@${input.handle}` },
-    { label: "Game", value: input.game_name },
   ];
   if (input.primary_role !== null && input.primary_role.trim() !== "") {
     rows.push({ label: "Primary role", value: input.primary_role });

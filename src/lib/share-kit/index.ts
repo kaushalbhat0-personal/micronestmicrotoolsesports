@@ -12,6 +12,7 @@ export {
   drawCoverPortrait,
   drawPortraitFallback,
   isShareablePortraitUrl,
+  sharePlayerPortraitSize,
   sharePortraitSize,
 } from "./portrait";
 export { renderShareCardBlob } from "./render";

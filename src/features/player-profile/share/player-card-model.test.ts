@@ -42,6 +42,10 @@ describe("player share model", () => {
     expect(spec.eyebrow).toBe("FRAGIX player identity");
     expect(spec.disclaimer.toLowerCase()).toContain("does not require ownership review");
     expect(spec.disclaimer.toLowerCase()).not.toContain("looking for team");
+    expect(spec.subtitle).toBe("BGMI · @nova");
+    expect(spec.rows.some((r) => r.label === "Handle")).toBe(false);
+    expect(spec.rows.some((r) => r.label === "Game")).toBe(false);
+    expect(spec.rows.some((r) => r.label === "IGN")).toBe(true);
     expect(spec.rows.some((r) => r.label === "Availability")).toBe(true);
 
     const reviewed = buildPlayerShareSpec(input, { ownershipReviewed: true });
