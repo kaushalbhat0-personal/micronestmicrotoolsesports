@@ -32,7 +32,13 @@ export default async function SignupPage({
         <>
           Already have an account?{" "}
           <Link
-            href="/login"
+            href={
+              intent !== null
+                ? (`/login?next=${encodeURIComponent(
+                    intent === "organiser" ? "/onboarding/organiser" : "/onboarding/profile",
+                  )}` as "/login")
+                : "/login"
+            }
             className="text-accent-600 focus-visible:outline-accent-600 font-semibold underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2"
           >
             Log in
@@ -40,13 +46,16 @@ export default async function SignupPage({
         </>
       }
     >
+      <p className="mb-4 text-[11px] font-bold tracking-[0.14em] text-ink-600 uppercase">
+        {intent === null ? "Step 1 of 2 · Choose path" : "Step 2 of 2 · Create account"}
+      </p>
       <SignupIntentPicker selected={intent} />
       {intent !== null ? (
         <Suspense fallback={<p className="text-sm text-slate-600">Loading sign-up form…</p>}>
           <SignupForm />
         </Suspense>
       ) : (
-        <p className="text-sm text-slate-600">Select an intent above to continue.</p>
+        <p className="text-sm text-slate-600">Select a path above to continue.</p>
       )}
     </AuthPageShell>
   );

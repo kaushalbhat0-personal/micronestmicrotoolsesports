@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Suspense } from "react";
 import {
   DirectoryHero,
   DirectoryPageShell,
   InvalidFiltersBanner,
 } from "@/components/shared/directory-shell";
+import { DirectoryFilterDisclosure } from "@/components/shared/directory-filter-disclosure";
+import { countActiveFilters } from "@/components/shared/count-active-filters";
 import { TeamFilters } from "./_components/team-filters";
 import { TeamResults } from "./_components/team-results";
 import { TeamsResultsSkeleton } from "./_components/results-skeleton";
@@ -15,35 +18,48 @@ const directoryCopy = buildTeamsMetadata();
 export const metadata: Metadata = {
   title: directoryCopy.title,
   description: directoryCopy.description,
-  // Team discovery defaults to noindex (same posture as the player
-  // directory): query-filtered URLs are never indexed.
   robots: { index: false, follow: true },
   ...(buildTeamsCanonicalUrl("/teams") === undefined
     ? {}
     : { alternates: { canonical: buildTeamsCanonicalUrl("/teams") } }),
 };
 
-// Public team directory (P1). Thin orchestration only: parse the shareable
-// URL query state, render the shell, stream the results block. All team data
-// flows through TeamDirectoryReader (D1 masked RPC pair, UNAPPLIED): no
-// base-table reads, no elevated database client, no new RPCs, no invented
-// rows. Levels render as self-reported wherever they appear.
 export default async function TeamsPage({
   searchParams,
 }: {
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }) {
   const parsed = parseTeamsQuery(await searchParams);
+  const activeCount = countActiveFilters(parsed.filters);
   return (
     <DirectoryPageShell>
       <DirectoryHero
         eyebrow="Team registry"
-        title="Team directory"
-        lede="Discover public teams. Only teams that chose to be discoverable appear here."
-      />
+        title="Discover competitive teams."
+        lede="Browse public FRAGIX teams across supported titles, starting with BGMI. Only teams that chose to be discoverable appear here."
+      >
+        <p className="text-xs leading-relaxed text-slate-400">
+          Build squads from real FRAGIX player accounts.{" "}
+          <Link
+            href="/teams/new"
+            className="font-semibold text-slate-200 underline underline-offset-4 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          >
+            Create a team
+          </Link>
+          {" · "}
+          <Link
+            href="/about"
+            className="font-semibold text-slate-200 underline underline-offset-4 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          >
+            How FRAGIX works
+          </Link>
+        </p>
+      </DirectoryHero>
 
       <div className="mt-6">
-        <TeamFilters filters={parsed.filters} />
+        <DirectoryFilterDisclosure activeCount={activeCount}>
+          <TeamFilters filters={parsed.filters} />
+        </DirectoryFilterDisclosure>
       </div>
 
       <InvalidFiltersBanner invalid={parsed.invalid} />

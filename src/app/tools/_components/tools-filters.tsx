@@ -40,7 +40,7 @@ export function ToolsFilters({ filters }: ToolsFiltersProps) {
           maxLength={120}
           placeholder="Tool name or purpose"
           defaultValue={filters.query ?? ""}
-          className="rounded-md border border-slate-300 px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-slate-900"
+          className="rounded-md border border-slate-300 min-h-[44px] px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-slate-900"
         />
       </div>
       {populatedCategories.length > 1 ? (
@@ -52,7 +52,7 @@ export function ToolsFilters({ filters }: ToolsFiltersProps) {
             id="tools-filter-category"
             name="category"
             defaultValue={filters.category ?? ""}
-            className="rounded-md border border-slate-300 bg-white px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-slate-900"
+            className="rounded-md border border-slate-300 bg-white min-h-[44px] px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-slate-900"
           >
             <option value="">All categories</option>
             {populatedCategories.map((category) => (
@@ -71,7 +71,7 @@ export function ToolsFilters({ filters }: ToolsFiltersProps) {
           id="tools-filter-game"
           name="game"
           defaultValue={filters.game ?? ""}
-          className="rounded-md border border-slate-300 bg-white px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-slate-900"
+          className="rounded-md border border-slate-300 bg-white min-h-[44px] px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-slate-900"
         >
           <option value="">All games + platform-wide</option>
           {SUPPORTED_GAMES.map((game) => (
@@ -84,13 +84,13 @@ export function ToolsFilters({ filters }: ToolsFiltersProps) {
       <div className="flex items-end gap-2 sm:col-span-2 lg:col-span-4">
         <button
           type="submit"
-          className="rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900"
+          className="rounded-md bg-slate-900 min-h-[44px] px-4 py-2 text-sm font-medium text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900"
         >
           Apply filters
         </button>
         <Link
           href="/tools"
-          className="rounded-md border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900"
+          className="rounded-md border border-slate-300 bg-white min-h-[44px] px-4 py-2 text-sm font-medium text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900"
         >
           Reset filters
         </Link>

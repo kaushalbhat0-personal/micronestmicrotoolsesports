@@ -165,7 +165,7 @@ describe("RosterList", () => {
     );
     expect(html).toContain("Add a FRAGIX player");
     expect(html).toContain("existing FRAGIX players");
-    expect(html).toContain("external IGNs cannot be added");
+    expect(html).toContain("external IGNs or BGMI Player IDs cannot be added");
   });
 
   it("renders an honest empty state instead of inventing members", () => {

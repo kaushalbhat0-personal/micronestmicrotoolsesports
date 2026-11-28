@@ -2,6 +2,8 @@
 
 // Team creation form — wired to createTeamAction (P14-D6 writes enabled).
 
+import Link from "next/link";
+import type { Route } from "next";
 import { useActionState } from "react";
 import { BGMI_REGION_VOCABULARY } from "@/features/player-profile/schemas/game";
 import { COMPETITIVE_LEVELS } from "@/features/teams/domain/levels";
@@ -16,7 +18,7 @@ import {
 import { createTeamAction } from "@/features/teams/server/team-actions";
 
 const fieldClass =
-  "rounded-md border border-slate-300 px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-slate-900";
+  "min-h-[44px] w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-slate-900";
 
 const labelClass = "text-sm font-medium";
 
@@ -188,7 +190,7 @@ export function TeamForm() {
       </form>
 
       {state.message ? (
-        <p
+        <div
           role={state.ok ? "status" : "alert"}
           className={`mt-4 rounded-md border px-4 py-3 text-sm ${
             state.ok
@@ -196,8 +198,18 @@ export function TeamForm() {
               : "border-amber-200 bg-amber-50 text-amber-900"
           }`}
         >
-          {state.message}
-        </p>
+          <p>{state.message}</p>
+          {state.ok && state.nextHref ? (
+            <p className="mt-3">
+              <Link
+                href={state.nextHref as Route}
+                className="inline-flex min-h-[44px] items-center font-semibold underline-offset-4 hover:underline"
+              >
+                Open roster →
+              </Link>
+            </p>
+          ) : null}
+        </div>
       ) : (
         <p
           id="team-form-boundary"

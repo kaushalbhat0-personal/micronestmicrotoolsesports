@@ -46,8 +46,16 @@ export async function createTeamAction(
   }
 
   try {
-    await createTeamOp(client, parsed.value);
-    return { ok: true, message: "Team created." };
+    const created = await createTeamOp(client, parsed.value);
+    revalidatePath("/workspace/teams");
+    revalidatePath(`/workspace/teams/${created.id}`);
+    revalidatePath(`/workspace/teams/${created.id}/roster`);
+    revalidatePath(`/teams/${created.slug}`);
+    return {
+      ok: true,
+      message: "Team created. Next: add FRAGIX players to your roster.",
+      nextHref: `/workspace/teams/${created.id}/roster`,
+    };
   } catch (error) {
     if (error instanceof WorkspaceDisabledError) {
       return { ok: false, message: WORKSPACE_DISABLED_MESSAGE };

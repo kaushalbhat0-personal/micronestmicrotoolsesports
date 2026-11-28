@@ -56,13 +56,13 @@ export function OrganizerFiltersForm({ filters }: { filters: OrganizerFilters })
       <div className="flex items-end gap-2">
         <button
           type="submit"
-          className="rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white"
+          className="rounded-md bg-slate-900 min-h-[44px] px-4 py-2 text-sm font-medium text-white"
         >
           Apply
         </button>
         <Link
           href={buildOrganizersHref({}, 1)}
-          className="rounded-md border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700"
+          className="rounded-md border border-slate-300 min-h-[44px] px-4 py-2 text-sm font-medium text-slate-700"
         >
           Reset
         </Link>

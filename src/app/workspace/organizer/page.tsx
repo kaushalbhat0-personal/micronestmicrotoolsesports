@@ -70,10 +70,16 @@ async function WorkspaceList() {
 
 export default function OrganizerWorkspacePage() {
   return (
-    <div className="mx-auto w-full max-w-3xl px-4 py-10 sm:px-6">
-      <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">Organizer workspace</h1>
+    <div className="mx-auto w-full max-w-3xl overflow-x-clip px-4 py-10 sm:px-6">
+      <p className="flex items-center gap-2 text-xs font-bold tracking-[0.18em] text-accent-600 uppercase">
+        <span aria-hidden="true" className="inline-block h-3 w-1 bg-accent-600" />
+        Workspace
+      </p>
+      <h1 className="font-display mt-2 text-2xl font-extrabold tracking-tight uppercase sm:text-3xl">
+        Organiser workspace
+      </h1>
       <p className="mt-3 text-sm text-slate-600">
-        Organizer profiles you own or administer, with your management basis for each. Publishing
+        Organiser profiles you own or administer, with your management basis for each. Publishing
         stays disabled until ownership and moderation boundaries are approved.
       </p>
       <p className="mt-2 rounded-md border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">

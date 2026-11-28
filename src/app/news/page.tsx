@@ -5,6 +5,8 @@ import {
   DirectoryPageShell,
   InvalidFiltersBanner,
 } from "@/components/shared/directory-shell";
+import { DirectoryFilterDisclosure } from "@/components/shared/directory-filter-disclosure";
+import { countActiveFilters } from "@/components/shared/count-active-filters";
 import { NewsFilters } from "./_components/news-filters";
 import { NewsResults } from "./_components/news-results";
 import { NewsResultsSkeleton } from "./_components/results-skeleton";
@@ -38,6 +40,7 @@ export default async function NewsPage({
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }) {
   const parsed = parseNewsQuery(await searchParams);
+  const activeCount = countActiveFilters(parsed.filters);
   return (
     <DirectoryPageShell>
       <DirectoryHero
@@ -47,7 +50,9 @@ export default async function NewsPage({
       />
 
       <div className="mt-6">
-        <NewsFilters filters={parsed.filters} />
+        <DirectoryFilterDisclosure activeCount={activeCount}>
+          <NewsFilters filters={parsed.filters} />
+        </DirectoryFilterDisclosure>
       </div>
 
       <InvalidFiltersBanner invalid={parsed.invalid} />

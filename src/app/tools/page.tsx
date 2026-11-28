@@ -5,6 +5,8 @@ import {
   DirectoryPageShell,
   InvalidFiltersBanner,
 } from "@/components/shared/directory-shell";
+import { DirectoryFilterDisclosure } from "@/components/shared/directory-filter-disclosure";
+import { countActiveFilters } from "@/components/shared/count-active-filters";
 import { ToolsFilters } from "./_components/tools-filters";
 import { ToolsResults } from "./_components/tools-results";
 import { buildToolsCanonicalUrl, buildToolsMetadata, parseToolsQuery } from "./_lib/query";
@@ -29,16 +31,19 @@ export default async function ToolsPage({
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }) {
   const parsed = parseToolsQuery(await searchParams);
+  const activeCount = countActiveFilters(parsed.filters);
   return (
     <DirectoryPageShell>
       <DirectoryHero
         eyebrow="Tools"
         title="Plan like a pro"
-        lede="Free planning calculators for organizers and teams. Everything runs in your browser — no account, no uploads, no payments."
+        lede="Free planning calculators for organisers and teams. Everything runs in your browser — no account, no uploads, no payments."
       />
 
       <div className="mt-6">
-        <ToolsFilters filters={parsed.filters} />
+        <DirectoryFilterDisclosure activeCount={activeCount}>
+          <ToolsFilters filters={parsed.filters} />
+        </DirectoryFilterDisclosure>
       </div>
 
       <InvalidFiltersBanner invalid={parsed.invalid} />

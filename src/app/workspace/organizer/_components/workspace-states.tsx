@@ -1,17 +1,20 @@
 import Link from "next/link";
+import type { Route } from "next";
 
 export function WorkspaceSignInPrompt() {
   return (
-    <div className="mt-6 rounded-lg border border-slate-200 bg-white p-6 text-center">
-      <h2 className="text-lg font-semibold">Sign in required</h2>
+    <div className="mt-6 border border-slate-200 bg-white p-6 text-center">
+      <h2 className="font-display text-lg font-extrabold tracking-tight uppercase">
+        Sign in required
+      </h2>
       <p className="mt-2 text-sm text-slate-600">
-        Sign in to manage your organizer profiles and tournament drafts.
+        Sign in to manage your organiser profiles and tournament drafts.
       </p>
       <Link
-        href="/settings/profile"
-        className="mt-4 inline-block rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white"
+        href={"/login?next=/workspace/organizer" as Route}
+        className="mt-4 inline-flex min-h-[44px] items-center bg-slate-900 px-4 text-sm font-medium text-white"
       >
-        Go to settings
+        Log in
       </Link>
     </div>
   );
@@ -19,10 +22,12 @@ export function WorkspaceSignInPrompt() {
 
 export function WorkspaceUnavailable() {
   return (
-    <div role="alert" className="mt-6 rounded-lg border border-slate-200 bg-white p-6 text-center">
-      <h2 className="text-lg font-semibold">Organizer workspace unavailable</h2>
+    <div role="alert" className="mt-6 border border-slate-200 bg-white p-6 text-center">
+      <h2 className="font-display text-lg font-extrabold tracking-tight uppercase">
+        Organiser workspace unavailable
+      </h2>
       <p className="mt-2 text-sm text-slate-600">
-        Could not load your organizer workspace. Please try again.
+        Could not load your organiser workspace. Please try again.
       </p>
     </div>
   );
@@ -30,12 +35,32 @@ export function WorkspaceUnavailable() {
 
 export function WorkspaceEmptyOrganizers() {
   return (
-    <div className="mt-6 rounded-lg border border-slate-200 bg-white p-6 text-center">
-      <h2 className="text-lg font-semibold">No organizer profiles yet</h2>
+    <div className="mt-6 border border-slate-200 bg-white p-6 text-center">
+      <h2 className="font-display text-lg font-extrabold tracking-tight uppercase">
+        No organiser profiles yet
+      </h2>
       <p className="mt-2 text-sm text-slate-600">
-        Organizer publishing is disabled in this phase while ownership, verification and moderation
-        boundaries await decisions. New organizer profiles cannot be saved yet.
+        Organiser publishing is disabled in this phase while ownership, verification and moderation
+        boundaries await decisions. New organiser profiles cannot be saved yet.
       </p>
+      <p className="mt-3 text-sm text-slate-600">
+        You can still browse public tournament listings and prepare your competitive player
+        identity.
+      </p>
+      <div className="mt-4 flex flex-col items-center justify-center gap-3 sm:flex-row">
+        <Link
+          href="/tournaments"
+          className="inline-flex min-h-[44px] items-center bg-slate-900 px-4 text-sm font-medium text-white"
+        >
+          Browse tournaments
+        </Link>
+        <Link
+          href="/organizers"
+          className="inline-flex min-h-[44px] items-center border border-slate-300 px-4 text-sm font-medium text-slate-900"
+        >
+          View organiser directory
+        </Link>
+      </div>
     </div>
   );
 }

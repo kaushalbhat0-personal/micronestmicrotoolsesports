@@ -44,6 +44,8 @@ describe("TeamCard", () => {
     expect(html).toContain("self-reported");
     expect(html).toContain("Recruiting");
     expect(html).toContain("5 members");
+    expect(html).toContain("View team");
+    expect(html).toContain("Target");
     expect(html).toContain("<article");
     expect(html).toContain("<h3");
   });
@@ -143,7 +145,7 @@ describe("TeamProfileSections", () => {
     const html = renderToStaticMarkup(
       <TeamProfileSections card={{ ...CARD, description: null }} />,
     );
-    expect(html).toContain("No description provided.");
+    expect(html).toContain("No description provided yet.");
     expect(html).not.toContain("undefined");
     expect(html).not.toContain("null");
   });

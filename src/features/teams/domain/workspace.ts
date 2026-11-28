@@ -16,6 +16,8 @@
 export interface WorkspaceActionState {
   ok: boolean;
   message: string;
+  /** Optional next-step href after a successful write (presentation only). */
+  nextHref?: string | undefined;
 }
 
 /**
@@ -33,7 +35,7 @@ export const WORKSPACE_WRITES_HINT =
   "Slug, game and ownership stay locked after creation. Ownership transfer is not available yet.";
 
 export const ROSTER_ADD_HINT =
-  "Add existing FRAGIX players by handle. Teammates without an account must create a player profile first — external IGNs cannot be added.";
+  "Add existing FRAGIX players by handle. Teammates without an account must create a player profile first — external IGNs or BGMI Player IDs cannot be added. Captain appointment is not available from this form yet.";
 
 export const ROSTER_MEMBER_ROLES = ["player", "sub", "co_captain"] as const;
 export type RosterAddRole = (typeof ROSTER_MEMBER_ROLES)[number];

@@ -12,7 +12,7 @@ import {
 } from "./actions";
 
 const inputClass =
-  "rounded-none border border-slate-300 bg-white px-3 py-2 text-sm text-ink-900 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent-600";
+  "min-h-[44px] w-full rounded-none border border-slate-300 bg-white px-3 py-2 text-sm text-ink-900 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent-600";
 const labelClass = "text-sm font-medium text-ink-900";
 
 const initialState: OnboardingActionState = { ok: false, message: "" };

@@ -5,6 +5,8 @@ import {
   DirectoryPageShell,
   InvalidFiltersBanner,
 } from "@/components/shared/directory-shell";
+import { DirectoryFilterDisclosure } from "@/components/shared/directory-filter-disclosure";
+import { countActiveFilters } from "@/components/shared/count-active-filters";
 import { OrganizerFiltersForm } from "./_components/organizer-filters";
 import { OrganizerResults } from "./_components/organizer-results";
 import { OrganizersResultsSkeleton } from "./_components/results-skeleton";
@@ -35,16 +37,19 @@ export default async function OrganizersPage({
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }) {
   const parsed = parseOrganizersQuery(await searchParams);
+  const activeCount = countActiveFilters(parsed.filters);
   return (
     <DirectoryPageShell>
       <DirectoryHero
-        eyebrow="Organizers"
-        title="Organizers"
-        lede="Discover who runs FRAGIX-listed tournaments. Organizer identities are self-declared until FRAGIX review confirms them."
+        eyebrow="Organisers"
+        title="Tournament organisers"
+        lede="Discover who runs FRAGIX-listed tournaments. Organiser identities are self-declared until FRAGIX review confirms them."
       />
 
       <div className="mt-6">
-        <OrganizerFiltersForm filters={parsed.filters} />
+        <DirectoryFilterDisclosure activeCount={activeCount}>
+          <OrganizerFiltersForm filters={parsed.filters} />
+        </DirectoryFilterDisclosure>
       </div>
 
       <InvalidFiltersBanner invalid={parsed.invalid} />

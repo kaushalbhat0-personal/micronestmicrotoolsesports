@@ -137,6 +137,7 @@ export function RosterAddForm({
                 name="role"
                 defaultValue="player"
                 className="mt-1 min-h-11 w-full rounded-md border border-slate-300 px-3 text-base"
+                aria-describedby="roster-role-help"
               >
                 {ROSTER_MEMBER_ROLES.map((role) => (
                   <option key={role} value={role}>
@@ -144,6 +145,9 @@ export function RosterAddForm({
                   </option>
                 ))}
               </select>
+              <p id="roster-role-help" className="mt-1 text-xs text-slate-500">
+                Captain cannot be assigned here. Co-captains do not receive management rights yet.
+              </p>
             </div>
             <div>
               <label htmlFor="roster-game-role" className="block text-sm font-medium">

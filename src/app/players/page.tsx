@@ -9,7 +9,8 @@ import {
 import { ActiveFilters } from "./_components/active-filters";
 import { DirectoryFilters } from "./_components/directory-filters";
 import { DirectoryResults } from "./_components/directory-results";
-import { FilterPanel } from "./_components/filter-panel";
+import { DirectoryFilterDisclosure } from "@/components/shared/directory-filter-disclosure";
+import { countActiveFilters } from "@/components/shared/count-active-filters";
 import { ResultsSkeleton } from "./_components/results-skeleton";
 import {
   buildCanonicalUrl,
@@ -40,9 +41,7 @@ export default async function PlayersPage({
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }) {
   const parsed = parseDirectoryQuery(await searchParams);
-  const activeCount = Object.values(parsed.filters).filter(
-    (value) => value !== undefined,
-  ).length;
+  const activeCount = countActiveFilters(parsed.filters);
   return (
     <DirectoryPageShell>
       <DirectoryHero
@@ -64,9 +63,9 @@ export default async function PlayersPage({
       </DirectoryHero>
 
       <div className="mt-6">
-        <FilterPanel activeCount={activeCount}>
+        <DirectoryFilterDisclosure activeCount={activeCount}>
           <DirectoryFilters filters={parsed.filters} />
-        </FilterPanel>
+        </DirectoryFilterDisclosure>
       </div>
 
       <ActiveFilters filters={parsed.filters} />

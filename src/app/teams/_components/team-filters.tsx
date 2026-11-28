@@ -1,9 +1,5 @@
-// Server-rendered GET form for /teams: filtering works without JavaScript,
-// the submitted URL is the shareable filter state, and every control is
-// labelled. Game options come from the supported catalogue (BGMI only —
-// P1 ships no additional titles); region options are the BGMI vocabulary.
-// Unknown game keys are never offered here, and unknown values arriving via
-// URL fail closed at the reader (zero rows, explained empty state).
+// Server-rendered GET form for /teams: filtering works without JavaScript.
+// Touch targets meet 44px; query semantics unchanged (P23-B).
 
 import Link from "next/link";
 import { BGMI_REGION_VOCABULARY } from "@/features/player-profile/schemas/game";
@@ -14,16 +10,22 @@ interface TeamFiltersProps {
   filters: TeamsFilters;
 }
 
+const fieldClass =
+  "min-h-[44px] w-full rounded-none border border-slate-deep/30 bg-paper px-3 text-sm focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent-600";
+
 export function TeamFilters({ filters }: TeamFiltersProps) {
   return (
     <form
       method="get"
       action="/teams"
       aria-label="Filter teams"
-      className="grid gap-3 border border-slate-deep/15 bg-paper p-4 sm:grid-cols-2 lg:grid-cols-4"
+      className="grid gap-3 border border-slate-deep/20 bg-paper p-4 sm:grid-cols-2 lg:grid-cols-4"
     >
       <div className="flex flex-col gap-1 lg:col-span-2">
-        <label htmlFor="team-filter-query" className="text-sm font-medium">
+        <label
+          htmlFor="team-filter-query"
+          className="text-[11px] font-bold tracking-[0.12em] text-ink-600 uppercase"
+        >
           Search teams
         </label>
         <input
@@ -34,18 +36,21 @@ export function TeamFilters({ filters }: TeamFiltersProps) {
           maxLength={120}
           placeholder="Team name or slug"
           defaultValue={filters.query ?? ""}
-          className="rounded-md border border-slate-300 px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-slate-900"
+          className={fieldClass}
         />
       </div>
       <div className="flex flex-col gap-1">
-        <label htmlFor="team-filter-game" className="text-sm font-medium">
+        <label
+          htmlFor="team-filter-game"
+          className="text-[11px] font-bold tracking-[0.12em] text-ink-600 uppercase"
+        >
           Game
         </label>
         <select
           id="team-filter-game"
           name="game"
           defaultValue={filters.game ?? ""}
-          className="rounded-md border border-slate-300 bg-white px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-slate-900"
+          className={fieldClass}
         >
           <option value="">All games</option>
           {SUPPORTED_GAMES.map((game) => (
@@ -56,14 +61,17 @@ export function TeamFilters({ filters }: TeamFiltersProps) {
         </select>
       </div>
       <div className="flex flex-col gap-1">
-        <label htmlFor="team-filter-region" className="text-sm font-medium">
+        <label
+          htmlFor="team-filter-region"
+          className="text-[11px] font-bold tracking-[0.12em] text-ink-600 uppercase"
+        >
           Region
         </label>
         <select
           id="team-filter-region"
           name="region"
           defaultValue={filters.region ?? ""}
-          className="rounded-md border border-slate-300 bg-white px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-slate-900"
+          className={fieldClass}
         >
           <option value="">All regions</option>
           {BGMI_REGION_VOCABULARY.map((region) => (
@@ -73,16 +81,16 @@ export function TeamFilters({ filters }: TeamFiltersProps) {
           ))}
         </select>
       </div>
-      <div className="flex items-end gap-2 sm:col-span-2 lg:col-span-4">
+      <div className="flex flex-col gap-2 sm:col-span-2 sm:flex-row lg:col-span-4">
         <button
           type="submit"
-          className="rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900"
+          className="inline-flex min-h-[44px] items-center justify-center bg-arena-950 px-4 text-sm font-bold tracking-wide text-paper uppercase focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-600"
         >
           Apply filters
         </button>
         <Link
           href="/teams"
-          className="rounded-md border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900"
+          className="inline-flex min-h-[44px] items-center justify-center border border-slate-deep/30 bg-paper px-4 text-sm font-bold tracking-wide text-ink-900 uppercase focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-600"
         >
           Reset filters
         </Link>

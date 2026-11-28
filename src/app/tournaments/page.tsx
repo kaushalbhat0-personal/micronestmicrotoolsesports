@@ -5,6 +5,8 @@ import {
   DirectoryPageShell,
   InvalidFiltersBanner,
 } from "@/components/shared/directory-shell";
+import { DirectoryFilterDisclosure } from "@/components/shared/directory-filter-disclosure";
+import { countActiveFilters } from "@/components/shared/count-active-filters";
 import { TournamentFilters } from "./_components/tournament-filters";
 import { TournamentResults } from "./_components/tournament-results";
 import { TournamentsResultsSkeleton } from "./_components/results-skeleton";
@@ -38,6 +40,7 @@ export default async function TournamentsPage({
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }) {
   const parsed = parseTournamentsQuery(await searchParams);
+  const activeCount = countActiveFilters(parsed.filters);
   return (
     <DirectoryPageShell>
       <DirectoryHero
@@ -47,7 +50,9 @@ export default async function TournamentsPage({
       />
 
       <div className="mt-6">
-        <TournamentFilters filters={parsed.filters} />
+        <DirectoryFilterDisclosure activeCount={activeCount}>
+          <TournamentFilters filters={parsed.filters} />
+        </DirectoryFilterDisclosure>
       </div>
 
       <InvalidFiltersBanner invalid={parsed.invalid} />

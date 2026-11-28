@@ -14,15 +14,10 @@ import {
 
 type SlugParams = { slug: string };
 
-// Force-dynamic so recruiting/public visibility and Share Kit downloads track
-// the latest public RPC result (aligned with player profile consent freshness).
 export const dynamic = "force-dynamic";
 
-// Public team profile (P1). Resolves the slug through getTeamBySlug only
-// (D1 masked RPC, UNAPPLIED): no base-table reads, no elevated database
-// client, no new RPCs. Missing and private slugs return the identical generic
-// not-found (404-equivalence). Public information only: no applicant PII, no
-// private membership data, no administrative metadata.
+// Public team profile. Resolves through getTeamBySlug only. Missing and
+// private slugs return identical generic not-found (404-equivalence).
 export async function generateMetadata({
   params,
 }: {
@@ -50,7 +45,6 @@ export async function generateMetadata({
         : { alternates: { canonical: buildTeamsCanonicalUrl(`/teams/${card.slug}`) } }),
     };
   } catch {
-    // Invalid slug syntax and reader failures expose the same generic copy.
     const notFoundCopy = buildTeamNotFoundMetadata();
     return {
       title: notFoundCopy.title,
@@ -67,8 +61,6 @@ export default async function TeamProfilePage({ params }: { params: Promise<Slug
   try {
     card = await getTeamBySlug(client, slug);
   } catch (error) {
-    // Invalid syntax is indistinguishable from missing (no existence oracle);
-    // transport failures surface through the route error boundary.
     if (error instanceof TeamDirectoryValidationError) {
       notFound();
     }
@@ -79,17 +71,21 @@ export default async function TeamProfilePage({ params }: { params: Promise<Slug
   }
   const teamUrl = buildTeamsCanonicalUrl(`/teams/${card.slug}`) ?? `/teams/${card.slug}`;
   return (
-    <div className="mx-auto w-full max-w-5xl px-4 py-10 sm:px-6">
-      <p className="mb-6 text-sm">
-        <Link
-          href="/teams"
-          className="rounded text-slate-600 underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900"
-        >
-          ← Back to team directory
-        </Link>
-      </p>
-      <TeamProfileSections card={card} />
-      <TeamShareCard card={card} teamUrl={teamUrl} />
+    <div className="min-w-0 overflow-x-clip bg-arena-950 text-paper">
+      <div className="mx-auto w-full max-w-5xl px-4 py-10 sm:px-6">
+        <p className="mb-6 text-sm">
+          <Link
+            href="/teams"
+            className="inline-flex min-h-[44px] items-center text-slate-light underline-offset-4 hover:text-paper hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paper"
+          >
+            ← Back to team directory
+          </Link>
+        </p>
+        <TeamProfileSections card={card} />
+        <div className="mt-8">
+          <TeamShareCard card={card} teamUrl={teamUrl} />
+        </div>
+      </div>
     </div>
   );
 }

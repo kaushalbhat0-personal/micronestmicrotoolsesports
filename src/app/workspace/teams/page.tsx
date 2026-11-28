@@ -52,7 +52,7 @@ async function WorkspaceList() {
 
 export default function WorkspaceTeamsPage() {
   return (
-    <div className="mx-auto w-full max-w-3xl px-4 py-10 sm:px-6">
+    <div className="mx-auto w-full max-w-3xl overflow-x-clip px-4 py-10 sm:px-6">
       <p className="flex items-center gap-2 text-xs font-bold tracking-[0.18em] text-accent-600 uppercase">
         <span aria-hidden="true" className="inline-block h-3 w-1 bg-accent-600" />
         Workspace

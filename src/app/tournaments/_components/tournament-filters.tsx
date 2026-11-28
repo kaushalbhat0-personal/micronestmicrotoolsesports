@@ -36,7 +36,7 @@ export function TournamentFilters({ filters }: TournamentFiltersProps) {
           maxLength={120}
           placeholder="Tournament name"
           defaultValue={filters.query ?? ""}
-          className="rounded-md border border-slate-300 px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-slate-900"
+          className="rounded-md border border-slate-300 min-h-[44px] px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-slate-900"
         />
       </div>
       <div className="flex flex-col gap-1">
@@ -47,7 +47,7 @@ export function TournamentFilters({ filters }: TournamentFiltersProps) {
           id="tournament-filter-game"
           name="game"
           defaultValue={filters.game ?? ""}
-          className="rounded-md border border-slate-300 bg-white px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-slate-900"
+          className="rounded-md border border-slate-300 bg-white min-h-[44px] px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-slate-900"
         >
           <option value="">All games</option>
           {SUPPORTED_GAMES.map((game) => (
@@ -65,7 +65,7 @@ export function TournamentFilters({ filters }: TournamentFiltersProps) {
           id="tournament-filter-region"
           name="region"
           defaultValue={filters.region ?? ""}
-          className="rounded-md border border-slate-300 bg-white px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-slate-900"
+          className="rounded-md border border-slate-300 bg-white min-h-[44px] px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-slate-900"
         >
           <option value="">All regions</option>
           {BGMI_REGION_VOCABULARY.map((region) => (
@@ -83,7 +83,7 @@ export function TournamentFilters({ filters }: TournamentFiltersProps) {
           id="tournament-filter-status"
           name="status"
           defaultValue={filters.status ?? ""}
-          className="rounded-md border border-slate-300 bg-white px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-slate-900"
+          className="rounded-md border border-slate-300 bg-white min-h-[44px] px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-slate-900"
         >
           <option value="">All statuses</option>
           {TOURNAMENT_STATUSES.map((status) => (
@@ -96,13 +96,13 @@ export function TournamentFilters({ filters }: TournamentFiltersProps) {
       <div className="flex items-end gap-2 sm:col-span-2 lg:col-span-5">
         <button
           type="submit"
-          className="rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900"
+          className="rounded-md bg-slate-900 min-h-[44px] px-4 py-2 text-sm font-medium text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900"
         >
           Apply filters
         </button>
         <Link
           href="/tournaments"
-          className="rounded-md border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900"
+          className="rounded-md border border-slate-300 bg-white min-h-[44px] px-4 py-2 text-sm font-medium text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900"
         >
           Reset filters
         </Link>
