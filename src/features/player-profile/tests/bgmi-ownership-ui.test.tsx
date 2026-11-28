@@ -122,6 +122,23 @@ describe("BgmiOwnershipVerificationView states", () => {
     );
     expect(html).toContain("cannot be approved");
   });
+
+  it("State draft: wires file input accept/name and choose + upload controls", () => {
+    const html = renderToStaticMarkup(
+      <BgmiOwnershipVerificationView
+        {...baseProps}
+        gameUserId="00123456"
+        caseStatus={{ ...baseCase, status: "draft", evidence_count: 0 }}
+        evidence={[]}
+      />,
+    );
+    expect(html).toContain('type="file"');
+    expect(html).toContain("image/jpeg,image/png,image/webp");
+    expect(html).toContain('name="evidence"');
+    expect(html).toContain("Choose required screenshot");
+    expect(html).toContain("Upload screenshot");
+    expect(html).toContain("sr-only");
+  });
 });
 
 describe("projection freeze regression", () => {

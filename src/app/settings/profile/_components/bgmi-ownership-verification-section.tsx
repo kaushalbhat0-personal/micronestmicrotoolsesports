@@ -17,6 +17,7 @@ import {
   withdrawBgmiOwnershipCaseAction,
   type SettingsActionState,
 } from "../actions";
+import { EvidenceUploadForm } from "./evidence-upload-form";
 import {
   studioHeading,
   studioMuted,
@@ -314,29 +315,12 @@ function DraftState({
       />
 
       {canAddMore ? (
-        <form action={uploadAction} className="grid gap-3">
-          <input type="hidden" name="case_id" value={caseStatus.id} />
-          <div>
-            <label htmlFor="bgmi-evidence-file" className="text-sm font-medium">
-              {evidence.length === 0 ? "Required screenshot" : "Optional second screenshot"}
-            </label>
-            <input
-              id="bgmi-evidence-file"
-              name="evidence"
-              type="file"
-              accept="image/jpeg,image/png,image/webp"
-              required
-              className="mt-1 block w-full text-sm text-steel-100 file:mr-3 file:rounded-[4px] file:border-0 file:bg-accent-600 file:px-3 file:py-2 file:text-sm file:font-semibold file:text-paper"
-            />
-            <p className="mt-1 text-xs text-slate-light">
-              JPEG, PNG, or WebP up to {maxMb} MB. Client checks are for guidance only; the server
-              re-encodes and validates every upload.
-            </p>
-          </div>
-          <button type="submit" disabled={uploadPending} className={studioPrimaryBtn}>
-            {uploadPending ? "Uploading…" : "Upload screenshot"}
-          </button>
-        </form>
+        <EvidenceUploadForm
+          caseId={caseStatus.id}
+          evidenceCount={evidence.length}
+          uploadAction={uploadAction}
+          uploadPending={uploadPending}
+        />
       ) : (
         <p className="text-sm text-slate-light" role="status">
           Maximum of {BGMI_OWNERSHIP_MAX_EVIDENCE} screenshots reached.
