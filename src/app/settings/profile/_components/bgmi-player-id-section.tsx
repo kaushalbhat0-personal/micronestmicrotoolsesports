@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useEffect, useRef } from "react";
 import {
   GAME_USER_ID_MAX_LENGTH,
   GAME_USER_ID_MIN_LENGTH,
@@ -23,6 +23,8 @@ import {
 } from "./studio/classes";
 
 const initialState: SettingsActionState = { ok: false, message: "" };
+const PLAYER_ID_HASH = "#bgmi-player-id-settings";
+const OWNERSHIP_SECTION_ID = "bgmi-ownership-verification";
 
 export function BgmiPlayerIdSection({
   gameKey,
@@ -33,9 +35,40 @@ export function BgmiPlayerIdSection({
 }) {
   const [state, action, pending] = useActionState(updateBgmiPlayerIdAction, initialState);
   const hasId = gameUserId !== null && gameUserId.length > 0;
+  const detailsRef = useRef<HTMLDetailsElement>(null);
+
+  // Open the private ID panel when the ownership prerequisite CTA deep-links here.
+  useEffect(() => {
+    const details = detailsRef.current;
+    if (details === null) return;
+
+    const syncOpenFromHash = (): void => {
+      if (window.location.hash === PLAYER_ID_HASH) {
+        details.open = true;
+      }
+    };
+
+    syncOpenFromHash();
+    window.addEventListener("hashchange", syncOpenFromHash);
+    return () => {
+      window.removeEventListener("hashchange", syncOpenFromHash);
+    };
+  }, []);
+
+  // After a successful save/clear, open Trust accordion (via hash) and scroll to it.
+  useEffect(() => {
+    if (!state.ok) return;
+    const ownershipHash = `#${OWNERSHIP_SECTION_ID}`;
+    if (window.location.hash !== ownershipHash) {
+      window.location.hash = ownershipHash;
+    }
+    const ownership = document.getElementById(OWNERSHIP_SECTION_ID);
+    ownership?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, [state.ok, state.message]);
 
   return (
     <details
+      ref={detailsRef}
       id="bgmi-player-id-settings"
       className={`${studioPanel} group`}
     >

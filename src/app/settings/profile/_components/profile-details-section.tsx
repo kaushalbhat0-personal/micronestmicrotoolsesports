@@ -33,7 +33,6 @@ export function ProfileDetailsSection({
 
   return (
     <section
-      id="studio-personal"
       aria-labelledby="profile-details-heading"
       className={studioPanel}
     >

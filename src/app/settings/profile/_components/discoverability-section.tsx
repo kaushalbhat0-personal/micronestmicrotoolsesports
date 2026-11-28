@@ -42,7 +42,6 @@ export function DiscoverabilitySection({
 
   return (
     <section
-      id="studio-discovery"
       aria-labelledby="discoverability-heading"
       className={studioPanel}
     >

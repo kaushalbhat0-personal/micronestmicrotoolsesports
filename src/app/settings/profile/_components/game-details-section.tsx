@@ -50,7 +50,6 @@ export function GameDetailsSection({ game }: { game: GameDetailsValues }) {
 
   return (
     <section
-      id="studio-game"
       aria-labelledby={`game-details-${game.game_key}`}
       className={studioPanel}
     >

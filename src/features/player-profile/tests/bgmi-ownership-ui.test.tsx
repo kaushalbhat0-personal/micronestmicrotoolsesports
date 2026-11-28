@@ -34,7 +34,7 @@ const baseCase = {
 };
 
 describe("BgmiOwnershipVerificationView states", () => {
-  it("State A: prompts for BGMI ID with anchor to settings", () => {
+  it("State A: shows prominent prerequisite CTA to BGMI Player ID settings", () => {
     const html = renderToStaticMarkup(
       <BgmiOwnershipVerificationView
         {...baseProps}
@@ -43,8 +43,15 @@ describe("BgmiOwnershipVerificationView states", () => {
         evidence={[]}
       />,
     );
-    expect(html).toContain("Save your BGMI Player ID");
-    expect(html).toContain("#bgmi-player-id-settings");
+    expect(html).toContain("BGMI Player ID required");
+    expect(html).toContain(
+      "Save your in-game BGMI Player ID before submitting ownership evidence.",
+    );
+    expect(html).toContain("Add BGMI Player ID");
+    expect(html).toContain('href="#bgmi-player-id-settings"');
+    expect(html).not.toContain("Go to BGMI Player ID settings");
+    expect(html).not.toContain("Start evidence submission");
+    expect(html).not.toContain("Choose required screenshot");
   });
 
   it("State B: ready to submit when ID present and no active case", () => {
@@ -57,6 +64,8 @@ describe("BgmiOwnershipVerificationView states", () => {
       />,
     );
     expect(html).toContain("Start evidence submission");
+    expect(html).not.toContain("BGMI Player ID required");
+    expect(html).not.toContain("Add BGMI Player ID");
   });
 
   it("State E: pending review", () => {

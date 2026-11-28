@@ -1,5 +1,6 @@
 "use client";
 
+import { Gamepad2 } from "lucide-react";
 import { useActionState, useState, useTransition } from "react";
 import type {
   BgmiOwnershipCaseStatusView,
@@ -144,7 +145,6 @@ export function BgmiOwnershipVerificationView({
     <section
       aria-labelledby="bgmi-ownership-heading"
       className={studioPanel}
-      id="bgmi-ownership-verification"
     >
       <h2 id="bgmi-ownership-heading" className={studioHeading}>
         BGMI ownership{" "}
@@ -223,18 +223,36 @@ export function BgmiOwnershipVerificationView({
 
 function NoIdState() {
   return (
-    <div className="mt-4 rounded-[4px] border border-dashed border-arena-line bg-arena-800 p-4">
-      <p className="text-sm text-steel-100">
-        Save your BGMI Player ID before you can upload ownership evidence.
-      </p>
-      <p className="mt-3">
-        <a
-          href="#bgmi-player-id-settings"
-          className="text-sm font-semibold text-accent-300 underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paper"
+    <div
+      className="mt-4 rounded-[4px] border border-accent-600/40 bg-arena-800 p-4 sm:p-5"
+      role="status"
+      aria-labelledby="bgmi-ownership-prereq-heading"
+    >
+      <div className="flex items-start gap-3">
+        <span
+          className="mt-0.5 flex size-10 shrink-0 items-center justify-center rounded-[4px] border border-arena-line bg-arena-950 text-accent-300"
+          aria-hidden="true"
         >
-          Go to BGMI Player ID settings
-        </a>
-      </p>
+          <Gamepad2 className="size-5" strokeWidth={2} />
+        </span>
+        <div className="min-w-0 flex-1">
+          <h3
+            id="bgmi-ownership-prereq-heading"
+            className="font-display text-lg font-bold tracking-tight text-paper uppercase"
+          >
+            BGMI Player ID required
+          </h3>
+          <p className={`mt-2 ${studioMuted}`}>
+            Save your in-game BGMI Player ID before submitting ownership evidence.
+          </p>
+          <a
+            href="#bgmi-player-id-settings"
+            className={`${studioPrimaryBtn} mt-4 w-full sm:w-auto`}
+          >
+            Add BGMI Player ID
+          </a>
+        </div>
+      </div>
     </div>
   );
 }

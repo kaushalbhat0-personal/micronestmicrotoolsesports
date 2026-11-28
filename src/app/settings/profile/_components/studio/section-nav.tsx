@@ -1,17 +1,11 @@
-const LINKS = [
-  { href: "#studio-personal", label: "Identity" },
-  { href: "#studio-game", label: "Game" },
-  { href: "#studio-discovery", label: "Discovery" },
-  { href: "#bgmi-ownership-verification", label: "Trust" },
-  { href: "#studio-account", label: "Account" },
-] as const;
+import { STUDIO_SECTION_NAV } from "./studio-sections";
 
 /** Mobile/tablet section jump links — wraps instead of horizontal scroll (P19). */
 export function StudioSectionNav() {
   return (
     <nav aria-label="Identity studio sections" className="md:hidden">
       <ul className="flex flex-wrap gap-2">
-        {LINKS.map((link) => (
+        {STUDIO_SECTION_NAV.map((link) => (
           <li key={link.href} className="min-w-0">
             <a
               href={link.href}

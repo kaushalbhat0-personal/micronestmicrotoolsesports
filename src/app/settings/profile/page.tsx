@@ -20,6 +20,10 @@ import { BgmiOwnershipVerificationSection } from "./_components/bgmi-ownership-v
 import { AvatarSection } from "./_components/avatar-section";
 import { IdentityHeader } from "./_components/studio/identity-header";
 import { LiveCardPreview } from "./_components/studio/live-card-preview";
+import {
+  StudioAccordionSection,
+  StudioFormAccordion,
+} from "./_components/studio/form-accordion";
 import { StudioSectionNav } from "./_components/studio/section-nav";
 import {
   getMyBgmiOwnershipCaseStatus,
@@ -211,66 +215,80 @@ export default async function ProfileSettingsPage() {
           Desktop (lg+ tall): sticky preview via .studio-preview-dock.
         */}
         <div className="mt-6 grid gap-6 md:grid-cols-[minmax(0,1.45fr)_minmax(15rem,0.9fr)] md:items-start lg:grid-cols-[minmax(0,1.55fr)_minmax(18rem,0.9fr)]">
-          <div className="min-w-0 space-y-6">
-            <ProfileDetailsSection
-              displayName={profile.display_name}
-              bio={profile.bio}
-              countryCode={profile.country_code}
-            />
-            <AvatarSection
-              avatarPublicUrl={avatarPublicUrl}
-              hasAvatar={profile.avatar_path !== null && profile.avatar_path.length > 0}
-            />
-            {games.map((game) => (
-              <div key={game.game_key} className="space-y-6">
-                <GameDetailsSection
-                  game={{
-                    game_key: game.game_key,
-                    ign: game.ign,
-                    primary_role: game.primary_role,
-                    region_code: game.region_code,
-                    play_modes: game.play_modes,
-                    availability: game.availability,
-                  }}
+          <div className="min-w-0">
+            <StudioFormAccordion>
+              <StudioAccordionSection id="studio-personal" title="Identity">
+                <ProfileDetailsSection
+                  displayName={profile.display_name}
+                  bio={profile.bio}
+                  countryCode={profile.country_code}
                 />
-                <BgmiPlayerIdSection gameKey={game.game_key} gameUserId={game.game_user_id} />
-              </div>
-            ))}
-            {bgmiGame ? (
-              <BgmiOwnershipVerificationSection
-                gameUserId={bgmiGame.game_user_id}
-                caseStatus={ownershipCase}
-                evidence={ownershipEvidence}
-              />
-            ) : null}
-            <DiscoverabilitySection
-              isDiscoverable={profile.is_discoverable}
-              profileComplete={completeness.complete}
-              missing={completeness.missing}
-              ownershipApproved={ownershipApproved}
-            />
-            <GameVisibilitySection
-              games={games.map((g) => ({
-                game_key: g.game_key,
-                ign: g.ign,
-                is_visible: g.is_visible,
-              }))}
-              masterDiscoverable={profile.is_discoverable}
-            />
+                <AvatarSection
+                  avatarPublicUrl={avatarPublicUrl}
+                  hasAvatar={profile.avatar_path !== null && profile.avatar_path.length > 0}
+                />
+              </StudioAccordionSection>
 
-            <div id="studio-account" className="space-y-6 border-t border-arena-line pt-8">
-              <p className="font-display text-sm font-bold tracking-[0.12em] text-slate-light uppercase">
-                Account controls
-              </p>
-              <HandleSection
-                handle={handleState.handle}
-                nextEligibleAt={handleState.nextEligibleAt}
-              />
-              <DangerZoneSection
-                handle={profile.handle}
-                games={games.map((g) => ({ game_key: g.game_key, ign: g.ign }))}
-              />
-            </div>
+              <StudioAccordionSection id="studio-game" title="Game">
+                {games.map((game) => (
+                  <div key={game.game_key} className="space-y-6">
+                    <GameDetailsSection
+                      game={{
+                        game_key: game.game_key,
+                        ign: game.ign,
+                        primary_role: game.primary_role,
+                        region_code: game.region_code,
+                        play_modes: game.play_modes,
+                        availability: game.availability,
+                      }}
+                    />
+                    <BgmiPlayerIdSection gameKey={game.game_key} gameUserId={game.game_user_id} />
+                  </div>
+                ))}
+              </StudioAccordionSection>
+
+              <StudioAccordionSection id="studio-discovery" title="Discovery">
+                <DiscoverabilitySection
+                  isDiscoverable={profile.is_discoverable}
+                  profileComplete={completeness.complete}
+                  missing={completeness.missing}
+                  ownershipApproved={ownershipApproved}
+                />
+                <GameVisibilitySection
+                  games={games.map((g) => ({
+                    game_key: g.game_key,
+                    ign: g.ign,
+                    is_visible: g.is_visible,
+                  }))}
+                  masterDiscoverable={profile.is_discoverable}
+                />
+              </StudioAccordionSection>
+
+              <StudioAccordionSection id="bgmi-ownership-verification" title="Trust">
+                {bgmiGame ? (
+                  <BgmiOwnershipVerificationSection
+                    gameUserId={bgmiGame.game_user_id}
+                    caseStatus={ownershipCase}
+                    evidence={ownershipEvidence}
+                  />
+                ) : (
+                  <p className="rounded-[4px] border border-arena-line bg-arena-900 p-4 text-sm text-slate-light">
+                    Add a BGMI game profile under Game before ownership evidence is available.
+                  </p>
+                )}
+              </StudioAccordionSection>
+
+              <StudioAccordionSection id="studio-account" title="Account">
+                <HandleSection
+                  handle={handleState.handle}
+                  nextEligibleAt={handleState.nextEligibleAt}
+                />
+                <DangerZoneSection
+                  handle={profile.handle}
+                  games={games.map((g) => ({ game_key: g.game_key, ign: g.ign }))}
+                />
+              </StudioAccordionSection>
+            </StudioFormAccordion>
           </div>
 
           <div className="hidden min-w-0 md:block">
