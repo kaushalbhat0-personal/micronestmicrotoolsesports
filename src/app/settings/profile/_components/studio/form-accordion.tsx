@@ -22,7 +22,6 @@ export {
   ensureSectionOpen,
   resolveStudioSectionId,
   STUDIO_SECTION_IDS,
-  STUDIO_SECTION_NAV,
   toggleSectionOpen,
   type StudioSectionId,
 } from "./studio-sections";

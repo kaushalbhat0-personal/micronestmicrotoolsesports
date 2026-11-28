@@ -1,4 +1,4 @@
-/** Canonical studio section anchors — shared with section nav and accordion. */
+/** Canonical studio section anchors — accordion headings + hash/deep-link targets. */
 
 export const STUDIO_SECTION_IDS = [
   "studio-personal",
@@ -10,6 +10,7 @@ export const STUDIO_SECTION_IDS = [
 
 export type StudioSectionId = (typeof STUDIO_SECTION_IDS)[number];
 
+/** Section catalog for hash resolution and tests (not a visible nav row). */
 export const STUDIO_SECTION_NAV = [
   { id: "studio-personal", href: "#studio-personal", label: "Identity" },
   { id: "studio-game", href: "#studio-game", label: "Game" },

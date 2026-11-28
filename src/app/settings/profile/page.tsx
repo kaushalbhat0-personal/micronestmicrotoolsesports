@@ -24,7 +24,6 @@ import {
   StudioAccordionSection,
   StudioFormAccordion,
 } from "./_components/studio/form-accordion";
-import { StudioSectionNav } from "./_components/studio/section-nav";
 import {
   getMyBgmiOwnershipCaseStatus,
   listMyBgmiOwnershipEvidenceSummary,
@@ -206,15 +205,13 @@ export default async function ProfileSettingsPage() {
           />
         </div>
 
-        <div className="mt-4">
-          <StudioSectionNav />
-        </div>
-
         {/*
+          Accordion headings are the sole visible section navigation.
+          Hash / deep-link open behavior lives in StudioFormAccordion.
           Tablet (md): deliberate two-column without sticky.
           Desktop (lg+ tall): sticky preview via .studio-preview-dock.
         */}
-        <div className="mt-6 grid gap-6 md:grid-cols-[minmax(0,1.45fr)_minmax(15rem,0.9fr)] md:items-start lg:grid-cols-[minmax(0,1.55fr)_minmax(18rem,0.9fr)]">
+        <div className="mt-4 grid gap-6 md:mt-6 md:grid-cols-[minmax(0,1.45fr)_minmax(15rem,0.9fr)] md:items-start lg:grid-cols-[minmax(0,1.55fr)_minmax(18rem,0.9fr)]">
           <div className="min-w-0">
             <StudioFormAccordion>
               <StudioAccordionSection id="studio-personal" title="Identity">

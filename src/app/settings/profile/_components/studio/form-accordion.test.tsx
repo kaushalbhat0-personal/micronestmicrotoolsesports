@@ -1,3 +1,6 @@
+import { existsSync, readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import {
@@ -11,6 +14,8 @@ import {
   STUDIO_SECTION_NAV,
   toggleSectionOpen,
 } from "./studio-sections";
+
+const studioDir = dirname(fileURLToPath(import.meta.url));
 
 describe("resolveStudioSectionId", () => {
   it("maps each nav hash to its section id", () => {
@@ -105,5 +110,31 @@ describe("StudioFormAccordion markup", () => {
     expect(html).toContain("Trust body");
     expect(html).toContain('aria-controls=');
     expect(html).toContain('type="button"');
+
+    // Accordion headings are the sole visible section navigation — no jump-link row.
+    expect(html).not.toContain('aria-label="Identity studio sections"');
+    expect(html).not.toContain('href="#studio-personal"');
+    expect(html).not.toContain('href="#studio-game"');
+    expect(html).not.toContain('href="#studio-discovery"');
+    expect(html).not.toContain('href="#bgmi-ownership-verification"');
+    expect(html).not.toContain('href="#studio-account"');
+  });
+});
+
+describe("studio chrome — no duplicate section nav", () => {
+  it("removes StudioSectionNav from the profile settings page", () => {
+    const pageSrc = readFileSync(join(studioDir, "../../page.tsx"), "utf8");
+    expect(pageSrc).not.toContain("StudioSectionNav");
+    expect(pageSrc).not.toContain("section-nav");
+    expect(pageSrc).toContain("StudioFormAccordion");
+    expect(pageSrc).toContain('title="Identity"');
+    expect(pageSrc).toContain('title="Game"');
+    expect(pageSrc).toContain('title="Discovery"');
+    expect(pageSrc).toContain('title="Trust"');
+    expect(pageSrc).toContain('title="Account"');
+  });
+
+  it("deletes the redundant section-nav module", () => {
+    expect(existsSync(join(studioDir, "section-nav.tsx"))).toBe(false);
   });
 });
