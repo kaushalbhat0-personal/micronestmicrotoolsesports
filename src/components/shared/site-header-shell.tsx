@@ -2,8 +2,9 @@
 // P14-D10 redesign: fixes desktop overcrowding by grouping the five
 // discovery destinations under one "Discover" menu. Top-level row is now
 // Brand | Discover ▾ · Tournaments · News · Tools · About | Auth actions.
+// P0-5: workspace links reflect server-derived identity capabilities.
 // Carbon Competitive Arena treatment (arena-950 band, crimson signup).
-// No PII props: only `signedIn` + server-derived `isSuperAdmin` cross the boundary.
+// No PII props: only booleans + hrefs cross the boundary.
 
 "use client";
 
@@ -12,6 +13,13 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/cn";
+
+export type SiteHeaderNavCapabilities = {
+  showTeamWorkspace?: boolean | undefined;
+  showOrganiserWorkspace?: boolean | undefined;
+  primaryWorkspaceHref?: Route | undefined;
+  accountSettingsLabel?: string | undefined;
+};
 
 const discoverLinks = [
   { href: "/players", label: "Players", description: "Competitive player discovery" },
@@ -52,10 +60,14 @@ const desktopLinkClass =
 export function SiteHeaderShell({
   signedIn,
   isSuperAdmin = false,
+  showTeamWorkspace = true,
+  showOrganiserWorkspace = true,
+  primaryWorkspaceHref = "/workspace/teams",
+  accountSettingsLabel = "Profile settings",
 }: {
   signedIn: boolean;
   isSuperAdmin?: boolean | undefined;
-}) {
+} & SiteHeaderNavCapabilities) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [discoverOpen, setDiscoverOpen] = useState(false);
   const [accountOpen, setAccountOpen] = useState(false);
@@ -146,7 +158,7 @@ export function SiteHeaderShell({
           {signedIn ? (
             <>
               <Link
-                href="/workspace/teams"
+                href={primaryWorkspaceHref}
                 className="inline-flex min-h-[44px] items-center rounded-none border border-white/25 px-4 text-sm font-bold tracking-wide text-white uppercase hover:border-white hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 Workspace
@@ -181,29 +193,33 @@ export function SiteHeaderShell({
                     aria-label="Account"
                     className="bg-arena-900 absolute top-full right-0 mt-1 w-60 border border-white/10 p-1.5 shadow-xl"
                   >
-                    <Link
-                      href="/workspace/teams"
-                      role="menuitem"
-                      onClick={() => setAccountOpen(false)}
-                      className="flex min-h-[44px] items-center rounded-none px-3 text-sm font-semibold text-slate-200 hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-white"
-                    >
-                      Team workspace
-                    </Link>
-                    <Link
-                      href="/workspace/organizer"
-                      role="menuitem"
-                      onClick={() => setAccountOpen(false)}
-                      className="flex min-h-[44px] items-center rounded-none px-3 text-sm font-semibold text-slate-200 hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-white"
-                    >
-                      Organiser workspace
-                    </Link>
+                    {showTeamWorkspace ? (
+                      <Link
+                        href="/workspace/teams"
+                        role="menuitem"
+                        onClick={() => setAccountOpen(false)}
+                        className="flex min-h-[44px] items-center rounded-none px-3 text-sm font-semibold text-slate-200 hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-white"
+                      >
+                        Team workspace
+                      </Link>
+                    ) : null}
+                    {showOrganiserWorkspace ? (
+                      <Link
+                        href="/workspace/organizer"
+                        role="menuitem"
+                        onClick={() => setAccountOpen(false)}
+                        className="flex min-h-[44px] items-center rounded-none px-3 text-sm font-semibold text-slate-200 hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-white"
+                      >
+                        Organiser workspace
+                      </Link>
+                    ) : null}
                     <Link
                       href="/settings/profile"
                       role="menuitem"
                       onClick={() => setAccountOpen(false)}
                       className="flex min-h-[44px] items-center rounded-none px-3 text-sm font-semibold text-slate-200 hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-white"
                     >
-                      Profile settings
+                      {accountSettingsLabel}
                     </Link>
                     {isSuperAdmin ? (
                       <Link
@@ -298,22 +314,35 @@ export function SiteHeaderShell({
             ))}
             {signedIn ? (
               <>
-                <li>
-                  <Link
-                    href="/workspace/teams"
-                    onClick={() => setMobileOpen(false)}
-                    className="inline-flex min-h-[44px] w-full items-center rounded-none text-sm font-semibold text-slate-200 underline-offset-4 hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-                  >
-                    Team workspace
-                  </Link>
-                </li>
+                {showTeamWorkspace ? (
+                  <li>
+                    <Link
+                      href="/workspace/teams"
+                      onClick={() => setMobileOpen(false)}
+                      className="inline-flex min-h-[44px] w-full items-center rounded-none text-sm font-semibold text-slate-200 underline-offset-4 hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                    >
+                      Team workspace
+                    </Link>
+                  </li>
+                ) : null}
+                {showOrganiserWorkspace ? (
+                  <li>
+                    <Link
+                      href="/workspace/organizer"
+                      onClick={() => setMobileOpen(false)}
+                      className="inline-flex min-h-[44px] w-full items-center rounded-none text-sm font-semibold text-slate-200 underline-offset-4 hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                    >
+                      Organiser workspace
+                    </Link>
+                  </li>
+                ) : null}
                 <li>
                   <Link
                     href="/settings/profile"
                     onClick={() => setMobileOpen(false)}
                     className="inline-flex min-h-[44px] w-full items-center rounded-none text-sm font-semibold text-slate-200 underline-offset-4 hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                   >
-                    Profile settings
+                    {accountSettingsLabel}
                   </Link>
                 </li>
                 {isSuperAdmin ? (

@@ -34,6 +34,37 @@ describe("SiteHeaderShell — P14-D10 navigation (anonymous vs authenticated)", 
     expect(html).not.toContain('href="/login"');
   });
 
+  it("organiser-only nav hides Team workspace on desktop and mobile", () => {
+    const html = renderToStaticMarkup(
+      <SiteHeaderShell
+        signedIn={true}
+        showTeamWorkspace={false}
+        showOrganiserWorkspace={true}
+        primaryWorkspaceHref="/workspace/organizer"
+        accountSettingsLabel="Account"
+      />,
+    );
+    expect(html).toContain('href="/workspace/organizer"');
+    expect(html).toContain("Organiser workspace");
+    expect(html).toContain(">Account<");
+    expect(html).not.toContain("Team workspace");
+    expect(html).not.toContain('href="/workspace/teams"');
+  });
+
+  it("player nav keeps Team workspace and can still open organiser workspace", () => {
+    const html = renderToStaticMarkup(
+      <SiteHeaderShell
+        signedIn={true}
+        showTeamWorkspace={true}
+        showOrganiserWorkspace={true}
+        primaryWorkspaceHref="/workspace/teams"
+      />,
+    );
+    expect(html).toContain("Team workspace");
+    expect(html).toContain("Organiser workspace");
+    expect(html).toContain("Profile settings");
+  });
+
   it("mobile panel exposes stacked nav and touch-friendly auth actions", () => {
     const anon = renderToStaticMarkup(<SiteHeaderShell signedIn={false} />);
     expect(anon).toContain('aria-label="Mobile"');
@@ -42,6 +73,7 @@ describe("SiteHeaderShell — P14-D10 navigation (anonymous vs authenticated)", 
     expect(anon).toContain("Log in");
     const authed = renderToStaticMarkup(<SiteHeaderShell signedIn={true} />);
     expect(authed).toContain("Team workspace");
+    expect(authed).toContain("Organiser workspace");
     expect(authed).toContain("Profile settings");
     expect(authed).toContain("Sign out");
   });

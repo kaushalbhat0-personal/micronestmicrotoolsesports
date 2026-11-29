@@ -7,12 +7,13 @@
 import type { Route } from "next";
 
 /** Fallback for login / callback when `next` is missing or unsafe. */
-export const DEFAULT_NEXT_PATH = "/workspace/teams" as Route;
+export const DEFAULT_NEXT_PATH = "/workspace" as Route;
 
 /** Default post-signup destination (P14-D12 frictionless onboarding). */
 export const SIGNUP_DEFAULT_NEXT_PATH = "/onboarding/profile" as Route;
 
 const EXACT_ALLOWED_NEXT = new Set<string>([
+  "/workspace",
   "/workspace/teams",
   "/workspace/organizer",
   "/teams/new",

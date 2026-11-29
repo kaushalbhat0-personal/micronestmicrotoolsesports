@@ -44,7 +44,7 @@ const pathways: Array<Pathway> = [
     name: "Host",
     tag: "Tournament organisers",
     copy: "Create your organiser presence and list community competitions for players to discover.",
-    href: "/signup?intent=organiser" as Route,
+    href: "/signup?intent=organiser&next=%2Fonboarding%2Forganiser" as Route,
     action: "Host a tournament",
   },
 ];

@@ -30,7 +30,12 @@ export function ArenaHero() {
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
             <MarketingCTA href={"/signup?intent=player" as "/signup"}>Join as a player</MarketingCTA>
-            <MarketingCTA href={"/signup?intent=organiser" as "/signup"} variant="ghost-on-dark">
+            <MarketingCTA
+              href={
+                "/signup?intent=organiser&next=%2Fonboarding%2Forganiser" as "/signup"
+              }
+              variant="ghost-on-dark"
+            >
               Host a tournament
             </MarketingCTA>
           </div>

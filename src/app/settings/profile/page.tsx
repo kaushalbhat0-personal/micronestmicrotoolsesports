@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import type { Route } from "next";
 import Link from "next/link";
+import { resolveAccountCapabilities } from "@/features/account-identity/server/resolve-capabilities";
+import { listManagedOrganizers } from "@/features/organizers/server/organizer-workspace";
 import { getOwnProfile } from "@/features/player-profile/server/player-profile";
 import { getOwnGameProfiles } from "@/features/player-profile/server/game-profile";
 import { getHandleChangeState } from "@/features/player-profile/server/handle";
@@ -30,8 +32,8 @@ import {
 } from "@/features/player-profile/server/bgmi-ownership";
 
 export const metadata: Metadata = {
-  title: "Player Identity Studio",
-  description: "Build your FRAGIX player identity, avatar, game profile, and discoverability.",
+  title: "Account & identity",
+  description: "Manage your FRAGIX organiser and player identities.",
   robots: { index: false, follow: false },
 };
 
@@ -103,6 +105,87 @@ export default async function ProfileSettingsPage() {
   }
 
   if (profile === null) {
+    const capabilities = await resolveAccountCapabilities(client);
+    const isOrganiserOnly =
+      capabilities !== null &&
+      capabilities.hasOrganiserMembership &&
+      !capabilities.hasPlayerProfile;
+
+    if (isOrganiserOnly) {
+      const organisers = await listManagedOrganizers(client).catch(() => []);
+      return (
+        <div className="bg-arena-950 text-paper">
+          <div className="mx-auto w-full max-w-3xl px-4 py-10 sm:px-6">
+            <p className="text-xs font-bold tracking-[0.18em] text-accent-400 uppercase">
+              Organiser account
+            </p>
+            <h1 className="font-display mt-2 text-3xl font-bold tracking-tight uppercase">
+              Your organiser identity
+            </h1>
+            <p className="mt-3 text-sm text-slate-light">
+              You run organiser workspaces on FRAGIX. A player profile is optional — only create
+              one if you also want to compete or join teams as a player.
+            </p>
+
+            <section
+              aria-labelledby="organiser-identities-heading"
+              className="mt-8 rounded-none border border-white/15 bg-white/5 p-4 sm:p-5"
+            >
+              <h2
+                id="organiser-identities-heading"
+                className="text-sm font-semibold tracking-wide text-paper uppercase"
+              >
+                Organiser workspaces
+              </h2>
+              <ul className="mt-3 grid gap-3">
+                {organisers.map((org) => (
+                  <li key={org.id} className="text-sm text-slate-light">
+                    <span className="font-semibold text-paper">{org.name}</span>
+                    <span className="text-slate-400">
+                      {" "}
+                      · @{org.slug} · {org.role}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-4">
+                <Link
+                  href={"/workspace/organizer" as Route}
+                  className="inline-flex min-h-[44px] items-center border border-white/25 px-4 text-sm font-bold tracking-wide text-paper uppercase hover:bg-white/10"
+                >
+                  Open organiser workspace
+                </Link>
+              </p>
+            </section>
+
+            <section
+              aria-labelledby="activate-player-heading"
+              className="mt-8 rounded-none border border-white/15 bg-white/5 p-4 sm:p-5"
+            >
+              <h2
+                id="activate-player-heading"
+                className="text-sm font-semibold tracking-wide text-paper uppercase"
+              >
+                Optional player identity
+              </h2>
+              <p className="mt-2 text-sm text-slate-light">
+                Activating a player profile does not replace your organiser ownership. Team
+                membership still requires a FRAGIX player profile for every participant.
+              </p>
+              <p className="mt-4">
+                <Link
+                  href={"/onboarding/profile" as Route}
+                  className="inline-flex min-h-[44px] items-center bg-accent-600 px-4 text-sm font-bold tracking-wide text-paper uppercase hover:bg-accent-700"
+                >
+                  Activate player identity
+                </Link>
+              </p>
+            </section>
+          </div>
+        </div>
+      );
+    }
+
     return (
       <div className="bg-arena-950 text-paper">
         <div className="mx-auto w-full max-w-3xl px-4 py-10 sm:px-6">

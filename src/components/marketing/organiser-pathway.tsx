@@ -35,7 +35,11 @@ export function OrganiserPathway() {
         ))}
       </ul>
       <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-        <MarketingCTA href={"/signup?intent=organiser" as "/signup"}>Host a tournament</MarketingCTA>
+        <MarketingCTA
+          href={"/signup?intent=organiser&next=%2Fonboarding%2Forganiser" as "/signup"}
+        >
+          Create organiser workspace
+        </MarketingCTA>
         <MarketingCTA href="/organizers" variant="ghost-on-light">
           Browse organisers
         </MarketingCTA>

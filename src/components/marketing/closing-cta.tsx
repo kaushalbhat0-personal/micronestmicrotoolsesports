@@ -25,7 +25,10 @@ export function ClosingCTA({
           <p className="text-ink-600 mx-auto mt-4 max-w-xl text-base leading-relaxed">{copy}</p>
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
             <MarketingCTA href={"/signup?intent=player" as "/signup"}>Join FRAGIX</MarketingCTA>
-            <MarketingCTA href={"/signup?intent=organiser" as "/signup"} variant="ghost-on-light">
+            <MarketingCTA
+              href={"/signup?intent=organiser&next=%2Fonboarding%2Forganiser" as "/signup"}
+              variant="ghost-on-light"
+            >
               Host a tournament
             </MarketingCTA>
           </div>

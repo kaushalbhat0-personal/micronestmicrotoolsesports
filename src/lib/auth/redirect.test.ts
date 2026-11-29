@@ -8,10 +8,12 @@ import {
 
 describe("safeNextPath — allowlisted post-auth redirects (P14-D10/D12)", () => {
   it("accepts exact allowlisted destinations", () => {
+    expect(safeNextPath("/workspace")).toBe("/workspace");
     expect(safeNextPath("/workspace/teams")).toBe("/workspace/teams");
     expect(safeNextPath("/teams/new")).toBe("/teams/new");
     expect(safeNextPath("/settings/profile")).toBe("/settings/profile");
     expect(safeNextPath("/onboarding/profile")).toBe("/onboarding/profile");
+    expect(safeNextPath("/onboarding/organiser")).toBe("/onboarding/organiser");
   });
 
   it("accepts workspace sub-routes under the /workspace/ prefix", () => {
@@ -36,9 +38,12 @@ describe("safeNextPath — allowlisted post-auth redirects (P14-D10/D12)", () =>
     expect(safeNextPath("/about")).toBe(DEFAULT_NEXT_PATH);
   });
 
-  it("rejects the bare /workspace prefix without a sub-route", () => {
-    expect(safeNextPath("/workspace")).toBe(DEFAULT_NEXT_PATH);
+  it("rejects trailing-slash bare workspace without a sub-route", () => {
     expect(safeNextPath("/workspace/")).toBe(DEFAULT_NEXT_PATH);
+  });
+
+  it("defaults login next to the capability-aware /workspace entry", () => {
+    expect(DEFAULT_NEXT_PATH).toBe("/workspace");
   });
 
   it("signup default lands on profile onboarding when next is absent", () => {

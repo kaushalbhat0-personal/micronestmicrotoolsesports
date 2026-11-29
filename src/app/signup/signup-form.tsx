@@ -15,7 +15,7 @@ import {
   validatePassword,
 } from "@/lib/auth/validation";
 import { trackProductEvent } from "@/features/product-analytics/client/track";
-import { parseSignupIntent } from "@/config/launch";
+import { parseSignupIntent, signupNextForIntent } from "@/config/launch";
 
 const inputClass =
   "w-full min-w-0 rounded-none border border-slate-300 bg-white px-3 py-2 text-sm text-ink-900 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent-600";
@@ -24,7 +24,13 @@ const labelClass = "text-sm font-medium";
 export function SignupForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const nextPath = safeSignupNextPath(searchParams.get("next"));
+  const intent = parseSignupIntent(searchParams.get("intent")) ?? "player";
+  // Intent-aware default when `next` is absent (e.g. /signup?intent=organiser).
+  const rawNext = searchParams.get("next");
+  const nextPath =
+    rawNext === null || rawNext.trim().length === 0
+      ? signupNextForIntent(intent)
+      : safeSignupNextPath(rawNext);
   const [error, setError] = useState<string | null>(null);
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirm, setShowConfirm] = useState(false);
@@ -37,7 +43,6 @@ export function SignupForm() {
     const email = String(formData.get("email") ?? "").trim();
     const password = String(formData.get("password") ?? "");
     const confirm = String(formData.get("confirm_password") ?? "");
-    const intent = parseSignupIntent(searchParams.get("intent")) ?? "player";
     void trackProductEvent({
       eventName: "registration_started",
       properties: { intent },

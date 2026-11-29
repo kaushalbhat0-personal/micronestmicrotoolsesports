@@ -64,7 +64,9 @@ describe("ArenaHero — CTAs preserved with carousel showcase", () => {
     expect(html).toContain("Host a tournament");
     expect(html).toContain("Explore tournaments");
     expect(html).toContain("/signup?intent=player");
-    expect(html).toContain("/signup?intent=organiser");
+    expect(html).toContain(
+      "/signup?intent=organiser&amp;next=%2Fonboarding%2Forganiser",
+    );
     expect(html).toContain('href="/tournaments"');
   });
 
