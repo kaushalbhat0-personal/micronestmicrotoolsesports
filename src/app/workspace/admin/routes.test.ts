@@ -21,9 +21,12 @@ function walk(dir: string): { path: string; content: string }[] {
 const sources = walk(here);
 
 describe("P24 Control Center route audit", () => {
-  it("covers overview, activity, players, teams, organisers, tournaments, settings", () => {
+  it("covers overview, growth, activity, players, teams, organisers, tournaments, settings", () => {
     const paths = sources.map((s) => s.path);
     expect(paths.some((p) => p.endsWith(join("admin", "page.tsx")))).toBe(true);
+    expect(paths.some((p) => p.includes(`${join("admin", "growth")}`) && p.endsWith("page.tsx"))).toBe(
+      true,
+    );
     expect(paths.some((p) => p.includes(`${join("admin", "activity")}`) && p.endsWith("page.tsx"))).toBe(
       true,
     );

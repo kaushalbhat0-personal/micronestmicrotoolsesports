@@ -2,6 +2,7 @@ import { expect, test } from "@playwright/test";
 
 const ADMIN_ROUTES = [
   "/workspace/admin",
+  "/workspace/admin/growth",
   "/workspace/admin/activity",
   "/workspace/admin/players",
   "/workspace/admin/teams",
