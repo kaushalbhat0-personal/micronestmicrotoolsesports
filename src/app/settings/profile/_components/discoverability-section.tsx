@@ -49,9 +49,8 @@ export function DiscoverabilitySection({
         Player discovery
       </h2>
       <p className={`mt-2 ${studioMuted}`}>
-        Your profile link and player card can be shared without ownership review. Appearing in the
-        public player directory requires a complete profile, your consent and approved BGMI
-        ownership.
+        Your profile link and player card can be shared without verification. Appearing in player
+        discovery requires a complete profile, your consent and approved BGMI ownership.
       </p>
       <p className={`mt-3 ${studioMuted}`}>
         Consent is never erased when review is missing, rejected, or invalidated. You can turn
@@ -83,7 +82,7 @@ export function DiscoverabilitySection({
 
       {!profileComplete ? (
         <div className="mt-4 rounded-[4px] border border-arena-line bg-arena-800 px-3 py-3 text-sm text-steel-100">
-          <p className="font-medium text-paper">Finish completeness before enabling discovery.</p>
+          <p className="font-medium text-paper">Complete your profile before enabling discovery.</p>
           <ul className="mt-1 list-disc space-y-1 pl-5 text-slate-light">
             {missing.map((item) => (
               <li key={item}>{MISSING_COPY[item]}</li>
@@ -99,7 +98,7 @@ export function DiscoverabilitySection({
       ) : null}
 
       <p className={`mt-4 ${studioMuted}`}>
-        Registry listing also needs approved ownership with a matching Player ID. Master consent and
+        Player discovery also needs approved ownership with a matching Player ID. Master consent and
         per-game visibility must both be on for a game to appear publicly.
       </p>
 

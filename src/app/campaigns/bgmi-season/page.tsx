@@ -10,7 +10,7 @@ import { ToolsStrip } from "./_components/tools-strip";
 
 const canonical = buildMarketingCanonical("/campaigns/bgmi-season");
 
-const pageDescription = `Create your ${siteConfig.name} player identity, share your card immediately, and get BGMI ownership reviewed for registry discoverability. Unofficial community campaign — not affiliated with PMGC or KRAFTON.`;
+const pageDescription = `Build your ${siteConfig.name} player profile, share your card immediately, and unlock player discovery with verified player status. Unofficial community campaign — not affiliated with PMGC or KRAFTON.`;
 
 export const metadata: Metadata = {
   title: "Create Your Player Card",

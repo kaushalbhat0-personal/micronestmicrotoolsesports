@@ -21,7 +21,7 @@ function DemoPlayerCard({
   return (
     <article
       className="bg-arena-900 flex h-full min-w-0 flex-col border border-white/15"
-      aria-label={`Sample profile ${player.handle}`}
+      aria-label={`Fictional showcase profile ${player.handle}`}
     >
       <div className="relative aspect-[4/5] w-full overflow-hidden bg-arena-950 sm:aspect-square">
         <Image
@@ -38,7 +38,7 @@ function DemoPlayerCard({
       </div>
       <div className="flex flex-1 flex-col gap-1 border-t border-white/10 px-4 py-4 sm:px-5 sm:py-5">
         <p className="text-[11px] font-bold tracking-[0.16em] text-accent-300 uppercase">
-          Sample profile
+          Fictional showcase profile
         </p>
         <h3 className="font-display text-xl font-extrabold tracking-tight text-white uppercase sm:text-2xl">
           {player.handle}
@@ -62,7 +62,7 @@ function DemoPlayerCard({
   );
 }
 
-/** Single-player FRAGIX sample showcase carousel (all breakpoints). */
+/** Single-player FRAGIX fictional showcase carousel (all breakpoints). */
 export function DemoPlayerShowcase() {
   const labelId = useId();
   const liveId = useId();
@@ -125,28 +125,30 @@ export function DemoPlayerShowcase() {
   }
 
   return (
-    <div
-      className="min-w-0"
-      aria-labelledby={labelId}
-      onKeyDown={onKeyDown}
-    >
-      <div className="mb-3 flex items-center justify-between gap-3">
-        <p id={labelId} className="text-xs font-bold tracking-[0.16em] text-slate-300 uppercase">
-          Player spotlight — sample profiles
-        </p>
-        <p className="text-[11px] font-semibold tracking-wide text-slate-400 uppercase">
-          1 at a time
-        </p>
+    <div className="min-w-0" aria-labelledby={labelId} onKeyDown={onKeyDown}>
+      <div className="mb-3 flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between sm:gap-3">
+        <div className="min-w-0">
+          <p
+            id={labelId}
+            className="font-display text-lg font-extrabold tracking-tight text-white uppercase sm:text-xl"
+          >
+            Player spotlight
+          </p>
+          <p className="mt-1 text-sm text-slate-400">
+            Meet the competitive identities shaping the FRAGIX arena.
+          </p>
+        </div>
       </div>
 
       <div
-        className="relative mx-auto w-full max-w-md touch-pan-y"
+        className="relative mx-auto w-full max-w-md touch-pan-y outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+        tabIndex={0}
         onPointerDown={onPointerDown}
         onPointerUp={onPointerUp}
         onPointerCancel={onPointerCancel}
         role="group"
         aria-roledescription="carousel"
-        aria-label="Sample player profiles"
+        aria-label="Fictional showcase player profiles"
       >
         <div
           key={active.id}
@@ -156,7 +158,8 @@ export function DemoPlayerShowcase() {
         </div>
 
         <p id={liveId} className="sr-only" aria-live="polite" aria-atomic="true">
-          Showing {active.handle}, {active.roleLabel}. Slide {index + 1} of {total}.
+          Showing fictional profile {active.handle}, {active.roleLabel}. Slide {index + 1} of{" "}
+          {total}.
         </p>
       </div>
 
@@ -167,17 +170,13 @@ export function DemoPlayerShowcase() {
           onClick={() => {
             go(-1);
           }}
-          aria-label="Previous sample player"
+          aria-label="Previous fictional showcase profile"
           aria-controls={liveId}
         >
           Prev
         </button>
 
-        <div
-          className="flex items-center gap-2"
-          role="tablist"
-          aria-label="Sample player slides"
-        >
+        <div className="flex items-center gap-2" role="tablist" aria-label="Showcase profile slides">
           {DEMO_SHOWCASE_PLAYERS.map((player, i) => (
             <button
               key={player.id}
@@ -209,15 +208,15 @@ export function DemoPlayerShowcase() {
           onClick={() => {
             go(1);
           }}
-          aria-label="Next sample player"
+          aria-label="Next fictional showcase profile"
           aria-controls={liveId}
         >
           Next
         </button>
       </div>
 
-      <p className="mx-auto mt-2 max-w-md text-center text-xs text-slate-400" aria-hidden="true">
-        {index + 1} / {total} — swipe or use arrows
+      <p className="mx-auto mt-3 max-w-md text-center text-xs leading-relaxed text-slate-400">
+        Fictional showcase profiles — not real FRAGIX members. Swipe or use arrows.
       </p>
     </div>
   );

@@ -88,7 +88,7 @@ export function ProfileSections({
             <div className="min-w-0 flex-1 text-center min-[480px]:text-left">
               <p className="flex items-center justify-center gap-2 text-[10px] font-semibold tracking-[0.14em] text-accent-300 uppercase min-[480px]:justify-start">
                 <span className="inline-block h-0.5 w-4 bg-accent-600" aria-hidden="true" />
-                Competitive Identity
+                Player profile
               </p>
               <h1
                 id="profile-heading"

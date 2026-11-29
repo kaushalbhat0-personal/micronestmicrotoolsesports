@@ -138,22 +138,22 @@ describe("Truthful labelling — no fabricated listings or verification claims",
     expect(homeHtml).not.toContain('href="#"');
   });
 
-  it("marks the sample showcase carousel clearly, never as real players", () => {
+  it("marks the fictional showcase carousel clearly, never as real players", () => {
     // Initial slide only (single-card carousel) — not a four-up grid.
-    expect(homeHtml).toContain("DEMO_IGL");
+    expect(homeHtml).toContain("ARJUN");
     expect(homeHtml).toContain("In-Game Leader");
     expect(homeHtml).toContain("%2Fassets%2Fdemo-players%2Fdemo-igl.webp");
     expect(homeHtml).toContain("not a real FRAGIX player");
-    expect(homeHtml).toContain("Sample profile");
-    expect(homeHtml).toContain("Player spotlight — sample profiles");
+    expect(homeHtml).toContain("Fictional showcase profile");
+    expect(homeHtml).toContain("Player spotlight");
     expect(homeHtml).toContain('aria-roledescription="carousel"');
-    expect(homeHtml).toContain('aria-label="Previous sample player"');
-    expect(homeHtml).toContain('aria-label="Next sample player"');
-    expect(homeHtml).toContain('aria-label="Show DEMO_ASSAULTER"');
-    expect(homeHtml).toContain('aria-label="Show DEMO_SNIPER"');
-    expect(homeHtml).toContain('aria-label="Show DEMO_SUPPORT"');
+    expect(homeHtml).toContain('aria-label="Previous fictional showcase profile"');
+    expect(homeHtml).toContain('aria-label="Next fictional showcase profile"');
+    expect(homeHtml).toContain('aria-label="Show RAZOR"');
+    expect(homeHtml).toContain('aria-label="Show FROST"');
+    expect(homeHtml).toContain('aria-label="Show NOVA"');
     expect(homeHtml).not.toContain("lg:grid-cols-4");
-    expect(homeHtml).not.toContain("@nova");
+    expect(homeHtml).not.toContain("DEMO_IGL");
     expect(homeHtml).not.toContain("Illustrative specimen");
     expect(homeHtml).not.toContain("Demo only");
   });
@@ -217,13 +217,21 @@ describe("Homepage render contract", () => {
     expect(homeHtml).toContain("<h1");
     expect(homeHtml).toContain("FRAGIX");
     expect(homeHtml).toContain("Where Competition Connects");
+    expect(homeHtml).toContain("Your game. Your identity. Your arena.");
     expect(homeHtml).toContain("Join as a player");
-    expect(homeHtml).toContain("Join as an organiser");
-    expect(homeHtml).toContain("Discover tournaments");
+    expect(homeHtml).toContain("Host a tournament");
+    expect(homeHtml).toContain("Explore tournaments");
   });
 
-  it("renders every Stitch-approved section exactly once", () => {
-    for (const anchor of ['id="discovery"', 'id="tournaments"', 'id="editorial"', 'id="tools"']) {
+  it("renders brand sections exactly once", () => {
+    for (const anchor of [
+      'id="pillars"',
+      'id="tournaments"',
+      'id="organisers"',
+      'id="community"',
+      'id="editorial"',
+      'id="tools"',
+    ]) {
       expect(homeHtml, `missing section ${anchor}`).toContain(anchor);
     }
   });
@@ -241,12 +249,12 @@ describe("About availability contract", () => {
     expect(aboutHtml).not.toContain("Coming soon");
   });
 
-  it("lists the live client-side tools and deferred org/brand discovery", () => {
+  it("lists the live browser tools and deferred org/brand discovery", () => {
     expect(aboutHtml).toContain("Prize Pool Splitter");
     expect(aboutHtml).toContain("Roster &amp; Slot Builder");
     expect(aboutHtml).toContain("Tie-Break");
-    expect(aboutHtml).toContain("Tournament directory route");
-    expect(aboutHtml).toContain("News directory route");
+    expect(aboutHtml).toContain("Tournament directory");
+    expect(aboutHtml).toContain("News directory");
     expect(aboutHtml).toContain("Public organization discovery");
     expect(aboutHtml).toContain("Public brand discovery");
     expect(aboutHtml).toContain("Mini games");

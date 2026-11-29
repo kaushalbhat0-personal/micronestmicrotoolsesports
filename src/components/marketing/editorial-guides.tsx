@@ -33,7 +33,7 @@ const guides: Array<{
   {
     kind: "Privacy guide",
     title: "Consent & directory opt-in",
-    copy: "Why discoverability is opt-in — and how players can leave the public registry.",
+    copy: "Why discoverability is opt-in — and how players can leave player discovery.",
     action: "Browse news",
   },
 ];
@@ -44,8 +44,8 @@ export function EditorialGuides() {
       id="editorial"
       tone="steel"
       eyebrow="Guides & resources"
-      title="Esports editorial & operational guides"
-      lede="Reference resources for organisers and players. Published stories appear in the news directory — these cards are examples, not live articles or legal advice."
+      title="Guides for competitors and hosts"
+      lede="Reference resources for organisers and players. Published stories appear under News — these cards are examples, not live articles or legal advice."
     >
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
         <MarketingCTA href="/news" variant="dark">

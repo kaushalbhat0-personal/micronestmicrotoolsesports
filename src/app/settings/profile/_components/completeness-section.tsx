@@ -28,7 +28,7 @@ export function CompletenessSection({
       className={studioPanel}
     >
       <h2 id="completeness-heading" className={studioHeading}>
-        Profile completeness
+        Complete your profile
       </h2>
       <p className="mt-2 text-sm text-paper">
         Status: <strong>{complete ? "Complete" : "Incomplete"}</strong>
@@ -36,13 +36,13 @@ export function CompletenessSection({
       {complete ? (
         <p className={`mt-1 ${studioMuted}`}>
           Required fields are present (handle, display name, avatar or bio, and at least one game
-          profile). Completeness is not verification — enable discoverability separately if you
-          want to appear in the public directory.
+          profile). Completing your profile is not verification — enable discovery separately if you
+          want to appear in player discovery.
         </p>
       ) : (
         <>
           <p className={`mt-1 ${studioMuted}`}>
-            Finish these items before you can enable discoverability:
+            Finish these items before you can enable player discovery:
           </p>
           <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-slate-light">
             {missing.map((item) => (

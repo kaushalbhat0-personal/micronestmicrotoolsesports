@@ -29,8 +29,8 @@ export default async function ProfileOnboardingPage() {
           Complete your profile
         </h1>
         <p className="mt-3 text-sm text-slate-600">
-          Sign in to create your player identity. Ownership review is optional and never required to
-          share your public profile URL or PNG.
+          Sign in to build your player profile. Verification is optional and never required to share
+          your public profile URL or PNG.
         </p>
         <p className="mt-6">
           <Link
@@ -61,13 +61,13 @@ export default async function ProfileOnboardingPage() {
           You are ready to compete
         </h1>
         <p className="mt-3 text-sm text-slate-600">
-          Your self-reported profile looks complete. This is not a verification badge. Open settings
-          to share your card, opt into the registry, or upload ownership evidence when you choose.
+          Your profile looks complete. This is not a verification badge. Open settings to share your
+          card, opt into player discovery, or submit ownership evidence when you choose.
         </p>
         <ol className="mt-6 list-decimal space-y-2 pl-5 text-sm text-slate-700">
-          <li>Share your player card anytime — no ownership review required.</li>
-          <li>Add a bio or avatar if you have not already (needed for completeness).</li>
-          <li>Registry discovery needs completeness, opt-in consent, and approved BGMI ownership.</li>
+          <li>Share your player card anytime — verification is not required.</li>
+          <li>Add a bio or avatar if you have not already (needed for a complete profile).</li>
+          <li>Player discovery needs a complete profile, opt-in, and approved BGMI ownership.</li>
         </ol>
         <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
           <Link

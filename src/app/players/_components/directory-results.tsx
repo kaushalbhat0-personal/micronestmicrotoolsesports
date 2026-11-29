@@ -55,10 +55,10 @@ export async function DirectoryResults({ parsed }: { parsed: ParsedDirectoryQuer
     return (
       <div role="alert" className={panelClass}>
         <h2 className="font-display text-xl font-extrabold tracking-tight uppercase">
-          Directory unavailable
+          Discovery unavailable
         </h2>
         <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-ink-600">
-          Could not load the player directory. Please try again.
+          Could not load player discovery. Please try again.
         </p>
         <Link
           href="/players"
@@ -74,12 +74,12 @@ export async function DirectoryResults({ parsed }: { parsed: ParsedDirectoryQuer
     return (
       <div role="status" className={panelClass}>
         <h2 className="font-display text-xl font-extrabold tracking-tight uppercase">
-          No players found
+          Nothing here yet
         </h2>
         <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-ink-600">
           {hasActiveFilters
-            ? "No public profiles match these filters. Try widening your search."
-            : "No public player profiles are discoverable yet."}
+            ? "No players match these filters. Try widening your search."
+            : "Check back as the competition grows — discoverable players will appear here."}
         </p>
         {hasActiveFilters ? (
           <Link

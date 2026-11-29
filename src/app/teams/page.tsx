@@ -34,7 +34,7 @@ export default async function TeamsPage({
   return (
     <DirectoryPageShell>
       <DirectoryHero
-        eyebrow="Team registry"
+        eyebrow="Teams"
         title="Discover competitive teams."
         lede="Browse public FRAGIX teams across supported titles, starting with BGMI. Only teams that chose to be discoverable appear here."
       >

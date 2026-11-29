@@ -1,7 +1,5 @@
 // Site footer: arena band with brand, route index, honest availability
-// statement and legal disclaimer. Links point exclusively at shipped routes:
-// no /terms, no /privacy, no social URLs (none exist). Tool links use the
-// real registry slugs.
+// statement and legal disclaimer. Links point exclusively at shipped routes.
 
 import Link from "next/link";
 import type { Route } from "next";
@@ -9,12 +7,12 @@ import { siteConfig } from "@/config/site";
 
 const footerLinks = [
   { href: "/", label: "Home" },
-  { href: "/players", label: "Player directory" },
-  { href: "/teams", label: "Team rosters" },
+  { href: "/players", label: "Players" },
+  { href: "/teams", label: "Teams" },
   { href: "/organizers", label: "Organisers" },
   { href: "/tournaments", label: "Tournaments" },
   { href: "/news", label: "News & guides" },
-  { href: "/tools", label: "Esports tools" },
+  { href: "/tools", label: "Tools" },
   { href: "/tools/prize-pool-splitter", label: "Prize Pool Splitter" },
   { href: "/tools/roster-slot-builder", label: "Roster & Slot Builder" },
   { href: "/tools/tiebreak-qualifier", label: "Tie-Break & Qualification Simulator" },
@@ -37,20 +35,19 @@ export function SiteFooter() {
               {siteConfig.tagline}
             </p>
             <p className="mt-3 max-w-md text-sm leading-relaxed text-slate-300">
-              {siteConfig.category}: create and share your competitive identity, get BGMI ownership
-              reviewed for the public player registry, and use private client-side tools — starting
-              with BGMI.
+              A competitive esports platform connecting players, teams and tournament organisers —
+              starting with BGMI.
             </p>
             <p className="mt-3 max-w-md text-sm leading-relaxed text-slate-400">
-              Live today: player registry, profiles, ownership review, teams, organisers,
-              tournaments, news and tools. Organisation and brand directories, opportunity workflows
-              and mini games are planned for later releases.
+              Live today: players, teams, organisers, tournaments, news and private browser tools.
+              Organisation and brand discovery arrives in a later release.
             </p>
             <p className="mt-3 max-w-md text-xs leading-relaxed text-slate-400">
               {siteConfig.name} is an independent community network. BGMI (Battlegrounds Mobile
               India) is a registered trademark of KRAFTON, Inc. {siteConfig.name} is not affiliated
               with, sponsored by, or endorsed by KRAFTON, Inc. or any official tournament body.
-              Listings are self-declared unless an ownership-reviewed badge is shown.
+              Tournament listings are self-declared. Player discovery may show an ownership-reviewed
+              badge when applicable.
             </p>
           </div>
           <nav aria-label="Footer" className="min-w-0">
@@ -73,7 +70,7 @@ export function SiteFooter() {
           <p>
             © {siteConfig.copyrightYear} {siteConfig.name}. All rights reserved.
           </p>
-          <p>Only players who choose to be discoverable appear in the directory.</p>
+          <p>Only players who choose to be discoverable appear in player discovery.</p>
         </div>
       </div>
     </footer>

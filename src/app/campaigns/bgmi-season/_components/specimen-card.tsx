@@ -4,8 +4,8 @@
 import { siteConfig } from "@/config/site";
 
 const rows: Array<{ label: string; value: string }> = [
-  { label: "IGN", value: "SAMPLE_IGN" },
-  { label: "Handle", value: "@demo_player" },
+  { label: "IGN", value: "ARJUN" },
+  { label: "Handle", value: "@arjun" },
   { label: "Game", value: "BGMI" },
   { label: "Primary role", value: "In-Game Leader" },
   { label: "Region", value: "India · North" },
@@ -15,7 +15,7 @@ const rows: Array<{ label: string; value: string }> = [
 export function SpecimenCard() {
   return (
     <figure
-      aria-label="Sample FRAGIX player card"
+      aria-label="Fictional FRAGIX player card example"
       className="bg-arena-950 w-full max-w-md border border-white/15 text-white shadow-[0_24px_60px_rgba(0,0,0,0.45)]"
     >
       <div aria-hidden="true" className="bg-accent-600 h-1.5 w-full" />
@@ -37,12 +37,12 @@ export function SpecimenCard() {
 
       <div className="px-5 pt-5">
         <p className="text-accent-300 text-[11px] font-bold tracking-[0.16em] uppercase">
-          Sample profile
+          Fictional showcase profile
         </p>
         <figcaption className="font-display mt-2 text-2xl font-extrabold tracking-tight uppercase sm:text-3xl">
-          Demo Player
+          Arjun
         </figcaption>
-        <p className="mt-1 text-sm text-slate-300">BGMI · @demo_player</p>
+        <p className="mt-1 text-sm text-slate-300">BGMI · @arjun</p>
       </div>
 
       <dl className="mt-5 divide-y divide-white/10 border-y border-white/10 px-5">
@@ -51,7 +51,7 @@ export function SpecimenCard() {
             <dt className="shrink-0 text-[11px] font-bold tracking-[0.14em] text-slate-400 uppercase">
               {row.label}
             </dt>
-            <dd className="min-w-0 truncate font-mono text-sm text-slate-100">{row.value}</dd>
+            <dd className="min-w-0 truncate text-sm text-slate-100">{row.value}</dd>
           </div>
         ))}
       </dl>
@@ -65,7 +65,7 @@ export function SpecimenCard() {
         <p className="text-[11px] font-bold tracking-[0.14em] text-slate-300 uppercase">
           {siteConfig.name} · {siteConfig.tagline}
         </p>
-        <p className="text-accent-300 mt-1 text-xs">players/@demo_player</p>
+        <p className="text-accent-300 mt-1 text-xs">players/@arjun</p>
       </div>
     </figure>
   );

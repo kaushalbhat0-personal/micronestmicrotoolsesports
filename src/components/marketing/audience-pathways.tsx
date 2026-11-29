@@ -1,5 +1,5 @@
-// Homepage discovery pathways for launch audiences: players, teams, organisers,
-// tournaments. Organizations and brands are deferred (P22 visibility gate).
+// Homepage product pillars: Compete / Build / Connect (P25.1).
+// Organizations and brands remain deferred from public discovery.
 
 import Link from "next/link";
 import type { Route } from "next";
@@ -17,45 +17,45 @@ type Pathway = {
 const pathways: Array<Pathway> = [
   {
     seed: "01",
-    name: "Players",
-    tag: "Ownership-reviewed registry",
-    copy: "Consent-first discovery for competitive players. Share identity anytime; registry listing needs approved BGMI ownership.",
+    name: "Compete",
+    tag: "Tournaments & teams",
+    copy: "Discover competitions, find teammates and follow the action as the FRAGIX ecosystem grows.",
+    href: "/teams",
+    action: "Discover teams",
+  },
+  {
+    seed: "02",
+    name: "Build your presence",
+    tag: "Player identity",
+    copy: "Create your player profile, share your card and establish yourself in the competitive network.",
+    href: "/signup?intent=player" as Route,
+    action: "Join as a player",
+  },
+  {
+    seed: "03",
+    name: "Connect",
+    tag: "Players & organisers",
+    copy: "Bring players, teams and tournament organisers together in one competitive home.",
     href: "/players",
     action: "Browse players",
   },
   {
-    seed: "02",
-    name: "Teams",
-    tag: "FRAGIX player rosters",
-    copy: "Build squads from real FRAGIX player accounts — search platform players, never invent fake roster identities.",
-    href: "/teams",
-    action: "View teams",
-  },
-  {
-    seed: "03",
-    name: "Tournaments",
-    tag: "Community discovery",
-    copy: "Discover community circuits and cups. FRAGIX lists tournaments for discovery — it does not host brackets or escrow prizes.",
-    href: "/tournaments",
-    action: "Browse tournaments",
-  },
-  {
     seed: "04",
-    name: "Organisers",
-    tag: "Tournament hosts",
-    copy: "Independent event operators who publish community tournaments. Organiser status is self-declared until review confirms it.",
-    href: "/organizers",
-    action: "Browse organisers",
+    name: "Host",
+    tag: "Tournament organisers",
+    copy: "Create your organiser presence and list community competitions for players to discover.",
+    href: "/signup?intent=organiser" as Route,
+    action: "Host a tournament",
   },
 ];
 
 export function AudiencePathways() {
   return (
     <MarketingSection
-      id="discovery"
-      eyebrow="Launch pathways"
-      title="Built for players and tournament organisers"
-      lede="Create identity, discover teammates, list community tournaments, and compete — without predatory barriers or platform lock-in."
+      id="pillars"
+      eyebrow="How FRAGIX works"
+      title="Competition connects everything"
+      lede="Players build presence. Teams assemble. Organisers list competitions. FRAGIX is the arena that ties it together."
     >
       <ul className="divide-y divide-ink-900/10 border-y-2 border-ink-900">
         {pathways.map((pathway) => (

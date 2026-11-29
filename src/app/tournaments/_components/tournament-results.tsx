@@ -81,11 +81,11 @@ export async function TournamentResults({ parsed }: { parsed: ParsedTournamentsQ
   if (cards.length === 0) {
     return (
       <div className="mt-6 rounded-lg border border-slate-200 bg-white p-6 text-center">
-        <h2 className="text-lg font-semibold">No tournaments found</h2>
+        <h2 className="text-lg font-semibold">Nothing here yet</h2>
         <p className="mt-2 text-sm text-slate-600">
           {hasActiveFilters
             ? "No tournaments match these filters. Try widening your search."
-            : "No tournaments are listed yet. Check back for upcoming community competitions."}
+            : "Check back as the competition grows — newly listed tournaments will appear here."}
         </p>
         {hasActiveFilters ? (
           <Link

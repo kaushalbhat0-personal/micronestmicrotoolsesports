@@ -11,13 +11,13 @@ const intents: Array<{
   {
     intent: "player",
     title: "Join as a Player",
-    copy: "Create your competitive identity, share your card, and optionally join the public player registry after BGMI ownership review.",
+    copy: "Build your player profile, share your card, and optionally appear in player discovery after verified player status.",
     href: `/signup?intent=player&next=${encodeURIComponent(signupNextForIntent("player"))}` as Route,
   },
   {
     intent: "organiser",
     title: "Join as a Tournament Organiser",
-    copy: "Authenticate and continue into organiser onboarding to manage community tournament listings — without claiming official event endorsement.",
+    copy: "Sign in and set up your organiser presence to list community tournaments — without claiming official event endorsement.",
     href: `/signup?intent=organiser&next=${encodeURIComponent(signupNextForIntent("organiser"))}` as Route,
   },
 ];

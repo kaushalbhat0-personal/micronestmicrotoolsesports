@@ -14,8 +14,8 @@ import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/cn";
 
 const discoverLinks = [
-  { href: "/players", label: "Players", description: "Opt-in player directory" },
-  { href: "/teams", label: "Teams", description: "FRAGIX player rosters" },
+  { href: "/players", label: "Players", description: "Competitive player discovery" },
+  { href: "/teams", label: "Teams", description: "Squads looking for teammates" },
   { href: "/organizers", label: "Organisers", description: "Tournament hosts" },
 ] as const;
 

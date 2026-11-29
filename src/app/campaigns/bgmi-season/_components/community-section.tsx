@@ -10,15 +10,15 @@ const lanes: Array<{
 }> = [
   {
     href: "/players",
-    title: "Player registry",
-    body: "Browse ownership-reviewed, opted-in public profiles. Private BGMI IDs and evidence never appear here.",
-    action: "Explore players",
+    title: "Player discovery",
+    body: "Browse opted-in players with verified player status. Private BGMI IDs and evidence never appear here.",
+    action: "Discover players",
   },
   {
     href: "/teams",
     title: "Team discovery",
     body: "Find public teams and recruitment status from declared fields only — no invented roster identities.",
-    action: "Explore teams",
+    action: "Discover teams",
   },
 ];
 
@@ -29,7 +29,7 @@ export function CommunitySection() {
       tone="steel"
       eyebrow="Competitive community"
       title="Discover who is already out there"
-      lede="Real FRAGIX discovery routes. Listings come from authorized public projections — never fabricated counts or private data."
+      lede="Real FRAGIX discovery routes. Listings come from players and teams who chose to be visible — never fabricated counts or private data."
     >
       <ul className="grid gap-4 md:grid-cols-2">
         {lanes.map((lane) => (

@@ -43,7 +43,7 @@ export default async function OrganizersPage({
       <DirectoryHero
         eyebrow="Organisers"
         title="Tournament organisers"
-        lede="Discover who runs FRAGIX-listed tournaments. Organiser identities are self-declared until FRAGIX review confirms them."
+        lede="Discover who hosts FRAGIX-listed tournaments. Organiser identities are self-declared — FRAGIX does not claim official event endorsement."
       />
 
       <div className="mt-6">

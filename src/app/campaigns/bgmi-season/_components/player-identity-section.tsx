@@ -10,7 +10,7 @@ export function PlayerIdentitySection() {
       tone="steel"
       eyebrow="Your player identity"
       title="A shareable FRAGIX card — ready when you are"
-      lede="Download and share your player PNG from your public profile anytime. Ownership review is optional for sharing — it unlocks registry discoverability when approved."
+      lede="Download and share your player PNG from your public profile anytime. Verification is optional for sharing — verified player status unlocks player discovery when approved."
     >
       <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
         <div className="flex justify-center lg:justify-start">

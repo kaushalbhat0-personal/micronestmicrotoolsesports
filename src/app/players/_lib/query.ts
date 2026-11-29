@@ -191,8 +191,9 @@ export interface RouteMetadata {
 // Directory metadata: static copy only, no projection data, no PII.
 export function buildDirectoryMetadata(): RouteMetadata {
   return {
-    title: "Player registry",
-    description: "Search the public FRAGIX player registry by game, region, role or name. Registry listings require approved BGMI ownership.",
+    title: "Player discovery",
+    description:
+      "Discover competitive FRAGIX players by game, region, role or name. Listings require approved BGMI ownership and opt-in.",
   };
 }
 

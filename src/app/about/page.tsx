@@ -9,14 +9,14 @@ const aboutCanonical = buildMarketingCanonical("/about");
 
 export const metadata: Metadata = {
   title: `About ${siteConfig.name}`,
-  description: `What ${siteConfig.name} is: a ${siteConfig.category.toLowerCase()} for competitive players — create and share identity immediately, get BGMI ownership reviewed for the public registry, and use client-side esports tools. Starting with BGMI.`,
+  description: `${siteConfig.name} is a competitive esports platform connecting players, teams and tournament organisers — starting with BGMI.`,
   ...(aboutCanonical === undefined
     ? {}
     : { alternates: { canonical: aboutCanonical } }),
   openGraph: {
     type: "website",
     title: `About — ${siteConfig.name}`,
-    description: `${siteConfig.tagline}. Create and share your competitive identity; ownership review unlocks the public player registry.`,
+    description: `${siteConfig.tagline}. Build your presence, discover competitions and host community tournaments.`,
     ...(aboutCanonical === undefined ? {} : { url: aboutCanonical }),
   },
 };
@@ -32,44 +32,44 @@ const served: Array<{
 }> = [
   {
     name: "Players",
-    copy: "Public profiles, PNG share cards, and a filterable registry. Share anytime; registry appearance requires approved BGMI ownership plus opt-in completeness.",
+    copy: "Build a player profile, share your card, and appear in player discovery when you opt in and complete verified player status for BGMI.",
     status: "Live now",
   },
   {
     name: "Teams",
-    copy: "Directory and workspace with FRAGIX-player roster membership. Search existing player accounts — never invent roster identities.",
+    copy: "Create teams and build rosters from real FRAGIX player accounts — no invented identities.",
     status: "Live now",
   },
   {
     name: "Tournament organisers",
-    copy: "Independent event operators can create an organiser identity and list community tournaments for discovery.",
+    copy: "Independent hosts can create an organiser presence and list community tournaments for discovery.",
     status: "Live now",
   },
   {
     name: "Organizations & brands",
-    copy: "Public discovery opens in a later release. Existing modules stay ready for when those audiences launch.",
+    copy: "Public discovery for organisations and brands opens in a later release.",
     status: "Planned",
   },
 ];
 
 const availability: Array<{ capability: string; state: AvailabilityState }> = [
-  { capability: "Public player profile pages and shareable URLs", state: "Live now" },
-  { capability: "Player PNG share cards (no ownership review required)", state: "Live now" },
-  { capability: "BGMI ownership evidence submission and manual review", state: "Live now" },
-  { capability: "Ownership-reviewed badge (approved + currently valid only)", state: "Live now" },
-  { capability: "Public player registry (ownership-gated search)", state: "Live now" },
+  { capability: "Public player profiles and shareable URLs", state: "Live now" },
+  { capability: "Player PNG share cards (available without verified status)", state: "Live now" },
+  { capability: "BGMI ownership evidence and manual review", state: "Live now" },
+  { capability: "Ownership-reviewed badge when currently valid", state: "Live now" },
+  { capability: "Player discovery (ownership-gated search)", state: "Live now" },
   { capability: "Discoverability consent and per-game visibility", state: "Live now" },
   { capability: "Avatar upload, handle changes, profile deletion", state: "Live now" },
-  { capability: "Prize Pool Splitter (client-side calculator)", state: "Live now" },
-  { capability: "Roster & Slot Builder (client-side planner)", state: "Live now" },
-  { capability: "Tie-Break & Qualification Simulator (client-side)", state: "Live now" },
-  { capability: "Team directory and FRAGIX-player roster membership", state: "Live now" },
-  { capability: "Organizer directory route", state: "Directory live" },
-  { capability: "Tournament directory route", state: "Directory live" },
-  { capability: "News directory route", state: "Directory live" },
+  { capability: "Prize Pool Splitter (browser calculator)", state: "Live now" },
+  { capability: "Roster & Slot Builder (browser planner)", state: "Live now" },
+  { capability: "Tie-Break & Qualification Simulator (browser tool)", state: "Live now" },
+  { capability: "Team directory and FRAGIX-player rosters", state: "Live now" },
+  { capability: "Organiser directory", state: "Directory live" },
+  { capability: "Tournament directory", state: "Directory live" },
+  { capability: "News directory", state: "Directory live" },
   { capability: "Public organization discovery", state: "Planned" },
   { capability: "Public brand discovery", state: "Planned" },
-  { capability: "Opportunities, applications and recruitment workflows", state: "Planned" },
+  { capability: "Opportunities and recruitment workflows", state: "Planned" },
   { capability: "Mini games", state: "Planned" },
 ];
 
@@ -108,12 +108,12 @@ export default function AboutPage() {
             {siteConfig.tagline}
           </p>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
-            {siteConfig.name} is a {siteConfig.category.toLowerCase()} that helps competitive
-            players create identity, share cards, and become discoverable after BGMI ownership
-            review — starting with BGMI, architected for every title.
+            {siteConfig.name} is a competitive esports platform connecting players, teams and
+            tournament organisers. Build your presence, discover competitions and bring your next
+            tournament to life — starting with BGMI.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <MarketingCTA href="/players">Explore player registry</MarketingCTA>
+            <MarketingCTA href="/players">Discover players</MarketingCTA>
             <MarketingCTA href="/" variant="ghost-on-dark">
               Back to home
             </MarketingCTA>
@@ -155,7 +155,7 @@ export default function AboutPage() {
         tone="steel"
         eyebrow="The vision"
         title="Where competition connects"
-        lede="Create and share your competitive identity immediately. Get BGMI ownership reviewed to appear in the public player registry. Consent-first throughout — nothing is public in the registry unless a player opts in and ownership is currently approved."
+        lede="Build your player profile and share your card right away. Verified player status unlocks player discovery when you opt in. Nothing appears in discovery unless you choose it — and ownership remains currently valid."
       >
         <ul className="grid gap-4 md:grid-cols-2">
           {served.map((audience) => (
@@ -210,8 +210,8 @@ export default function AboutPage() {
       </MarketingSection>
 
       <ClosingCTA
-        title="See what is live for yourself."
-        copy="Create a profile, share your PNG, and browse the ownership-reviewed player registry. Client-side tools run in your browser — then judge the roadmap against working software."
+        title="Ready to enter the arena?"
+        copy="Join as a player or host a tournament. Explore what is live today, then grow with FRAGIX."
       />
     </>
   );

@@ -16,11 +16,11 @@ export function CampaignCta() {
           Your squad is out there.
         </h2>
         <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-slate-300">
-          Create your identity, share your card, and connect with competitive players starting with
-          BGMI.
+          Build your player profile, share your card, and connect with competitive players starting
+          with BGMI.
         </p>
         <div className="mx-auto mt-8 max-w-sm">
-          <MarketingCTA href="/signup">Create your FRAGIX identity</MarketingCTA>
+          <MarketingCTA href="/signup">Join FRAGIX</MarketingCTA>
         </div>
         <p className="mt-4 text-sm text-slate-400">
           Or{" "}

@@ -48,7 +48,7 @@ export function PlayerShareCard({
         Share card
       </h2>
       <p className="mt-1 max-w-2xl text-sm leading-relaxed break-words text-slate-light">
-        Download a FRAGIX PNG from this public profile anytime — ownership review is not required
+        Download a FRAGIX PNG from this public profile anytime — verification is not required
         to share. The ownership-reviewed badge appears on the card only when a current approval is
         valid. The PNG is a fixed 1080×1080 export, separate from this page layout.
       </p>

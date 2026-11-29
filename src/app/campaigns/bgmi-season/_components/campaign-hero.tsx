@@ -20,8 +20,8 @@ export function CampaignHero() {
             Your game. Your identity. Your {siteConfig.name}.
           </h1>
           <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
-            Create your competitive player identity, share your player card and connect with the
-            esports community.
+            Build your player profile, share your card and connect with the competitive esports
+            community.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:max-w-md sm:flex-row">
             <MarketingCTA href="/signup" className="sm:flex-1">

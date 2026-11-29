@@ -25,9 +25,9 @@ export function ToolsShowcase() {
   return (
     <MarketingSection
       id="tools"
-      eyebrow="Workbench suite"
-      title="Client-side esports utilities"
-      lede="Private, browser-based calculators for players, coaches and grassroots organisers. No accounts required — everything runs in this browser session."
+      eyebrow="Competitive tools"
+      title="Browser tools for the arena"
+      lede="Private calculators for players, coaches and grassroots organisers. No accounts required — everything runs in this browser session."
       tone="arena"
     >
       <ul className="grid gap-px overflow-hidden border border-white/15 bg-white/15 lg:grid-cols-3">

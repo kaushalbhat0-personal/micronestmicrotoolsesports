@@ -86,7 +86,7 @@ export function IdentityHeader({
             id="studio-completeness-heading"
             className="text-[11px] font-medium tracking-[0.08em] text-slate-light uppercase"
           >
-            Profile completeness
+            Complete your profile
           </h2>
           <p className="mt-2 font-display text-2xl font-bold text-paper uppercase">
             {complete ? "Complete" : `${done} / ${TOTAL_CHECKS}`}
@@ -97,7 +97,7 @@ export function IdentityHeader({
             aria-valuemin={0}
             aria-valuemax={100}
             aria-valuenow={pct}
-            aria-label="Profile completeness"
+            aria-label="Profile completion"
           >
             <div
               className="h-full bg-accent-600 transition-[width] duration-300"

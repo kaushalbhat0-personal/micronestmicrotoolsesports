@@ -45,19 +45,19 @@ export default async function PlayersPage({
   return (
     <DirectoryPageShell>
       <DirectoryHero
-        eyebrow="Player registry"
-        title="Discover esports players."
-        lede="Browse the FRAGIX player registry across supported titles, starting with BGMI. Search by game, role, region or name — only ownership-reviewed, opted-in players appear here."
+        eyebrow="Player discovery"
+        title="Discover competitive players."
+        lede="Browse FRAGIX players across supported titles, starting with BGMI. Search by game, role, region or name — only players who opted in and completed verified player status appear here."
       >
         <p className="text-xs leading-relaxed text-slate-400">
-          Creating a profile and downloading a share PNG does not require ownership review. Registry
-          listings require approved BGMI ownership evidence, a complete profile, and discoverability
-          opt-in. No contact details are shown.{" "}
+          You can create a profile and share a PNG without verification. Player discovery requires a
+          complete profile, discoverability opt-in, and approved BGMI ownership. No contact details
+          are shown.{" "}
           <Link
             href="/about"
             className="font-semibold text-slate-200 underline underline-offset-4 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
-            How registry eligibility works
+            How player discovery works
           </Link>
         </p>
       </DirectoryHero>

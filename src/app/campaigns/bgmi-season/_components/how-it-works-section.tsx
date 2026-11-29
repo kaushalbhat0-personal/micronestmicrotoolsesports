@@ -8,13 +8,13 @@ const steps = [
   },
   {
     n: "02",
-    title: "Share your FRAGIX identity card",
+    title: "Share your FRAGIX player card",
     copy: "Download the PNG from your public profile and share the URL. Sharing stays available without verification.",
   },
   {
     n: "03",
-    title: "Get BGMI ownership reviewed",
-    copy: "Submit private evidence for manual review. Approval plus opt-in completeness unlocks registry discoverability — separate from registration and sharing.",
+    title: "Unlock verified player status",
+    copy: "Submit private evidence for manual review. Approval plus a complete, opted-in profile unlocks player discovery — separate from signup and sharing.",
   },
 ] as const;
 
@@ -24,7 +24,7 @@ export function HowItWorksSection() {
       id="how"
       eyebrow="How FRAGIX works"
       title="Three steps. Clear boundaries."
-      lede="Ownership review is not registration. It is not required to download your card."
+      lede="Verified player status is not registration. It is not required to download your card."
     >
       <ol className="grid gap-4 md:grid-cols-3">
         {steps.map((step) => (
