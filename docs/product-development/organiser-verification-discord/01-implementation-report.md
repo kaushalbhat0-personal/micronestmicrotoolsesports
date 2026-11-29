@@ -70,10 +70,10 @@ FRAGIX-first manual organiser verification:
 
 ## Remaining manual setup
 
-1. Set `NEXT_PUBLIC_DISCORD_VERIFICATION_URL` to the real verification channel invite/URL.
-2. Authorize and apply migration `20261130100001_organiser_verification_discord.sql` on Esports project only.
+1. Local / example env: `NEXT_PUBLIC_DISCORD_VERIFICATION_URL=https://discord.gg/tvmuFTTER6` (set). Hosted production/preview env vars still need the same value if not already configured.
+2. Migration `20261130100001_organiser_verification_discord.sql` applied on Esports project `knniommcyyhbyiwljisk`.
 3. Confirm Super Admin (`platform_admins`) can open `/workspace/moderation/organizers`.
-4. Commit / push / deploy only with explicit approval.
+4. Deploy only with explicit approval.
 
 ## Confirmation
 
