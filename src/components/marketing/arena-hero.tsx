@@ -9,7 +9,7 @@ import { MarketingCTA } from "./cta-button";
 export function ArenaHero() {
   return (
     <div className="bg-arena-950 w-full text-white">
-      <div className="mx-auto grid w-full max-w-6xl gap-10 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-[1fr_1.15fr] lg:items-center lg:gap-12 lg:py-16">
+      <div className="mx-auto grid w-full max-w-6xl gap-10 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-[1fr_1.15fr] lg:items-start lg:gap-12 lg:py-16">
         <div className="min-w-0">
           <p className="text-accent-300 flex items-center gap-2 text-xs font-bold tracking-[0.18em] uppercase">
             <span aria-hidden="true" className="bg-accent-600 inline-block h-3 w-1" />

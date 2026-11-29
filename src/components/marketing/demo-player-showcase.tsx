@@ -125,8 +125,8 @@ export function DemoPlayerShowcase() {
   }
 
   return (
-    <div className="min-w-0" aria-labelledby={labelId} onKeyDown={onKeyDown}>
-      <div className="mb-3 flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between sm:gap-3">
+    <div className="min-w-0 lg:justify-self-end" aria-labelledby={labelId} onKeyDown={onKeyDown}>
+      <div className="mb-3 flex flex-col gap-1">
         <div className="min-w-0">
           <p
             id={labelId}
@@ -141,7 +141,7 @@ export function DemoPlayerShowcase() {
       </div>
 
       <div
-        className="relative mx-auto w-full max-w-md touch-pan-y outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+        className="relative w-full max-w-md touch-pan-y outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white lg:ml-auto"
         tabIndex={0}
         onPointerDown={onPointerDown}
         onPointerUp={onPointerUp}
@@ -163,7 +163,7 @@ export function DemoPlayerShowcase() {
         </p>
       </div>
 
-      <div className="mx-auto mt-4 flex w-full max-w-md items-center justify-between gap-2">
+      <div className="mt-4 flex w-full max-w-md items-center justify-between gap-2 lg:ml-auto">
         <button
           type="button"
           className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center border border-white/25 px-3 text-sm font-bold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
@@ -215,7 +215,7 @@ export function DemoPlayerShowcase() {
         </button>
       </div>
 
-      <p className="mx-auto mt-3 max-w-md text-center text-xs leading-relaxed text-slate-400">
+      <p className="mt-3 max-w-md text-center text-xs leading-relaxed text-slate-400 lg:ml-auto">
         Fictional showcase profiles — not real FRAGIX members. Swipe or use arrows.
       </p>
     </div>
