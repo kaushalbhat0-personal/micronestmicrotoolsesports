@@ -2,7 +2,7 @@
 
 ## Release decision
 
-CONDITIONAL PASS pending git push + Vercel READY for the release SHA.
+**PASS**
 
 ## Preconditions
 
@@ -14,6 +14,37 @@ CONDITIONAL PASS pending git push + Vercel READY for the release SHA.
 | Implementation complete | PASS |
 | Mandatory tests pass | PASS |
 | Unexpected scope (backend/policy) | PASS — none |
+
+## Git
+
+| Item | Value |
+|---|---|
+| Commit | `e7eadf40c005a9a8fcc786afdefbb9120fafb9e5` |
+| Message | `align(brand): position FRAGIX as a competition-led esports destination` |
+| Push | `origin/main` (`8d17796..e7eadf4`) |
+| Force push | Not used |
+
+## Vercel
+
+| Item | Value |
+|---|---|
+| Deployment ID | `dpl_4bDPLoZsWPb9pxAWmwcyDqtRodpd` |
+| State | READY |
+| Target | production |
+| Source | Git integration (no manual deploy) |
+| Production URL | https://micronestmicrotoolsesports.vercel.app |
+| Commit SHA | `e7eadf40c005a9a8fcc786afdefbb9120fafb9e5` |
+
+## Production smoke
+
+| Check | Result |
+|---|---|
+| Homepage H1 + brand + tagline | PASS |
+| Join as a player / Host a tournament / Explore tournaments | PASS |
+| Fictional spotlight ARJUN → RAZOR | PASS |
+| No `DEMO_IGL` | PASS |
+| About page | PASS |
+| Player discovery heading | PASS |
 
 ## Product policies preserved
 
@@ -30,15 +61,9 @@ CONDITIONAL PASS pending git push + Vercel READY for the release SHA.
 - Campaign affiliation disclaimers
 - Share/PNG ungated; registry discovery ownership-gated
 
-## Commit plan
+## Remaining gaps
 
-Selective stage of P25.1 application, test, and documentation files only.
-
-Unrelated dirty/untracked paths (P14–P23 evidence, prior report edits) are left untouched.
-
-## Post-push checklist
-
-1. Confirm commit on `origin/main`
-2. Wait for Vercel Git integration deployment (no manual deploy)
-3. Smoke production homepage: brand hero, CTAs, fictional spotlight, no fabricated counts
-4. Record production SHA / READY status in this file after deploy
+- Authenticated settings/onboarding wording not browser-verified (no authorized session)
+- Discord / community destination still deferred until a real destination exists
+- Organisation and brand public discovery remain deferred
+- Unrelated dirty local docs/evidence from prior milestones intentionally left unstaged
