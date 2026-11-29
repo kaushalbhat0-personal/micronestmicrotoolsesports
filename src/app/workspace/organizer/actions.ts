@@ -12,11 +12,20 @@ import {
   OrganizerSelfCreateDisabledError,
   OrganizerWriteDisabledError,
 } from "@/features/organizers/domain/organizer";
+import {
+  OrganizerVerificationDisabledError,
+  OrganizerVerificationDuplicateError,
+  OrganizerVerificationForbiddenError,
+  OrganizerVerificationOperationError,
+  OrganizerVerificationValidationError,
+} from "@/features/organizers/domain/verification";
 import { createOrganizerOp } from "@/features/organizers/server/organizer-writer";
+import { requestOrganizerVerification } from "@/features/organizers/server/organizer-verification";
 import { recordProductEventSafe } from "@/features/product-analytics/server/record-event";
 import { createClient } from "@/lib/supabase/server";
 import {
   ORGANIZER_CREATE_SUCCESS_MESSAGE,
+  ORGANIZER_VERIFICATION_REQUEST_SUCCESS_MESSAGE,
   ORGANIZER_WORKSPACE_DISABLED_MESSAGE,
   type OrganizerWorkspaceActionState,
 } from "./_lib/boundary";
@@ -76,6 +85,50 @@ export async function createOrganizerAction(
       return { ok: false, message: error.message };
     }
     return { ok: false, message: "Could not create organiser. Please retry." };
+  }
+}
+
+export async function requestOrganizerVerificationAction(
+  _prev: OrganizerWorkspaceActionState,
+  formData: FormData,
+): Promise<OrganizerWorkspaceActionState> {
+  if (!(await requireSession())) {
+    return { ok: false, message: new UnauthenticatedError().message };
+  }
+  const organizerId = String(formData.get("organizer_id") ?? "").trim();
+  if (organizerId.length === 0) {
+    return { ok: false, message: "Missing organiser reference. Please retry." };
+  }
+
+  const client = await createClient();
+  try {
+    const result = await requestOrganizerVerification(client, organizerId);
+    revalidatePath("/workspace/organizer");
+    revalidatePath("/workspace/moderation/organizers");
+    return {
+      ok: true,
+      message: `${ORGANIZER_VERIFICATION_REQUEST_SUCCESS_MESSAGE} Reference: ${result.publicReference}`,
+    };
+  } catch (error) {
+    if (error instanceof OrganizerVerificationDisabledError) {
+      return { ok: false, message: error.message };
+    }
+    if (error instanceof OrganizerVerificationDuplicateError) {
+      return { ok: false, message: error.message };
+    }
+    if (error instanceof OrganizerVerificationForbiddenError) {
+      return { ok: false, message: error.message };
+    }
+    if (error instanceof OrganizerVerificationValidationError) {
+      return { ok: false, message: error.message };
+    }
+    if (error instanceof OrganizerVerificationOperationError) {
+      return { ok: false, message: error.message };
+    }
+    if (error instanceof UnauthenticatedError) {
+      return { ok: false, message: error.message };
+    }
+    return { ok: false, message: "Could not request verification. Please retry." };
   }
 }
 

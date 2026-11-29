@@ -9,6 +9,7 @@ const NAV_ITEMS = [
   { href: "/workspace/admin", label: "Overview" },
   { href: "/workspace/admin/growth", label: "Growth" },
   { href: "/workspace/moderation/bgmi-ownership", label: "Ownership reviews" },
+  { href: "/workspace/moderation/organizers", label: "Organiser verification" },
   { href: "/workspace/admin/activity", label: "Activity logs" },
   { href: "/workspace/admin/players", label: "Players" },
   { href: "/workspace/admin/teams", label: "Teams" },

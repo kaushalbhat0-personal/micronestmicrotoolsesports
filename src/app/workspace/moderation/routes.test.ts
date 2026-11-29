@@ -29,8 +29,15 @@ function listRouteSources(): { path: string; content: string }[] {
 }
 
 const routeSources = listRouteSources();
-const p10ShellSources = routeSources.filter((s) => !s.path.includes(`${join("moderation", "bgmi-ownership")}`));
+const p10ShellSources = routeSources.filter(
+  (s) =>
+    !s.path.includes(`${join("moderation", "bgmi-ownership")}`) &&
+    !s.path.includes(`${join("moderation", "organizers")}`),
+);
 const m2b4Sources = routeSources.filter((s) => s.path.includes(`${join("moderation", "bgmi-ownership")}`));
+const organiserVerificationSources = routeSources.filter((s) =>
+  s.path.includes(`${join("moderation", "organizers")}`),
+);
 
 const writerPath = join(
   here,
@@ -108,6 +115,23 @@ describe("P10 moderation workspace route audit — session-gated shell, gate-clo
       expect(content, `${path}: robots`).toContain("robots");
       expect(content, `${path}: noindex`).toContain("index: false");
     }
+  });
+});
+
+describe("Organiser verification Control Center surface", () => {
+  it("exists as an isolated super-admin review route", () => {
+    expect(organiserVerificationSources.length).toBeGreaterThan(0);
+    expect(organiserVerificationSources.some((s) => s.path.endsWith("actions.ts"))).toBe(true);
+    expect(organiserVerificationSources.some((s) => s.path.endsWith("page.tsx"))).toBe(true);
+  });
+
+  it("gates decisions through requireSuperAdmin and decideOrganizerVerification", () => {
+    const page = organiserVerificationSources.find((s) => s.path.endsWith("page.tsx"))?.content ?? "";
+    const actions =
+      organiserVerificationSources.find((s) => s.path.endsWith("actions.ts"))?.content ?? "";
+    expect(page).toContain("requireSuperAdmin");
+    expect(actions).toContain("decideOrganizerVerification");
+    expect(actions).not.toContain("SERVICE_ROLE");
   });
 });
 

@@ -107,9 +107,14 @@ describe("P9/P27.1 organizer workspace route audit — session-bound, narrow cre
   it("exposes no verification self-approval or ownership assignment surface", () => {
     for (const { path, content } of routeSources) {
       expect(content, `${path}: trust control`).not.toContain('name="trust');
-      expect(content, `${path}: verification approve`).not.toMatch(/approv.*verif|verif.*approv/i);
+      // Requesting verification is allowed; organiser self-approval controls are not.
+      expect(content, `${path}: approve button`).not.toMatch(/name=["']decision["']\s+value=["']approve["']/i);
+      expect(content, `${path}: trust_state field`).not.toContain('name="trust_state"');
       expect(content, `${path}: direct mutation`).not.toMatch(/\.(insert|update|delete|upsert)\(/);
     }
+    const actionsContent = readFileSync(join(here, "actions.ts"), "utf8");
+    expect(actionsContent).toContain("requestOrganizerVerification");
+    expect(actionsContent).not.toContain("decideOrganizerVerification");
   });
 
   it("does not fabricate tournament metrics on the overview", () => {

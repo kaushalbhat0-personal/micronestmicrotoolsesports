@@ -15,3 +15,6 @@ export const ORGANIZER_WORKSPACE_DISABLED_MESSAGE =
 
 export const ORGANIZER_CREATE_SUCCESS_MESSAGE =
   "Organiser created. You are the owner of this workspace.";
+
+export const ORGANIZER_VERIFICATION_REQUEST_SUCCESS_MESSAGE =
+  "Verification requested. Copy your reference and submit evidence in the configured Discord channel. Approval is manual and not guaranteed.";

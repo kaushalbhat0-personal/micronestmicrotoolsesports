@@ -139,7 +139,10 @@ export function canEditTournaments(role: OrganizerRole): boolean {
   return role === "owner" || role === "admin" || role === "editor";
 }
 
-/** No organizer role may touch verification. Verification is moderator-only AND disabled. */
+/**
+ * Approve/reject/revoke remain Super Admin only (never organiser self-approval).
+ * Requesting verification uses `canRequestVerification` in domain/verification.ts.
+ */
 export function canTouchVerification(role: OrganizerRole | "moderator"): boolean {
   void role;
   return false;

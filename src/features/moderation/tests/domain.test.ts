@@ -86,9 +86,9 @@ describe("moderation decisions", () => {
 });
 
 describe("verification workflow", () => {
-  it("keeps every transition disabled while policy is unapproved", () => {
+  it("enables submit and decide transitions when ORGANIZER_VERIFICATION_ENABLED", () => {
     for (const transition of VERIFICATION_TRANSITIONS) {
-      expect(transition.disabledReason).not.toBeNull();
+      expect(transition.disabledReason).toBeNull();
     }
   });
 
@@ -96,14 +96,16 @@ describe("verification workflow", () => {
     expect(findVerificationTransition("not_submitted", "submitted")?.allowedBy).toBe("submitter");
     expect(findVerificationTransition("under_review", "confirmed")?.allowedBy).toBe("moderator");
     expect(findVerificationTransition("confirmed", "expired")?.allowedBy).toBe("moderator");
-    // No direct path to confirmed: review is mandatory.
-    expect(findVerificationTransition("submitted", "confirmed")).toBeNull();
+    expect(findVerificationTransition("confirmed", "revoked")?.allowedBy).toBe("moderator");
+    // Super Admin may approve from submitted or under_review; never from not_submitted.
+    expect(findVerificationTransition("submitted", "confirmed")?.allowedBy).toBe("moderator");
     expect(findVerificationTransition("not_submitted", "confirmed")).toBeNull();
   });
 
   it("supports re-verification without rewriting history", () => {
     expect(findVerificationTransition("rejected", "submitted")).not.toBeNull();
     expect(findVerificationTransition("expired", "submitted")).not.toBeNull();
+    expect(findVerificationTransition("revoked", "submitted")).not.toBeNull();
   });
 
   it("declares evidence categories without implying domain ownership counts", () => {

@@ -11,6 +11,7 @@ export const ORGANIZER_TRUST_STATES = [
   "confirmed",
   "rejected",
   "expired",
+  "revoked",
 ] as const;
 
 export type OrganizerTrustState = (typeof ORGANIZER_TRUST_STATES)[number];
@@ -40,6 +41,8 @@ export function organizerTrustLabel(value: OrganizerTrustState): string {
       return "Not confirmed";
     case "expired":
       return "Confirmation expired";
+    case "revoked":
+      return "Verification revoked";
   }
 }
 
@@ -58,5 +61,7 @@ export function organizerTrustNote(value: OrganizerTrustState): string {
       return "This information was reviewed and is not confirmed.";
     case "expired":
       return "A prior confirmation has expired and is no longer valid.";
+    case "revoked":
+      return "A prior confirmation was revoked and is no longer valid.";
   }
 }

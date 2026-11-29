@@ -1,22 +1,23 @@
-// P10 organizer verification workflow — states, evidence categories, role
-// boundaries, retention, rejection/re-verification/expiry, reviewer audit.
-// Every transition is DISABLED: verification requires the separately approved
-// evidence-handling and retention policy (P10-05), and no evidence upload
-// system exists until storage, access, and retention policy is approved.
+// P10 organiser verification workflow — states, evidence categories, role
+// boundaries. Submission + Super Admin decide are enabled via the narrow
+// ORGANIZER_VERIFICATION_ENABLED flag (organisers feature). Tournament
+// moderation writes remain separately gated.
 
-import { ORGANIZER_TRUST_STATES, type OrganizerTrustState } from "@/features/organizers/domain/trust";
+import {
+  ORGANIZER_TRUST_STATES,
+  type OrganizerTrustState,
+} from "@/features/organizers/domain/trust";
+import {
+  ORGANIZER_VERIFICATION_ENABLED,
+  canRequestVerification,
+} from "@/features/organizers/domain/verification";
+import type { OrganizerRole } from "@/features/organizers/domain/permissions";
 
-/** Verification states reuse the frozen 6-state trust vocabulary. */
+/** Verification states reuse the frozen trust vocabulary (includes revoked). */
 export const VERIFICATION_STATES: ReadonlyArray<OrganizerTrustState> = ORGANIZER_TRUST_STATES;
 
 export type VerificationState = OrganizerTrustState;
 
-/**
- * Evidence categories a reviewer may record. Declared for policy review —
- * no upload surface, no storage path, and no acceptance of evidence exists
- * in P10. Domain-ownership signals alone (e.g. website reachability) are
- * explicitly NOT verification and are never presented as such.
- */
 export const VERIFICATION_EVIDENCE_CATEGORIES = [
   "business_registration",
   "event_history",
@@ -29,7 +30,7 @@ export type VerificationEvidenceCategory =
   (typeof VERIFICATION_EVIDENCE_CATEGORIES)[number];
 
 export function isVerificationEvidenceCategory(
-  value: unknown
+  value: unknown,
 ): value is VerificationEvidenceCategory {
   return (
     typeof value === "string" &&
@@ -42,12 +43,6 @@ export const VERIFICATION_SUBMITTER_ROLES = ["owner", "admin"] as const;
 
 export type VerificationSubmitterRole = (typeof VERIFICATION_SUBMITTER_ROLES)[number];
 
-/**
- * Verification transitions. `from` → `to` with the single role permitted to
- * perform it (`moderator` = platform admin via `is_super_admin()`).
- * `disabledReason` is non-null for every row while P10-04/P10-05 are
- * unapproved: the table validates intent but never executes.
- */
 export interface VerificationTransition {
   readonly from: VerificationState;
   readonly to: VerificationState;
@@ -55,36 +50,102 @@ export interface VerificationTransition {
   readonly disabledReason: string | null;
 }
 
-const MODERATION_DISABLED =
-  "Verification authority is unresolved: evidence handling, retention, and approver roles await owner decisions.";
 const SUBMIT_DISABLED =
-  "Verification submission is disabled: no evidence intake exists until storage, access, and retention policy is approved.";
+  "Verification submission is disabled: ORGANIZER_VERIFICATION_ENABLED is false.";
+const MODERATION_DISABLED =
+  "Verification decisions are disabled: ORGANIZER_VERIFICATION_ENABLED is false.";
+
+function submitReason(): string | null {
+  return ORGANIZER_VERIFICATION_ENABLED ? null : SUBMIT_DISABLED;
+}
+
+function decideReason(): string | null {
+  return ORGANIZER_VERIFICATION_ENABLED ? null : MODERATION_DISABLED;
+}
 
 export const VERIFICATION_TRANSITIONS: ReadonlyArray<VerificationTransition> = [
-  { from: "not_submitted", to: "submitted", allowedBy: "submitter", disabledReason: SUBMIT_DISABLED },
-  { from: "submitted", to: "under_review", allowedBy: "moderator", disabledReason: MODERATION_DISABLED },
-  { from: "under_review", to: "confirmed", allowedBy: "moderator", disabledReason: MODERATION_DISABLED },
-  { from: "under_review", to: "rejected", allowedBy: "moderator", disabledReason: MODERATION_DISABLED },
-  // Re-verification: a rejected or expired organizer may be submitted again
-  // by the owner/admin; history is preserved, never rewritten.
-  { from: "rejected", to: "submitted", allowedBy: "submitter", disabledReason: SUBMIT_DISABLED },
-  { from: "expired", to: "submitted", allowedBy: "submitter", disabledReason: SUBMIT_DISABLED },
-  // Expiry is a moderator/system action with an approved retention rule.
-  { from: "confirmed", to: "expired", allowedBy: "moderator", disabledReason: MODERATION_DISABLED },
+  {
+    from: "not_submitted",
+    to: "submitted",
+    allowedBy: "submitter",
+    disabledReason: submitReason(),
+  },
+  {
+    from: "submitted",
+    to: "under_review",
+    allowedBy: "moderator",
+    disabledReason: decideReason(),
+  },
+  {
+    from: "under_review",
+    to: "confirmed",
+    allowedBy: "moderator",
+    disabledReason: decideReason(),
+  },
+  {
+    from: "under_review",
+    to: "rejected",
+    allowedBy: "moderator",
+    disabledReason: decideReason(),
+  },
+  {
+    from: "submitted",
+    to: "confirmed",
+    allowedBy: "moderator",
+    disabledReason: decideReason(),
+  },
+  {
+    from: "submitted",
+    to: "rejected",
+    allowedBy: "moderator",
+    disabledReason: decideReason(),
+  },
+  {
+    from: "rejected",
+    to: "submitted",
+    allowedBy: "submitter",
+    disabledReason: submitReason(),
+  },
+  {
+    from: "expired",
+    to: "submitted",
+    allowedBy: "submitter",
+    disabledReason: submitReason(),
+  },
+  {
+    from: "revoked",
+    to: "submitted",
+    allowedBy: "submitter",
+    disabledReason: submitReason(),
+  },
+  {
+    from: "confirmed",
+    to: "expired",
+    allowedBy: "moderator",
+    disabledReason: decideReason(),
+  },
+  {
+    from: "confirmed",
+    to: "revoked",
+    allowedBy: "moderator",
+    disabledReason: decideReason(),
+  },
 ];
 
 export function findVerificationTransition(
   from: VerificationState,
-  to: VerificationState
+  to: VerificationState,
 ): VerificationTransition | null {
   return VERIFICATION_TRANSITIONS.find((t) => t.from === from && t.to === to) ?? null;
 }
 
+export function canSubmitVerification(role: OrganizerRole): boolean {
+  return canRequestVerification(role);
+}
+
 /**
- * Reviewer audit entry shape (proposed queue-table projection, not a live
- * table). Append-only: rows are never updated or deleted. Organizers can see
- * the outcome and reason for their own organizer; reviewer identity is never
- * exposed to organizers.
+ * Reviewer audit entry shape. Append-only. Organizers can see outcome/reason
+ * for their own organiser; reviewer identity is never exposed to organizers.
  */
 export interface VerificationAuditEntry {
   readonly organizerId: string;

@@ -8,9 +8,15 @@ import {
   type ManagedOrganizer,
 } from "@/features/organizers/server/organizer-workspace";
 import { resolveOrganizerContext } from "@/features/organizers/server/organizer-context";
+import {
+  getOrganizerVerificationStatus,
+} from "@/features/organizers/server/organizer-verification";
+import type { OrganizerVerificationStatusView } from "@/features/organizers/domain/verification";
+import { ORGANIZER_VERIFICATION_ENABLED } from "@/features/organizers/domain/verification";
 import { createClient } from "@/lib/supabase/server";
 import { PageViewTracker } from "@/features/product-analytics/components/page-view-tracker";
 import { OrganiserWorkspaceNav } from "./_components/workspace-nav";
+import { OrganiserVerificationSection } from "./_components/verification-section";
 import {
   WorkspaceEmptyOrganizers,
   WorkspaceSignInPrompt,
@@ -49,7 +55,13 @@ function pickActiveOrganizer(
   return null;
 }
 
-function OrganiserOverview({ organizer }: { organizer: ManagedOrganizer }) {
+function OrganiserOverview({
+  organizer,
+  verification,
+}: {
+  organizer: ManagedOrganizer;
+  verification: OrganizerVerificationStatusView | null;
+}) {
   return (
     <section
       aria-labelledby="organiser-overview-heading"
@@ -92,6 +104,10 @@ function OrganiserOverview({ organizer }: { organizer: ManagedOrganizer }) {
           </p>
         </div>
       </div>
+
+      {ORGANIZER_VERIFICATION_ENABLED ? (
+        <OrganiserVerificationSection organizerId={organizer.id} status={verification} />
+      ) : null}
     </section>
   );
 }
@@ -155,6 +171,19 @@ async function WorkspaceBody({
     return <WorkspaceEmptyOrganizers />;
   }
 
+  async function loadVerification(
+    organizerId: string,
+  ): Promise<OrganizerVerificationStatusView | null> {
+    if (!ORGANIZER_VERIFICATION_ENABLED) {
+      return null;
+    }
+    try {
+      return await getOrganizerVerificationStatus(client, organizerId);
+    } catch {
+      return null;
+    }
+  }
+
   // URL organizer id is never trusted alone: must resolve via membership.
   if (requestedOrganizerId && isUuid(requestedOrganizerId)) {
     try {
@@ -163,13 +192,23 @@ async function WorkspaceBody({
         // Not a member (or missing): fall back to selector / single without leaking existence.
         const active = pickActiveOrganizer(organizers, undefined);
         if (active) {
-          return <OrganiserOverview organizer={active} />;
+          return (
+            <OrganiserOverview
+              organizer={active}
+              verification={await loadVerification(active.id)}
+            />
+          );
         }
         return <OrganiserSelector organizers={organizers} />;
       }
       const matched = organizers.find((o) => o.id === ctx.organizerId);
       if (matched) {
-        return <OrganiserOverview organizer={matched} />;
+        return (
+          <OrganiserOverview
+            organizer={matched}
+            verification={await loadVerification(matched.id)}
+          />
+        );
       }
     } catch {
       return <WorkspaceUnavailable />;
@@ -178,7 +217,12 @@ async function WorkspaceBody({
 
   const active = pickActiveOrganizer(organizers, requestedOrganizerId);
   if (active) {
-    return <OrganiserOverview organizer={active} />;
+    return (
+      <OrganiserOverview
+        organizer={active}
+        verification={await loadVerification(active.id)}
+      />
+    );
   }
   return <OrganiserSelector organizers={organizers} />;
 }
