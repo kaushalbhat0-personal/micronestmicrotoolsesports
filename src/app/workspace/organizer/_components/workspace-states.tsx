@@ -8,7 +8,7 @@ export function WorkspaceSignInPrompt() {
         Sign in required
       </h2>
       <p className="mt-2 text-sm text-slate-600">
-        Sign in to manage your organiser profiles and tournament drafts.
+        Sign in to manage your organiser profiles and workspace.
       </p>
       <Link
         href={"/login?next=/workspace/organizer" as Route}
@@ -40,25 +40,21 @@ export function WorkspaceEmptyOrganizers() {
         No organiser profiles yet
       </h2>
       <p className="mt-2 text-sm text-slate-600">
-        Organiser publishing is disabled in this phase while ownership, verification and moderation
-        boundaries await decisions. New organiser profiles cannot be saved yet.
-      </p>
-      <p className="mt-3 text-sm text-slate-600">
-        You can still browse public tournament listings and prepare your competitive player
-        identity.
+        Create an organiser to open your FRAGIX workspace. You become the owner automatically.
+        Tournament publication stays under moderator review later.
       </p>
       <div className="mt-4 flex flex-col items-center justify-center gap-3 sm:flex-row">
         <Link
-          href="/tournaments"
+          href={"/onboarding/organiser" as Route}
           className="inline-flex min-h-[44px] items-center bg-slate-900 px-4 text-sm font-medium text-white"
         >
-          Browse tournaments
+          Create organiser
         </Link>
         <Link
-          href="/organizers"
+          href="/tournaments"
           className="inline-flex min-h-[44px] items-center border border-slate-300 px-4 text-sm font-medium text-slate-900"
         >
-          View organiser directory
+          Browse tournaments
         </Link>
       </div>
     </div>

@@ -1,0 +1,25 @@
+{
+  "runAt": "2026-11-29T17:50:00.000Z",
+  "base": "https://micronestmicrotoolsesports.vercel.app",
+  "authMode": "anonymous-only",
+  "authenticatedSmoke": "BLOCKED",
+  "blockers": [
+    "No existing authorized non-super-admin test identity / Playwright storageState available",
+    "P27.1 UI not yet deployed to production (local-only); create form cannot appear on live /onboarding/organiser until app deploy"
+  ],
+  "results": {
+    "onboardingAnonSignInVisible": true,
+    "createFormPresentOnProd": false,
+    "publicOrganizersStatus": 200,
+    "publicTournamentsStatus": 200,
+    "workspaceOrganizerAnonStatus": 200,
+    "responsiveOverflow": {
+      "1440": false,
+      "1024": false,
+      "768": false,
+      "390": false,
+      "375": false,
+      "320": false
+    }
+  }
+}

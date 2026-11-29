@@ -1,23 +1,30 @@
-// Organizer workspace server actions (P9) — VALIDATION + GATE ONLY.
-// Thin orchestration: parse the untrusted form record with the pure
-// _lib/forms parsers, confirm a verified session exists, then return the
-// disabled-boundary state. The gated writer operations are NEVER called
-// while ORGANIZER_WRITES_ENABLED is false — persistence awaits migration
-// acceptance + moderation-boundary approval, and no fake success is
-// returned: every path that would write resolves to { ok: false } with the
-// boundary message.
+// Organizer workspace server actions (P9 + P27.1).
+// Self-service create is enabled via create_own_organizer RPC.
+// Tournament draft/update actions remain disabled (ORGANIZER_WRITES_ENABLED).
 
 "use server";
 
+import { revalidatePath } from "next/cache";
 import { UnauthenticatedError } from "@/features/player-profile/domain/app-user";
+import {
+  OrganizerDirectoryValidationError,
+  OrganizerOperationError,
+  OrganizerSelfCreateDisabledError,
+  OrganizerWriteDisabledError,
+} from "@/features/organizers/domain/organizer";
+import { createOrganizerOp } from "@/features/organizers/server/organizer-writer";
+import { recordProductEventSafe } from "@/features/product-analytics/server/record-event";
 import { createClient } from "@/lib/supabase/server";
+import {
+  ORGANIZER_CREATE_SUCCESS_MESSAGE,
+  ORGANIZER_WORKSPACE_DISABLED_MESSAGE,
+  type OrganizerWorkspaceActionState,
+} from "./_lib/boundary";
 import {
   parseCreateOrganizerForm,
   parseCreateTournamentForm,
   parseUpdateTournamentForm,
 } from "./_lib/forms";
-import { ORGANIZER_WORKSPACE_DISABLED_MESSAGE } from "./_lib/boundary";
-import type { OrganizerWorkspaceActionState } from "./_lib/boundary";
 
 async function requireSession(): Promise<boolean> {
   const client = await createClient();
@@ -39,11 +46,37 @@ export async function createOrganizerAction(
     record[key] = value;
   }
   const parsed = parseCreateOrganizerForm(record);
-  if (!parsed.ok) {
+  if (!parsed.ok || parsed.value === undefined) {
     return { ok: false, message: parsed.message ?? "Check the highlighted fields and try again." };
   }
-  // Validated — but persistence is gated. No writer call, no fake success.
-  return { ok: false, message: ORGANIZER_WORKSPACE_DISABLED_MESSAGE };
+
+  const client = await createClient();
+  try {
+    const created = await createOrganizerOp(client, parsed.value);
+    revalidatePath("/workspace/organizer");
+    revalidatePath("/onboarding/organiser");
+    revalidatePath(`/organizers/${created.slug}`);
+    await recordProductEventSafe({ eventName: "organiser_creation_completed" });
+    return {
+      ok: true,
+      message: ORGANIZER_CREATE_SUCCESS_MESSAGE,
+      nextHref: `/workspace/organizer?organizer=${created.id}`,
+    };
+  } catch (error) {
+    if (error instanceof OrganizerSelfCreateDisabledError) {
+      return { ok: false, message: error.message };
+    }
+    if (error instanceof OrganizerDirectoryValidationError) {
+      return {
+        ok: false,
+        message: "That organiser slug may already be taken, or a field needs fixing. Please retry.",
+      };
+    }
+    if (error instanceof OrganizerOperationError) {
+      return { ok: false, message: error.message };
+    }
+    return { ok: false, message: "Could not create organiser. Please retry." };
+  }
 }
 
 export async function createTournamentDraftAction(
@@ -61,6 +94,7 @@ export async function createTournamentDraftAction(
   if (!parsed.ok) {
     return { ok: false, message: parsed.message ?? "Check the highlighted fields and try again." };
   }
+  void parsed;
   return { ok: false, message: ORGANIZER_WORKSPACE_DISABLED_MESSAGE };
 }
 
@@ -83,5 +117,8 @@ export async function updateTournamentDraftAction(
   if (!parsed.ok) {
     return { ok: false, message: parsed.message ?? "Check the highlighted fields and try again." };
   }
+  void parsed;
+  // Preserve WriteDisabled semantics for tournament path.
+  void OrganizerWriteDisabledError;
   return { ok: false, message: ORGANIZER_WORKSPACE_DISABLED_MESSAGE };
 }

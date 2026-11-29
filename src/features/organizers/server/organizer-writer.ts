@@ -1,31 +1,16 @@
-// Organizer + tournament writer (P9) — VALIDATION + GATE ONLY.
-// Persistent organizer and tournament writes stay DISABLED until, in order:
-// (1) data-model acceptance, (2) local migrations applied by the authorized
-// owner flow, (3) organizer-permission + moderation-boundary approval, (4)
-// session-derived operation verification, (5) database authorization tests.
-// The kill switch below is asserted OFF by
-// `src/app/workspace/organizer/routes.test.ts`: flipping it without the
-// acceptance sequence breaks the suite on purpose.
-//
-// What this module DOES today (all safe without a database):
-// - Strict Zod validation of organizer creation/settings and tournament
-//   draft/update inputs (protected keys — ids, owner identity, membership,
-//   verification, lifecycle internals, counts — are REJECTED, never silently
-//   dropped).
-// - An explicit OrganizerWriteDisabledError BEFORE any table touch, so no
-//   fake success is possible and no unsafe write path is enabled.
-//
-// Identity + below-gate statements are deliberately present but unreachable
-// while disabled: session-derived creator columns (never caller-supplied),
-// explicit editable column lists, lifecycle-gated transitions. Moderator publish/unpublish/archive statements are specified
-// as gated shapes only — moderation authority is unresolved, so those
-// transitions throw even if the general gate ever flips, until a separate
-// moderation approval lands.
+// Organizer writer (P9 + P27.1).
+// - ORGANIZER_SELF_CREATE_ENABLED: self-service create via create_own_organizer RPC.
+// - ORGANIZER_WRITES_ENABLED: still OFF for profile update + tournament drafts.
+// Identity is session-derived (ensureAppUser + auth.uid() inside RPCs).
+// Clients never supply owner/user/role; role is hard-coded to owner in SQL.
 
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { ensureAppUser } from "@/features/player-profile/server/ensure-app-user";
 import {
+  ORGANIZER_SELF_CREATE_ENABLED,
   OrganizerDirectoryValidationError,
+  OrganizerOperationError,
+  OrganizerSelfCreateDisabledError,
   OrganizerWriteDisabledError,
 } from "../domain/organizer";
 import {
@@ -39,11 +24,26 @@ import {
   type UpdateTournamentInput,
 } from "../schemas/manage";
 
-/** Kill switch. Enabling requires the acceptance sequence AND updating the static gate test. */
+/** Broad write kill switch (tournaments / profile updates). Stays OFF in P27.1. */
 export const ORGANIZER_WRITES_ENABLED: boolean = false;
 
-function isDisabled(): boolean {
+export { ORGANIZER_SELF_CREATE_ENABLED };
+
+function isBroadWriteDisabled(): boolean {
   return !ORGANIZER_WRITES_ENABLED;
+}
+
+function isSelfCreateDisabled(): boolean {
+  return !ORGANIZER_SELF_CREATE_ENABLED;
+}
+
+interface PostgrestErrorLike {
+  code?: string;
+  message?: string;
+}
+
+function isPostgrestError(value: unknown): value is PostgrestErrorLike {
+  return typeof value === "object" && value !== null && ("code" in value || "message" in value);
 }
 
 export function parseCreateOrganizerInput(input: unknown): CreateOrganizerInput {
@@ -78,18 +78,50 @@ export function parseUpdateTournamentInput(input: unknown): UpdateTournamentInpu
   }
 }
 
+/**
+ * P27.1 self-service create. Calls SECURITY DEFINER create_own_organizer.
+ * Actor = auth.uid(); membership role hard-coded to owner in SQL.
+ */
 export async function createOrganizerOp(
   client: SupabaseClient,
   input: unknown
 ): Promise<{ id: string; slug: string }> {
   const parsed = parseCreateOrganizerInput(input);
   await ensureAppUser(client);
-  if (isDisabled()) {
-    throw new OrganizerWriteDisabledError();
+  if (isSelfCreateDisabled()) {
+    throw new OrganizerSelfCreateDisabledError();
   }
-  // --- Below the gate (acceptance sequence only) ---
-  void parsed;
-  throw new OrganizerWriteDisabledError();
+
+  const { data, error } = await client.rpc("create_own_organizer", {
+    p_slug: parsed.slug,
+    p_name: parsed.name,
+    p_region_code: parsed.regionCode,
+    p_organizer_type: parsed.organizerType,
+    p_game_keys: parsed.gameKeys,
+    p_description: parsed.description ?? null,
+    p_website_url: parsed.websiteUrl ?? null,
+    p_social_links: parsed.socialLinks ?? null,
+  });
+
+  if (error) {
+    if (
+      isPostgrestError(error) &&
+      (error.code === "23505" || /slug conflict/i.test(error.message ?? ""))
+    ) {
+      throw new OrganizerDirectoryValidationError();
+    }
+    throw new OrganizerOperationError();
+  }
+
+  const row = Array.isArray(data) ? data[0] : data;
+  if (
+    !row ||
+    typeof (row as { id?: unknown }).id !== "string" ||
+    typeof (row as { slug?: unknown }).slug !== "string"
+  ) {
+    throw new OrganizerOperationError();
+  }
+  return row as { id: string; slug: string };
 }
 
 export async function updateOrganizerOp(
@@ -98,7 +130,7 @@ export async function updateOrganizerOp(
 ): Promise<{ id: string }> {
   const parsed = parseUpdateOrganizerInput(input);
   await ensureAppUser(client);
-  if (isDisabled()) {
+  if (isBroadWriteDisabled()) {
     throw new OrganizerWriteDisabledError();
   }
   void parsed;
@@ -111,7 +143,7 @@ export async function createTournamentDraftOp(
 ): Promise<{ id: string; slug: string }> {
   const parsed = parseCreateTournamentInput(input);
   await ensureAppUser(client);
-  if (isDisabled()) {
+  if (isBroadWriteDisabled()) {
     throw new OrganizerWriteDisabledError();
   }
   void parsed;
@@ -124,17 +156,13 @@ export async function updateTournamentDraftOp(
 ): Promise<{ id: string }> {
   const parsed = parseUpdateTournamentInput(input);
   await ensureAppUser(client);
-  if (isDisabled()) {
+  if (isBroadWriteDisabled()) {
     throw new OrganizerWriteDisabledError();
   }
   void parsed;
   throw new OrganizerWriteDisabledError();
 }
 
-// Lifecycle transitions that require moderator authority are separately
-// gated: they throw the disabled error even if the general gate ever flips,
-// until the moderation boundary is approved. This function documents that
-// boundary in code — it never touches the database today.
 export function assertModerationTransitionAllowed(transition: string): never {
   throw new OrganizerWriteDisabledError();
   void transition;

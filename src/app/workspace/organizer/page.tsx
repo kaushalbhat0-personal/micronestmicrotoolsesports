@@ -1,10 +1,16 @@
 import type { Metadata } from "next";
+import type { Route } from "next";
 import { Suspense } from "react";
 import Link from "next/link";
 import { UnauthenticatedError } from "@/features/player-profile/domain/app-user";
-import { listManagedOrganizers } from "@/features/organizers/server/organizer-workspace";
+import {
+  listManagedOrganizers,
+  type ManagedOrganizer,
+} from "@/features/organizers/server/organizer-workspace";
+import { resolveOrganizerContext } from "@/features/organizers/server/organizer-context";
 import { createClient } from "@/lib/supabase/server";
 import { PageViewTracker } from "@/features/product-analytics/components/page-view-tracker";
+import { OrganiserWorkspaceNav } from "./_components/workspace-nav";
 import {
   WorkspaceEmptyOrganizers,
   WorkspaceSignInPrompt,
@@ -15,35 +21,86 @@ import {
 export const metadata: Metadata = {
   title: "Organizer workspace",
   description: "Manage your tournament organizer profiles and drafts.",
-  // Private authenticated surface: never indexed, never followed.
   robots: { index: false, follow: false },
 };
 
 export const dynamic = "force-dynamic";
 
-// Organizer workspace index (P9). Thin orchestration: session client,
-// managed organizers through the session-bound reader, honest states.
-// Unauthenticated → sign-in prompt; any other failure (including pre-migration
-// missing tables) → generic unavailable. No fake rows, no fake success.
-async function WorkspaceList() {
-  const client = await createClient();
-  let organizers: Awaited<ReturnType<typeof listManagedOrganizers>>;
-  try {
-    organizers = await listManagedOrganizers(client);
-  } catch (error) {
-    if (error instanceof UnauthenticatedError) {
-      return <WorkspaceSignInPrompt />;
-    }
-    return <WorkspaceUnavailable />;
-  }
+function isUuid(value: string): boolean {
+  return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value);
+}
+
+function pickActiveOrganizer(
+  organizers: ManagedOrganizer[],
+  requestedId: string | undefined
+): ManagedOrganizer | null {
   if (organizers.length === 0) {
-    return <WorkspaceEmptyOrganizers />;
+    return null;
   }
+  if (requestedId && isUuid(requestedId)) {
+    const match = organizers.find((o) => o.id === requestedId);
+    if (match) {
+      return match;
+    }
+  }
+  if (organizers.length === 1) {
+    return organizers[0] ?? null;
+  }
+  return null;
+}
+
+function OrganiserOverview({ organizer }: { organizer: ManagedOrganizer }) {
+  return (
+    <section
+      aria-labelledby="organiser-overview-heading"
+      className="mt-6 rounded-lg border border-slate-200 bg-white p-4 sm:p-6"
+    >
+      <OrganiserWorkspaceNav organizerId={organizer.id} />
+      <div className="mt-6">
+        <p className="text-xs font-bold tracking-[0.18em] text-accent-600 uppercase">Overview</p>
+        <h2 id="organiser-overview-heading" className="font-display mt-2 text-xl font-extrabold tracking-tight uppercase">
+          {organizer.name}
+        </h2>
+        <p className="mt-2 text-sm text-slate-600">
+          @{organizer.slug} · Role: <span className="font-medium text-slate-900">{organizer.role}</span>{" "}
+          · Trust: {organizer.trustState}
+        </p>
+      </div>
+
+      <div className="mt-6 grid gap-4 sm:grid-cols-2">
+        <div className="rounded-md border border-slate-200 bg-slate-50 p-4">
+          <h3 className="text-sm font-semibold text-slate-900">Next steps</h3>
+          <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-slate-600">
+            <li>Keep your public organiser identity accurate.</li>
+            <li>Tournament creation and native registration arrive in later milestones.</li>
+            <li>
+              Share your public profile when ready:{" "}
+              <Link
+                href={`/organizers/${organizer.slug}` as Route}
+                className="font-semibold text-accent-600 underline-offset-4 hover:underline"
+              >
+                /organizers/{organizer.slug}
+              </Link>
+            </li>
+          </ul>
+        </div>
+        <div className="rounded-md border border-amber-200 bg-amber-50 p-4">
+          <h3 className="text-sm font-semibold text-amber-950">Tournaments</h3>
+          <p className="mt-2 text-sm text-amber-900">
+            Tournament management is not available in this milestone. Drafting and publication stay
+            gated until their reviews land. Moderated publication remains the approved policy.
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function OrganiserSelector({ organizers }: { organizers: ManagedOrganizer[] }) {
   return (
     <div className="mt-6">
       <p role="status" className="text-sm text-slate-600">
-        {organizers.length} {organizers.length === 1 ? "organizer profile" : "organizer profiles"}{" "}
-        under your management.
+        Select an organiser workspace. You manage {organizers.length} profiles.
       </p>
       <ul className="mt-4 grid gap-4">
         {organizers.map((organizer) => (
@@ -56,20 +113,84 @@ async function WorkspaceList() {
                 </p>
               </div>
               <Link
-                href={`/workspace/organizer/tournaments?organizer=${organizer.id}`}
+                href={`/workspace/organizer?organizer=${organizer.id}` as Route}
                 className="rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white"
               >
-                Manage tournaments
+                Open workspace
               </Link>
             </div>
           </li>
         ))}
       </ul>
+      <p className="mt-4 text-sm text-slate-600">
+        Need another profile?{" "}
+        <Link
+          href={"/onboarding/organiser" as Route}
+          className="font-semibold text-accent-600 underline-offset-4 hover:underline"
+        >
+          Create organiser
+        </Link>
+      </p>
     </div>
   );
 }
 
-export default function OrganizerWorkspacePage() {
+async function WorkspaceBody({
+  requestedOrganizerId,
+}: {
+  requestedOrganizerId?: string | undefined;
+}) {
+  const client = await createClient();
+  let organizers: ManagedOrganizer[];
+  try {
+    organizers = await listManagedOrganizers(client);
+  } catch (error) {
+    if (error instanceof UnauthenticatedError) {
+      return <WorkspaceSignInPrompt />;
+    }
+    return <WorkspaceUnavailable />;
+  }
+
+  if (organizers.length === 0) {
+    return <WorkspaceEmptyOrganizers />;
+  }
+
+  // URL organizer id is never trusted alone: must resolve via membership.
+  if (requestedOrganizerId && isUuid(requestedOrganizerId)) {
+    try {
+      const ctx = await resolveOrganizerContext(client, requestedOrganizerId);
+      if (ctx === null) {
+        // Not a member (or missing): fall back to selector / single without leaking existence.
+        const active = pickActiveOrganizer(organizers, undefined);
+        if (active) {
+          return <OrganiserOverview organizer={active} />;
+        }
+        return <OrganiserSelector organizers={organizers} />;
+      }
+      const matched = organizers.find((o) => o.id === ctx.organizerId);
+      if (matched) {
+        return <OrganiserOverview organizer={matched} />;
+      }
+    } catch {
+      return <WorkspaceUnavailable />;
+    }
+  }
+
+  const active = pickActiveOrganizer(organizers, requestedOrganizerId);
+  if (active) {
+    return <OrganiserOverview organizer={active} />;
+  }
+  return <OrganiserSelector organizers={organizers} />;
+}
+
+export default async function OrganizerWorkspacePage({
+  searchParams,
+}: {
+  searchParams: Promise<{ organizer?: string }>;
+}) {
+  const params = await searchParams;
+  const requested = typeof params.organizer === "string" ? params.organizer : undefined;
+
   return (
     <div className="mx-auto w-full max-w-3xl overflow-x-clip px-4 py-10 sm:px-6">
       <PageViewTracker eventName="organiser_workspace_viewed" />
@@ -81,15 +202,14 @@ export default function OrganizerWorkspacePage() {
         Organiser workspace
       </h1>
       <p className="mt-3 text-sm text-slate-600">
-        Organiser profiles you own or administer, with your management basis for each. Publishing
-        stays disabled until ownership and moderation boundaries are approved.
-      </p>
-      <p className="mt-2 rounded-md border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
-        Organizer publishing is disabled in this phase: organizer ownership, verification and
-        tournament moderation boundaries are awaiting decisions. Nothing here can be saved yet.
+        Organiser profiles you own or administer. Membership and role are enforced on the server.
       </p>
       <Suspense fallback={<WorkspaceSkeleton />}>
-        <WorkspaceList />
+        {requested === undefined ? (
+          <WorkspaceBody />
+        ) : (
+          <WorkspaceBody requestedOrganizerId={requested} />
+        )}
       </Suspense>
     </div>
   );

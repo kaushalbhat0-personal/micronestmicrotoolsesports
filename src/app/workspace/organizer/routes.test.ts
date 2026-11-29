@@ -1,10 +1,11 @@
-// P9 workspace organizer route audit: workspace data-path + write-gate audit.
+// P9/P27.1 workspace organizer route audit: workspace data-path + write-gate audit.
 // Public organizer routes stay reader-only (see src/app/organizers/routes.test.ts).
 // Workspace routes are session-bound: they may read the caller's own rows
 // through base-table RLS (organizers/organizer_members/tournaments) but must
 // never touch the service role, never accept caller-supplied user IDs, never
-// expose other users' identity, and never enable writes while the kill
-// switch is OFF. Pure static audit: no network, no Supabase client.
+// expose other users' identity. Broad tournament writes stay OFF; P27.1
+// self-service create goes through create_own_organizer only.
+// Pure static audit: no network, no Supabase client.
 
 import { readFileSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -46,7 +47,7 @@ const writerPath = join(
 );
 const writerContent = readFileSync(writerPath, "utf8");
 
-describe("P9 organizer workspace route audit — session-bound, gate-closed", () => {
+describe("P9/P27.1 organizer workspace route audit — session-bound, narrow create", () => {
   it("covers the expected workspace surface", () => {
     const paths = routeSources.map((s) => s.path);
     expect(paths.some((p) => p.endsWith(join("organizer", "page.tsx")))).toBe(true);
@@ -56,9 +57,6 @@ describe("P9 organizer workspace route audit — session-bound, gate-closed", ()
   });
 
   it("derives identity from the session: no caller-supplied user IDs", () => {
-    // Render surface only: _lib/forms.ts legitimately forwards protected
-    // keys so strict schemas REJECT them (covered by schema tests), and
-    // actions.ts carries the disabled message. Neither renders HTML.
     const renderSources = routeSources.filter((s) => !s.path.includes("_lib"));
     for (const { path, content } of renderSources) {
       expect(content, `${path}: caller user id`).not.toContain("user_id");
@@ -81,32 +79,42 @@ describe("P9 organizer workspace route audit — session-bound, gate-closed", ()
     }
   });
 
-  it("returns the disabled boundary message: no fake success", () => {
+  it("keeps tournament actions disabled while create goes through the writer RPC", () => {
     const actionsPath = join(here, "actions.ts");
     const actionsContent = readFileSync(actionsPath, "utf8");
     const boundaryPath = join(here, "_lib", "boundary.ts");
     const boundaryContent = readFileSync(boundaryPath, "utf8");
     expect(boundaryContent).toContain("ORGANIZER_WORKSPACE_DISABLED_MESSAGE");
     expect(boundaryContent).toContain("Nothing was saved");
+    expect(actionsContent).toContain("createOrganizerOp");
     expect(actionsContent).toContain("ORGANIZER_WORKSPACE_DISABLED_MESSAGE");
+    expect(actionsContent).toContain("createTournamentDraftAction");
     expect(actionsContent).not.toContain(".insert(");
     expect(actionsContent).not.toContain(".update(");
     expect(actionsContent).not.toContain(".delete(");
     expect(actionsContent).not.toContain(".upsert(");
   });
 
-  it("keeps the organizer publishing kill switch OFF (flipping it breaks this test by design)", () => {
+  it("keeps the broad organizer publishing kill switch OFF", () => {
     expect(writerContent).toContain("ORGANIZER_WRITES_ENABLED: boolean = false");
   });
 
+  it("enables narrow self-create via create_own_organizer only", () => {
+    expect(writerContent).toContain("ORGANIZER_SELF_CREATE_ENABLED");
+    expect(writerContent).toContain('rpc("create_own_organizer"');
+  });
+
   it("exposes no verification self-approval or ownership assignment surface", () => {
-    // No form control may assign trust/verification/ownership, and no route
-    // may write those columns. Read-display of the caller's own basis
-    // (role) is permitted.
     for (const { path, content } of routeSources) {
       expect(content, `${path}: trust control`).not.toContain('name="trust');
       expect(content, `${path}: verification approve`).not.toMatch(/approv.*verif|verif.*approv/i);
       expect(content, `${path}: direct mutation`).not.toMatch(/\.(insert|update|delete|upsert)\(/);
     }
+  });
+
+  it("does not fabricate tournament metrics on the overview", () => {
+    const page = readFileSync(join(here, "page.tsx"), "utf8");
+    expect(page).not.toMatch(/revenue|registration count|fake/i);
+    expect(page).toContain("Tournament management is not available");
   });
 });

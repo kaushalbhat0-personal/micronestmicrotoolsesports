@@ -70,3 +70,26 @@ export class OrganizerWriteDisabledError extends Error {
     this.name = "OrganizerWriteDisabledError";
   }
 }
+
+export class OrganizerSelfCreateDisabledError extends Error {
+  constructor() {
+    super("Organiser self-service creation is disabled. Nothing was saved.");
+    this.name = "OrganizerSelfCreateDisabledError";
+  }
+}
+
+export class OrganizerOperationError extends Error {
+  constructor() {
+    super("Could not save organiser changes. Please retry.");
+    this.name = "OrganizerOperationError";
+  }
+}
+
+/**
+ * P27.1 narrow flag: self-service organiser create + atomic owner membership only.
+ * Does NOT enable tournament create/edit/publish or organiser profile updates.
+ */
+export const ORGANIZER_SELF_CREATE_ENABLED: boolean = true;
+
+export const ORGANIZER_SELF_CREATE_HINT =
+  "Creating an organiser makes you its owner and opens your FRAGIX workspace. Tournament publication still requires moderator review in a later milestone.";
