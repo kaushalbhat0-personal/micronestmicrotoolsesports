@@ -18,6 +18,7 @@ const footerLinks = [
   { href: "/tools/tiebreak-qualifier", label: "Tie-Break & Qualification Simulator" },
   { href: "/campaigns/bgmi-season", label: "Create your player card" },
   { href: "/about", label: `About ${siteConfig.name}` },
+  { href: "/settings/analytics", label: "Analytics preference" },
   { href: "/signup", label: "Sign up" },
   { href: "/login", label: "Log in" },
 ] as const;

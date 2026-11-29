@@ -14,6 +14,8 @@ import {
   validateEmail,
   validatePassword,
 } from "@/lib/auth/validation";
+import { trackProductEvent } from "@/features/product-analytics/client/track";
+import { parseSignupIntent } from "@/config/launch";
 
 const inputClass =
   "w-full min-w-0 rounded-none border border-slate-300 bg-white px-3 py-2 text-sm text-ink-900 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent-600";
@@ -35,6 +37,11 @@ export function SignupForm() {
     const email = String(formData.get("email") ?? "").trim();
     const password = String(formData.get("password") ?? "");
     const confirm = String(formData.get("confirm_password") ?? "");
+    const intent = parseSignupIntent(searchParams.get("intent")) ?? "player";
+    void trackProductEvent({
+      eventName: "registration_started",
+      properties: { intent },
+    });
 
     const nameCheck = validateDisplayName(displayName);
     if (!nameCheck.ok) {
@@ -90,6 +97,11 @@ export function SignupForm() {
       );
       return;
     }
+
+    void trackProductEvent({
+      eventName: "registration_completed",
+      properties: { intent },
+    });
 
     startTransition(() => {
       router.replace(nextPath);

@@ -21,6 +21,7 @@ import {
 } from "@/features/player-profile/domain/player-profile";
 import { createGameProfile } from "@/features/player-profile/server/game-profile";
 import { createPlayerProfile } from "@/features/player-profile/server/player-profile";
+import { recordProductEventSafe } from "@/features/product-analytics/server/record-event";
 import { createClient } from "@/lib/supabase/server";
 
 export interface OnboardingActionState {
@@ -107,6 +108,26 @@ export async function completeProfileOnboardingAction(
     if (!(error instanceof GameProfileAlreadyExistsError)) {
       return mapError(error);
     }
+  }
+
+  const {
+    data: { user },
+  } = await client.auth.getUser();
+  await recordProductEventSafe({
+    eventName: "player_onboarding_completed",
+    sessionClient: client,
+    userId: user?.id ?? null,
+  });
+  // player_profile_completed uses D-G1-08 completeness (bio/avatar required).
+  // Onboarding alone may not satisfy completeness — fire only when source proves complete.
+  const bioRawCheck = String(formData.get("bio") ?? "").trim();
+  if (bioRawCheck.length > 0) {
+    await recordProductEventSafe({
+      eventName: "player_profile_completed",
+      properties: { source: "onboarding" },
+      sessionClient: client,
+      userId: user?.id ?? null,
+    });
   }
 
   revalidatePath("/onboarding/profile");

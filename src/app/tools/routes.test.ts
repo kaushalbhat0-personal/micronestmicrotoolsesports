@@ -67,10 +67,14 @@ describe("P5 tools route audit — static catalogue, local execution", () => {
         "subscription",
         "entitlement",
         "testimonial",
-        "analytics",
       ]) {
         expect(content, `${path}: commerce token ${token}`).not.toContain(token);
       }
+      // Third-party / advertising analytics SDKs remain forbidden. First-party
+      // FRAGIX product-analytics instrumentation (P26) is explicitly allowed.
+      expect(content, `${path}: third-party analytics SDK`).not.toMatch(
+        /gtag|googletagmanager|posthog|mixpanel|segment\.com|plausible|hotjar|fullstory/i,
+      );
       // Word-boundary patterns with a disclaimer carve-out: the runner and
       // landing explicitly say "not a payment ... or escrow" / "no custody",
       // so bare escrow/custody matches are scoped to non-disclaimer prose

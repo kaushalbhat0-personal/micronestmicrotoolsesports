@@ -317,6 +317,100 @@ export type Database = {
           },
         ]
       }
+      analytics_consent: {
+        Row: {
+          user_id: string
+          status: string
+          updated_at: string
+          created_at: string
+        }
+        Insert: {
+          user_id: string
+          status: string
+          updated_at?: string
+          created_at?: string
+        }
+        Update: {
+          user_id?: string
+          status?: string
+          updated_at?: string
+          created_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "analytics_consent_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: true
+            referencedRelation: "app_users"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      analytics_events: {
+        Row: {
+          id: string
+          event_name: string
+          event_version: number
+          occurred_at: string
+          recorded_at: string
+          actor_user_id: string | null
+          anon_id: string | null
+          session_id: string | null
+          properties: Json
+          idempotency_key: string | null
+        }
+        Insert: {
+          id?: string
+          event_name: string
+          event_version?: number
+          occurred_at: string
+          recorded_at?: string
+          actor_user_id?: string | null
+          anon_id?: string | null
+          session_id?: string | null
+          properties?: Json
+          idempotency_key?: string | null
+        }
+        Update: {
+          id?: string
+          event_name?: string
+          event_version?: number
+          occurred_at?: string
+          recorded_at?: string
+          actor_user_id?: string | null
+          anon_id?: string | null
+          session_id?: string | null
+          properties?: Json
+          idempotency_key?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "analytics_events_actor_user_id_fkey"
+            columns: ["actor_user_id"]
+            isOneToOne: false
+            referencedRelation: "app_users"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      analytics_rate_events: {
+        Row: {
+          id: number
+          bucket_key: string
+          created_at: string
+        }
+        Insert: {
+          id?: number
+          bucket_key: string
+          created_at?: string
+        }
+        Update: {
+          id?: number
+          bucket_key?: string
+          created_at?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
@@ -329,6 +423,44 @@ export type Database = {
           p_window_seconds: number
         }
         Returns: undefined
+      }
+      assert_analytics_rate_limit: {
+        Args: {
+          p_bucket_key: string
+          p_limit: number
+          p_window_seconds: number
+        }
+        Returns: undefined
+      }
+      set_analytics_consent: {
+        Args: { p_status: string }
+        Returns: {
+          user_id: string
+          status: string
+          updated_at: string
+          created_at: string
+        }
+      }
+      record_analytics_event: {
+        Args: {
+          p_event_name: string
+          p_event_version: number
+          p_occurred_at: string
+          p_actor_user_id: string | null
+          p_anon_id: string | null
+          p_session_id: string | null
+          p_properties: Json
+          p_idempotency_key: string | null
+        }
+        Returns: string
+      }
+      purge_analytics_events_older_than: {
+        Args: { p_days: number }
+        Returns: number
+      }
+      analytics_event_name_allowed: {
+        Args: { p_name: string }
+        Returns: boolean
       }
       is_super_admin: {
         Args: never

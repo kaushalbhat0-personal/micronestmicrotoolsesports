@@ -13,6 +13,7 @@ import {
   ToolCategoryBadge,
   toolCompatibilityLabel,
 } from "../_components/tool-bits";
+import { PageViewTracker } from "@/features/product-analytics/components/page-view-tracker";
 import { PrizePoolRunner } from "./_components/prize-pool-runner";
 import { RosterBuilderRunner } from "./_components/roster-builder-runner";
 import { TiebreakRunner } from "./_components/tiebreak-runner";
@@ -79,6 +80,10 @@ export default async function ToolDetailPage({ params }: { params: Promise<SlugP
   }
   return (
     <div className="mx-auto w-full max-w-3xl px-4 py-10 sm:px-6">
+      <PageViewTracker
+        eventName="tool_opened"
+        properties={{ tool_slug: tool.slug }}
+      />
       <p className="mb-6 text-sm">
         <Link
           href="/tools"

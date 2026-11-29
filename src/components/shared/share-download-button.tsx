@@ -7,6 +7,7 @@ import {
   ShareRenderError,
   type ShareCardSpec,
 } from "@/lib/share-kit";
+import { trackProductEvent } from "@/features/product-analytics/client/track";
 
 type Status = "idle" | "loading" | "success" | "error";
 
@@ -14,10 +15,12 @@ export function ShareDownloadButton({
   spec,
   label = "Download PNG card",
   className,
+  analyticsSurface = "unknown",
 }: {
   spec: ShareCardSpec | null;
   label?: string;
   className?: string | undefined;
+  analyticsSurface?: string | undefined;
 }) {
   const [status, setStatus] = useState<Status>("idle");
   const [message, setMessage] = useState<string | null>(null);
@@ -34,6 +37,10 @@ export function ShareDownloadButton({
       downloadBlob(blob, spec.filenameBase);
       setStatus("success");
       setMessage("PNG downloaded.");
+      void trackProductEvent({
+        eventName: "profile_card_png_exported",
+        properties: { surface: analyticsSurface.slice(0, 64) },
+      });
     } catch (error) {
       setStatus("error");
       setMessage(

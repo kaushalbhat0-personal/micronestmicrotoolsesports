@@ -4,6 +4,7 @@ import Link from "next/link";
 import { UnauthenticatedError } from "@/features/player-profile/domain/app-user";
 import { listManagedOrganizers } from "@/features/organizers/server/organizer-workspace";
 import { createClient } from "@/lib/supabase/server";
+import { PageViewTracker } from "@/features/product-analytics/components/page-view-tracker";
 import {
   WorkspaceEmptyOrganizers,
   WorkspaceSignInPrompt,
@@ -71,6 +72,7 @@ async function WorkspaceList() {
 export default function OrganizerWorkspacePage() {
   return (
     <div className="mx-auto w-full max-w-3xl overflow-x-clip px-4 py-10 sm:px-6">
+      <PageViewTracker eventName="organiser_workspace_viewed" />
       <p className="flex items-center gap-2 text-xs font-bold tracking-[0.18em] text-accent-600 uppercase">
         <span aria-hidden="true" className="inline-block h-3 w-1 bg-accent-600" />
         Workspace

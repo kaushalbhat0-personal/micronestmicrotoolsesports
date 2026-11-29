@@ -3,6 +3,7 @@ import type { Route } from "next";
 import Link from "next/link";
 import { getOwnOnboardingStatus } from "@/features/player-profile/server/resolve-onboarding";
 import { createClient } from "@/lib/supabase/server";
+import { PageViewTracker } from "@/features/product-analytics/components/page-view-tracker";
 import { ProfileOnboardingForm } from "./onboarding-form";
 
 export const metadata: Metadata = {
@@ -100,6 +101,7 @@ export default async function ProfileOnboardingPage() {
 
   return (
     <div className="mx-auto w-full max-w-2xl px-4 py-10 sm:px-6">
+      <PageViewTracker eventName="player_onboarding_started" />
       <p className="text-xs font-bold tracking-[0.18em] text-accent-600 uppercase">
         Step 2 · Player identity
       </p>

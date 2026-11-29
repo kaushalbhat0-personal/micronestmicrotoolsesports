@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { Route } from "next";
 import Link from "next/link";
 import { MarketingCTA } from "@/components/marketing/cta-button";
+import { PageViewTracker } from "@/features/product-analytics/components/page-view-tracker";
 import { createClient } from "@/lib/supabase/server";
 
 export const metadata: Metadata = {
@@ -47,6 +48,7 @@ export default async function OrganiserOnboardingPage() {
 
   return (
     <div className="mx-auto w-full max-w-2xl px-4 py-12 sm:px-6">
+      <PageViewTracker eventName="organiser_onboarding_started" />
       <p className="flex items-center gap-2 text-xs font-bold tracking-[0.18em] text-accent-600 uppercase">
         <span aria-hidden="true" className="inline-block h-3 w-1 bg-accent-600" />
         Step 2 · Organiser path

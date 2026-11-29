@@ -22,6 +22,7 @@ import {
 import { buildResultSummary, formatToolMoney } from "@/features/tools/format";
 import { buildPrizeShareSpec } from "@/features/tools/share/prize-card";
 import { ShareDownloadButton } from "@/components/shared/share-download-button";
+import { trackProductEvent } from "@/features/product-analytics/client/track";
 
 interface RunnerRow {
   id: number;
@@ -187,6 +188,10 @@ export function PrizePoolRunner() {
         distributedMinor: distribution.distributedMinor,
         unallocatedMinor: distribution.unallocatedMinor,
         summary: buildResultSummary(distribution, "Prize Pool Splitter"),
+      });
+      void trackProductEvent({
+        eventName: "tool_completed",
+        properties: { tool_slug: "prize-pool-splitter", completion_kind: "calculated" },
       });
     } catch (error) {
       setResult(null);

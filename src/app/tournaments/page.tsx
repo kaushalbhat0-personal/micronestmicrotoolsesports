@@ -10,6 +10,7 @@ import { countActiveFilters } from "@/components/shared/count-active-filters";
 import { TournamentFilters } from "./_components/tournament-filters";
 import { TournamentResults } from "./_components/tournament-results";
 import { TournamentsResultsSkeleton } from "./_components/results-skeleton";
+import { PageViewTracker } from "@/features/product-analytics/components/page-view-tracker";
 import {
   buildTournamentsCanonicalUrl,
   buildTournamentsMetadata,
@@ -43,6 +44,7 @@ export default async function TournamentsPage({
   const activeCount = countActiveFilters(parsed.filters);
   return (
     <DirectoryPageShell>
+      <PageViewTracker eventName="tournament_directory_viewed" />
       <DirectoryHero
         eyebrow="Tournaments"
         title="Compete"

@@ -61,6 +61,7 @@ import {
 } from "@/features/player-profile/schemas/game";
 import { AVATAR_ALLOWED_MIMES, AVATAR_MAX_BYTES } from "@/features/player-profile/schemas/avatar";
 import { BGMI_OWNERSHIP_ALLOWED_MIME } from "@/features/player-profile/schemas/bgmi-ownership";
+import { recordProductEventSafe } from "@/features/product-analytics/server/record-event";
 import { createClient } from "@/lib/supabase/server";
 
 export interface SettingsActionState {
@@ -113,6 +114,14 @@ export async function setDiscoverabilityAction(
       is_discoverable: raw === "true",
     });
     revalidateSettingsAndPublic(profile.handle);
+    const {
+      data: { user },
+    } = await client.auth.getUser();
+    await recordProductEventSafe({
+      eventName: raw === "true" ? "discovery_consent_enabled" : "discovery_consent_disabled",
+      sessionClient: client,
+      userId: user?.id ?? null,
+    });
     return {
       ok: true,
       message:

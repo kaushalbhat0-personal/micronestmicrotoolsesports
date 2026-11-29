@@ -7,6 +7,7 @@ import {
 } from "@/features/tournaments/domain/public-card";
 import { getTournamentBySlug } from "@/features/tournaments/server/tournament-reader";
 import { createClient } from "@/lib/supabase/server";
+import { PageViewTracker } from "@/features/product-analytics/components/page-view-tracker";
 import { TournamentDetail } from "../_components/tournament-detail";
 import {
   buildTournamentDetailMetadata,
@@ -125,6 +126,7 @@ export default async function TournamentDetailPage({ params }: { params: Promise
   }
   return (
     <div className="mx-auto w-full max-w-5xl px-4 py-10 sm:px-6">
+      <PageViewTracker eventName="tournament_detail_viewed" />
       <p className="mb-6 text-sm">
         <Link
           href="/tournaments"

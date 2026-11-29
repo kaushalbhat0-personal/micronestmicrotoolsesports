@@ -4,6 +4,8 @@ import { Oswald, Geist } from "next/font/google";
 import "./globals.css";
 import { SiteHeader } from "@/components/shared/site-header";
 import { SiteFooter } from "@/components/shared/site-footer";
+import { AnalyticsConsentBanner } from "@/features/product-analytics/components/analytics-consent-banner";
+import { readAnalyticsConsentFromCookies } from "@/features/product-analytics/server/consent-cookies";
 import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/cn";
 
@@ -28,7 +30,10 @@ export const metadata: Metadata = {
   description: siteConfig.description,
 };
 
-export default function RootLayout({ children }: { children: ReactNode }) {
+export default async function RootLayout({ children }: { children: ReactNode }) {
+  const consent = await readAnalyticsConsentFromCookies();
+  const consentKnown = consent.status === "accepted" || consent.status === "declined";
+
   return (
     <html lang="en" className={cn(oswald.variable, geist.variable)}>
       <body className="font-sans antialiased">
@@ -40,6 +45,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         </a>
         <SiteHeader />
         <main id="main-content">{children}</main>
+        <AnalyticsConsentBanner initialKnown={consentKnown} />
         <SiteFooter />
       </body>
     </html>

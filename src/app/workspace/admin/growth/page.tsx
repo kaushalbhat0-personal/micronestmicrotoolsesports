@@ -11,6 +11,7 @@ import { GrowthFunnel } from "@/components/admin/growth-funnel";
 import { GrowthWindowForm } from "@/components/admin/growth-window-form";
 import { MetricCard } from "@/components/admin/metric-card";
 import { RateMetricCard } from "@/components/admin/rate-metric-card";
+import { getActivationIntelligence } from "@/server/admin/activation-intelligence";
 import { getGrowthIntelligence } from "@/server/admin/growth-intelligence";
 import { gateAdminPage } from "../_lib/gate";
 
@@ -81,6 +82,13 @@ export default async function AdminGrowthPage({
         <AdminErrorState message="Growth intelligence could not be loaded." />
       </AdminShell>
     );
+  }
+
+  let activation: Awaited<ReturnType<typeof getActivationIntelligence>> | null = null;
+  try {
+    activation = await getActivationIntelligence(gate.client, params.window);
+  } catch {
+    activation = null;
   }
 
   const windowLabel =
@@ -371,6 +379,74 @@ export default async function AdminGrowthPage({
             </li>
           ))}
         </ul>
+      </Section>
+
+      <Section
+        id="event-activation"
+        title="Consented event activation (P26)"
+        description={
+          activation?.measurementNote ??
+          "Event-based activation metrics require the P26 analytics store and explicit consent."
+        }
+      >
+        {activation === null ? (
+          <p className="text-sm text-slate-400" role="status">
+            Activation event metrics unavailable.
+          </p>
+        ) : (
+          <>
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {activation.events.map((item) => (
+                <div
+                  key={item.eventName}
+                  className="rounded-none border border-white/15 bg-arena-900 p-4"
+                >
+                  <p className="text-xs font-bold tracking-wide text-slate-400 uppercase">
+                    {item.label}
+                  </p>
+                  <p className="mt-2 font-display text-2xl font-extrabold text-white">
+                    {item.count === null
+                      ? "—"
+                      : new Intl.NumberFormat("en").format(item.count)}
+                  </p>
+                  {!item.available ? (
+                    <p className="mt-2 text-xs text-accent-300">{item.unavailableReason}</p>
+                  ) : null}
+                </div>
+              ))}
+            </div>
+            <h3 className="mt-8 text-sm font-bold tracking-wide text-slate-300 uppercase">
+              Event conversions
+            </h3>
+            <ul className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {activation.conversions.map((item) => (
+                <li
+                  key={item.id}
+                  className="rounded-none border border-white/15 bg-arena-900 p-4"
+                >
+                  <p className="text-xs font-bold tracking-wide text-slate-400 uppercase">
+                    {item.label}
+                  </p>
+                  <p className="mt-2 font-display text-2xl font-extrabold text-white">
+                    {item.percent === null ? "—" : `${item.percent}%`}
+                  </p>
+                  <p className="mt-1 text-xs text-slate-400">
+                    {item.numerator ?? "—"} / {item.denominator ?? "—"}
+                  </p>
+                  <p className="mt-2 text-xs text-slate-500">{item.definition}</p>
+                  {!item.available ? (
+                    <p className="mt-2 text-xs text-accent-300">{item.unavailableReason}</p>
+                  ) : null}
+                </li>
+              ))}
+            </ul>
+            <ul className="mt-6 space-y-2 text-xs text-slate-500">
+              {activation.limitations.map((line) => (
+                <li key={line}>• {line}</li>
+              ))}
+            </ul>
+          </>
+        )}
       </Section>
 
       <Section

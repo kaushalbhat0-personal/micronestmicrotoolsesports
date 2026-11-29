@@ -7,6 +7,7 @@ import {
   buildPlayerShareSpec,
   toPlayerShareInput,
 } from "@/features/player-profile/share/player-card-model";
+import { trackProductEvent } from "@/features/product-analytics/client/track";
 
 export function PlayerShareCard({
   card,
@@ -31,6 +32,10 @@ export function PlayerShareCard({
           : profileUrl;
       await navigator.clipboard.writeText(absolute);
       setCopyStatus("ok");
+      void trackProductEvent({
+        eventName: "profile_share_link_copied",
+        properties: { surface: "public_player" },
+      });
     } catch {
       setCopyStatus("err");
     }
@@ -66,6 +71,7 @@ export function PlayerShareCard({
         <ShareDownloadButton
           spec={spec}
           label="Download player profile PNG"
+          analyticsSurface="public_player"
           className="inline-flex min-h-[44px] w-full items-center justify-center rounded-[4px] bg-accent-600 px-4 py-2 text-sm font-semibold text-paper hover:bg-accent-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paper disabled:opacity-50 sm:w-auto"
         />
         {copyStatus === "ok" ? (
