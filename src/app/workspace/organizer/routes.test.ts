@@ -79,7 +79,7 @@ describe("P9/P27.1 organizer workspace route audit — session-bound, narrow cre
     }
   });
 
-  it("keeps tournament actions disabled while create goes through the writer RPC", () => {
+  it("routes tournament writes through P27.2 RPC wrappers (not direct table DML)", () => {
     const actionsPath = join(here, "actions.ts");
     const actionsContent = readFileSync(actionsPath, "utf8");
     const boundaryPath = join(here, "_lib", "boundary.ts");
@@ -87,7 +87,10 @@ describe("P9/P27.1 organizer workspace route audit — session-bound, narrow cre
     expect(boundaryContent).toContain("ORGANIZER_WORKSPACE_DISABLED_MESSAGE");
     expect(boundaryContent).toContain("Nothing was saved");
     expect(actionsContent).toContain("createOrganizerOp");
-    expect(actionsContent).toContain("ORGANIZER_WORKSPACE_DISABLED_MESSAGE");
+    expect(actionsContent).toContain("createTournamentDraft");
+    expect(actionsContent).toContain("updateTournamentDraft");
+    expect(actionsContent).toContain("submitTournamentForReview");
+    expect(actionsContent).toContain("withdrawTournament");
     expect(actionsContent).toContain("createTournamentDraftAction");
     expect(actionsContent).not.toContain(".insert(");
     expect(actionsContent).not.toContain(".update(");
@@ -120,6 +123,6 @@ describe("P9/P27.1 organizer workspace route audit — session-bound, narrow cre
   it("does not fabricate tournament metrics on the overview", () => {
     const page = readFileSync(join(here, "page.tsx"), "utf8");
     expect(page).not.toMatch(/revenue|registration count|fake/i);
-    expect(page).toContain("Tournament management is not available");
+    expect(page).toContain("Manage tournaments");
   });
 });

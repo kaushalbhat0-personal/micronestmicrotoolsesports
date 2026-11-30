@@ -61,7 +61,7 @@ describe("ArenaHero — CTAs preserved with carousel showcase", () => {
 
   it("keeps player and organiser signup CTAs plus tournament discovery", () => {
     expect(html).toContain("Join as a player");
-    expect(html).toContain("Host a tournament");
+    expect(html).toContain("Create organiser workspace");
     expect(html).toContain("Explore tournaments");
     expect(html).toContain("/signup?intent=player");
     expect(html).toContain(

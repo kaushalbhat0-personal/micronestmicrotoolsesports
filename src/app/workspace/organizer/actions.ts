@@ -1,6 +1,7 @@
-// Organizer workspace server actions (P9 + P27.1).
-// Self-service create is enabled via create_own_organizer RPC.
-// Tournament draft/update actions remain disabled (ORGANIZER_WRITES_ENABLED).
+// Organizer workspace server actions (P9 + P27.1 + P27.2).
+// Self-service create via create_own_organizer.
+// Tournament draft/submit/withdraw via P27.2 DEFINER RPCs
+// (TOURNAMENT_MODERATED_PUBLISHING_ENABLED). ORGANIZER_WRITES_ENABLED stays false.
 
 "use server";
 
@@ -10,7 +11,6 @@ import {
   OrganizerDirectoryValidationError,
   OrganizerOperationError,
   OrganizerSelfCreateDisabledError,
-  OrganizerWriteDisabledError,
 } from "@/features/organizers/domain/organizer";
 import {
   OrganizerVerificationDisabledError,
@@ -21,12 +21,28 @@ import {
 } from "@/features/organizers/domain/verification";
 import { createOrganizerOp } from "@/features/organizers/server/organizer-writer";
 import { requestOrganizerVerification } from "@/features/organizers/server/organizer-verification";
+import {
+  TournamentModerationDisabledError,
+  TournamentModerationForbiddenError,
+  TournamentModerationOperationError,
+  TournamentModerationValidationError,
+  TournamentModerationVerificationRequiredError,
+} from "@/features/tournaments/domain/moderation";
+import {
+  createTournamentDraft,
+  submitTournamentForReview,
+  updateTournamentDraft,
+  withdrawTournament,
+} from "@/features/tournaments/server/tournament-moderation";
 import { recordProductEventSafe } from "@/features/product-analytics/server/record-event";
 import { createClient } from "@/lib/supabase/server";
 import {
   ORGANIZER_CREATE_SUCCESS_MESSAGE,
   ORGANIZER_VERIFICATION_REQUEST_SUCCESS_MESSAGE,
-  ORGANIZER_WORKSPACE_DISABLED_MESSAGE,
+  TOURNAMENT_DRAFT_CREATE_SUCCESS_MESSAGE,
+  TOURNAMENT_DRAFT_UPDATE_SUCCESS_MESSAGE,
+  TOURNAMENT_SUBMIT_SUCCESS_MESSAGE,
+  TOURNAMENT_WITHDRAW_SUCCESS_MESSAGE,
   type OrganizerWorkspaceActionState,
 } from "./_lib/boundary";
 import {
@@ -41,6 +57,31 @@ async function requireSession(): Promise<boolean> {
     data: { user },
   } = await client.auth.getUser();
   return user !== null;
+}
+
+function mapTournamentError(error: unknown): OrganizerWorkspaceActionState {
+  if (error instanceof TournamentModerationVerificationRequiredError) {
+    return { ok: false, message: error.message };
+  }
+  if (error instanceof TournamentModerationDisabledError) {
+    return { ok: false, message: error.message };
+  }
+  if (error instanceof TournamentModerationForbiddenError) {
+    return { ok: false, message: error.message };
+  }
+  if (error instanceof TournamentModerationValidationError) {
+    return { ok: false, message: error.message };
+  }
+  if (error instanceof TournamentModerationOperationError) {
+    return { ok: false, message: error.message };
+  }
+  if (error instanceof UnauthenticatedError) {
+    return { ok: false, message: error.message };
+  }
+  if (error instanceof OrganizerDirectoryValidationError) {
+    return { ok: false, message: "Check the highlighted fields and try again." };
+  }
+  return { ok: false, message: "Could not complete that tournament action. Please retry." };
 }
 
 export async function createOrganizerAction(
@@ -144,11 +185,23 @@ export async function createTournamentDraftAction(
     record[key] = value;
   }
   const parsed = parseCreateTournamentForm(record);
-  if (!parsed.ok) {
+  if (!parsed.ok || parsed.value === undefined) {
     return { ok: false, message: parsed.message ?? "Check the highlighted fields and try again." };
   }
-  void parsed;
-  return { ok: false, message: ORGANIZER_WORKSPACE_DISABLED_MESSAGE };
+
+  const client = await createClient();
+  try {
+    const created = await createTournamentDraft(client, parsed.value);
+    revalidatePath("/workspace/organizer/tournaments");
+    revalidatePath(`/workspace/organizer/tournaments/${created.id}/edit`);
+    return {
+      ok: true,
+      message: TOURNAMENT_DRAFT_CREATE_SUCCESS_MESSAGE,
+      nextHref: `/workspace/organizer/tournaments/${created.id}/edit`,
+    };
+  } catch (error) {
+    return mapTournamentError(error);
+  }
 }
 
 export async function updateTournamentDraftAction(
@@ -167,11 +220,65 @@ export async function updateTournamentDraftAction(
     record[key] = value;
   }
   const parsed = parseUpdateTournamentForm(rawId, record);
-  if (!parsed.ok) {
+  if (!parsed.ok || parsed.value === undefined) {
     return { ok: false, message: parsed.message ?? "Check the highlighted fields and try again." };
   }
-  void parsed;
-  // Preserve WriteDisabled semantics for tournament path.
-  void OrganizerWriteDisabledError;
-  return { ok: false, message: ORGANIZER_WORKSPACE_DISABLED_MESSAGE };
+
+  const client = await createClient();
+  try {
+    const updated = await updateTournamentDraft(client, parsed.value);
+    revalidatePath("/workspace/organizer/tournaments");
+    revalidatePath(`/workspace/organizer/tournaments/${updated.id}/edit`);
+    return { ok: true, message: TOURNAMENT_DRAFT_UPDATE_SUCCESS_MESSAGE };
+  } catch (error) {
+    return mapTournamentError(error);
+  }
+}
+
+export async function submitTournamentForReviewAction(
+  _prev: OrganizerWorkspaceActionState,
+  formData: FormData,
+): Promise<OrganizerWorkspaceActionState> {
+  if (!(await requireSession())) {
+    return { ok: false, message: new UnauthenticatedError().message };
+  }
+  const tournamentId = String(formData.get("tournament_id") ?? "").trim();
+  if (tournamentId.length === 0) {
+    return { ok: false, message: "Missing tournament reference. Please retry." };
+  }
+
+  const client = await createClient();
+  try {
+    const result = await submitTournamentForReview(client, tournamentId);
+    revalidatePath("/workspace/organizer/tournaments");
+    revalidatePath(`/workspace/organizer/tournaments/${result.id}/edit`);
+    revalidatePath("/workspace/moderation/tournaments");
+    return { ok: true, message: TOURNAMENT_SUBMIT_SUCCESS_MESSAGE };
+  } catch (error) {
+    return mapTournamentError(error);
+  }
+}
+
+export async function withdrawTournamentAction(
+  _prev: OrganizerWorkspaceActionState,
+  formData: FormData,
+): Promise<OrganizerWorkspaceActionState> {
+  if (!(await requireSession())) {
+    return { ok: false, message: new UnauthenticatedError().message };
+  }
+  const tournamentId = String(formData.get("tournament_id") ?? "").trim();
+  const reason = String(formData.get("reason") ?? "");
+  if (tournamentId.length === 0) {
+    return { ok: false, message: "Missing tournament reference. Please retry." };
+  }
+
+  const client = await createClient();
+  try {
+    const result = await withdrawTournament(client, tournamentId, reason);
+    revalidatePath("/workspace/organizer/tournaments");
+    revalidatePath(`/workspace/organizer/tournaments/${result.id}/edit`);
+    return { ok: true, message: TOURNAMENT_WITHDRAW_SUCCESS_MESSAGE };
+  } catch (error) {
+    return mapTournamentError(error);
+  }
 }

@@ -9,12 +9,24 @@ export interface OrganizerWorkspaceActionState {
   nextHref?: string | undefined;
 }
 
-/** Broad tournament / profile-update gate copy (still disabled in P27.1). */
+/** Broad tournament / profile-update gate copy (ORGANIZER_WRITES_ENABLED stays false). */
 export const ORGANIZER_WORKSPACE_DISABLED_MESSAGE =
-  "Tournament management is not available in this milestone. Organiser creation works; publishing stays under moderator review later. Nothing was saved.";
+  "Broad organiser writes are disabled. Use moderated tournament publishing where available. Nothing was saved.";
 
 export const ORGANIZER_CREATE_SUCCESS_MESSAGE =
   "Organiser created. You are the owner of this workspace.";
 
 export const ORGANIZER_VERIFICATION_REQUEST_SUCCESS_MESSAGE =
   "Verification requested. Copy your reference and submit evidence in the configured Discord channel. Approval is manual and not guaranteed.";
+
+export const TOURNAMENT_DRAFT_CREATE_SUCCESS_MESSAGE =
+  "Draft saved. Review the listing, then submit it for moderator approval when ready.";
+
+export const TOURNAMENT_DRAFT_UPDATE_SUCCESS_MESSAGE =
+  "Draft updated. Submit for review when the listing is ready.";
+
+export const TOURNAMENT_SUBMIT_SUCCESS_MESSAGE =
+  "Submitted for review. Moderators will publish or return the listing with feedback.";
+
+export const TOURNAMENT_WITHDRAW_SUCCESS_MESSAGE =
+  "Tournament withdrawn. It is no longer visible in public discovery.";

@@ -84,7 +84,10 @@ function OrganiserOverview({
           <h3 className="text-sm font-semibold text-slate-900">Next steps</h3>
           <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-slate-600">
             <li>Keep your public organiser identity accurate.</li>
-            <li>Tournament creation and native registration arrive in later milestones.</li>
+            <li>
+              Confirm verification before drafting tournaments. Native registration is not
+              available — listings use external registration URLs only.
+            </li>
             <li>
               Share your public profile when ready:{" "}
               <Link
@@ -96,12 +99,18 @@ function OrganiserOverview({
             </li>
           </ul>
         </div>
-        <div className="rounded-md border border-amber-200 bg-amber-50 p-4">
-          <h3 className="text-sm font-semibold text-amber-950">Tournaments</h3>
-          <p className="mt-2 text-sm text-amber-900">
-            Tournament management is not available in this milestone. Drafting and publication stay
-            gated until their reviews land. Moderated publication remains the approved policy.
+        <div className="rounded-md border border-slate-200 bg-slate-50 p-4">
+          <h3 className="text-sm font-semibold text-slate-900">Tournaments</h3>
+          <p className="mt-2 text-sm text-slate-600">
+            Confirmed organisers can draft listings and submit them for Super Admin review.
+            Public discovery stays published-only.
           </p>
+          <Link
+            href={`/workspace/organizer/tournaments?organizer=${organizer.id}` as Route}
+            className="mt-3 inline-flex min-h-[44px] items-center text-sm font-semibold text-accent-600 underline-offset-4 hover:underline"
+          >
+            Manage tournaments
+          </Link>
         </div>
       </div>
 

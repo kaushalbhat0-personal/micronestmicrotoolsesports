@@ -219,7 +219,7 @@ describe("Homepage render contract", () => {
     expect(homeHtml).toContain("Where Competition Connects");
     expect(homeHtml).toContain("Your game. Your identity. Your arena.");
     expect(homeHtml).toContain("Join as a player");
-    expect(homeHtml).toContain("Host a tournament");
+    expect(homeHtml).toContain("Create organiser workspace");
     expect(homeHtml).toContain("Explore tournaments");
   });
 

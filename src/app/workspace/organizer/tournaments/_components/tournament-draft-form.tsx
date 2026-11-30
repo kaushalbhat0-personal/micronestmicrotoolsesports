@@ -1,12 +1,8 @@
-// Tournament draft form (P9). Client component with live preview.
-// Validates through the same strict contracts the server actions use, shows
-// field-level feedback, renders a live preview of the validated draft, and
-// submits to the gated server action — which validates again and returns the
-// disabled-boundary message (never a fake success).
-
 "use client";
 
-import { useActionState, useState } from "react";
+import { useActionState, useEffect, useState } from "react";
+import type { Route } from "next";
+import { useRouter } from "next/navigation";
 import { createTournamentDraftAction } from "../../actions";
 import type { OrganizerWorkspaceActionState } from "../../_lib/boundary";
 
@@ -51,6 +47,13 @@ function Field({
 export function TournamentDraftForm({ organizerId }: { organizerId: string }) {
   const [state, action, pending] = useActionState(createTournamentDraftAction, initialState);
   const [preview, setPreview] = useState<string | null>(null);
+  const router = useRouter();
+
+  useEffect(() => {
+    if (state.ok && state.nextHref) {
+      router.push(state.nextHref as Route);
+    }
+  }, [state.ok, state.nextHref, router]);
 
   return (
     <div className="mt-6">
@@ -146,7 +149,11 @@ export function TournamentDraftForm({ organizerId }: { organizerId: string }) {
         {state.message !== "" ? (
           <p
             role={state.ok ? "status" : "alert"}
-            className="rounded-md border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900"
+            className={`rounded-md px-4 py-3 text-sm ${
+              state.ok
+                ? "border border-emerald-200 bg-emerald-50 text-emerald-900"
+                : "border border-amber-200 bg-amber-50 text-amber-900"
+            }`}
           >
             {state.message}
           </p>
@@ -157,7 +164,7 @@ export function TournamentDraftForm({ organizerId }: { organizerId: string }) {
             disabled={pending}
             className="rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white disabled:opacity-50"
           >
-            {pending ? "Validating…" : "Save draft"}
+            {pending ? "Saving…" : "Save draft"}
           </button>
           <button
             type="button"
@@ -176,18 +183,15 @@ export function TournamentDraftForm({ organizerId }: { organizerId: string }) {
           </button>
         </div>
         <p className="text-xs text-slate-500">
-          Drafts validate locally with strict schemas (money in minor units, https-only URLs, IANA
-          timezones). Saving and submission are disabled until ownership and moderation boundaries
-          are approved — validation never implies persistence.
+          Drafts require a confirmed organiser. Saving creates a private draft; public discovery
+          only shows published listings after moderator approval. Registration stays external.
         </p>
       </form>
       {preview !== null ? (
         <div className="mt-4 rounded-lg border border-slate-200 bg-white p-4">
           <h2 className="text-lg font-semibold">Draft preview</h2>
           <p className="mt-2 text-sm text-slate-700">{preview}</p>
-          <p className="mt-1 text-xs text-slate-500">
-            Preview only — nothing here is published or saved.
-          </p>
+          <p className="mt-1 text-xs text-slate-500">Preview only — publish happens after review.</p>
         </div>
       ) : null}
     </div>

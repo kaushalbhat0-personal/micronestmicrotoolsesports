@@ -96,8 +96,8 @@ describe("P12 added no implementation surface", () => {
   });
 
   it("added no operational moderator surface (no actions, no new routes)", () => {
-    // P12 freeze: reports/tournaments/organizers stay non-operational.
-    // P15-M2B.4 intentionally adds bgmi-ownership/ — exclude that carve-out.
+    // P12 freeze: reports stay non-operational.
+    // Later carve-outs: P15-M2B.4 bgmi-ownership/, P27.1 organizers/, P27.2 tournaments/.
     const root = path.join(process.cwd(), "src/app/workspace/moderation");
     const stack: string[] = [root];
     const seen: string[] = [];
@@ -112,12 +112,18 @@ describe("P12 added no implementation surface", () => {
         }
       }
     }
-    const p12Surface = seen.filter((file) => !file.includes(`${path.sep}bgmi-ownership${path.sep}`));
+    const p12Surface = seen.filter(
+      (file) =>
+        !file.includes(`${path.sep}bgmi-ownership${path.sep}`) &&
+        !file.includes(`${path.sep}organizers${path.sep}`) &&
+        !file.includes(`${path.sep}tournaments${path.sep}`),
+    );
     expect(p12Surface.some((file) => file.endsWith("actions.ts"))).toBe(false);
     for (const file of p12Surface.filter((f) => !f.endsWith(".test.ts"))) {
       expect(readFileSync(file, "utf8")).not.toContain('"use server"');
     }
     expect(seen.some((file) => file.includes(`${path.sep}bgmi-ownership${path.sep}`))).toBe(true);
+    expect(seen.some((file) => file.includes(`${path.sep}tournaments${path.sep}`))).toBe(true);
   });
 
   it("keeps all three write switches OFF", () => {

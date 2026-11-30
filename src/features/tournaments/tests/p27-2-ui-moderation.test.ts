@@ -1,0 +1,238 @@
+// P27.2-B static UI / domain / form contract tests.
+// No live database authorization — RPC authority remains covered by SQL audits.
+
+import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { describe, expect, it } from "vitest";
+import {
+  ORGANIZER_WRITES_ENABLED,
+} from "@/features/organizers/server/organizer-writer";
+import { MODERATION_WRITES_ENABLED } from "@/features/moderation/server/report-writer";
+import { TOURNAMENT_WRITES_ENABLED } from "@/features/tournaments/server/tournament-writer";
+import {
+  TOURNAMENT_MODERATED_PUBLISHING_ENABLED,
+  canEditTournamentLifecycle,
+  canSubmitTournamentLifecycle,
+  canWithdrawTournamentLifecycle,
+  isTournamentModerationDecision,
+  latestReturnToDraftReason,
+  tournamentLifecycleLabel,
+} from "@/features/tournaments/domain/moderation";
+import {
+  parseCreateTournamentForm,
+  parseUpdateTournamentForm,
+} from "@/app/workspace/organizer/_lib/forms";
+
+const here = dirname(fileURLToPath(import.meta.url));
+const root = join(here, "..", "..", "..");
+
+const TOURNAMENT_BASE = {
+  organizerId: "11111111-1111-4111-8111-111111111111",
+  slug: "city-clash-cup",
+  title: "City Clash Cup",
+  gameKey: "bgmi",
+  regionCode: "india",
+  format: "team",
+  startsAt: "2026-12-01T10:00:00.000Z",
+  endsAt: "2026-12-02T18:00:00.000Z",
+  timezone: "Asia/Kolkata",
+  registrationUrl: "https://organizer.example/register",
+};
+
+describe("P27.2-B kill switches and narrow enablement", () => {
+  it("keeps broad write flags false while moderated publishing UI is enabled", () => {
+    expect(ORGANIZER_WRITES_ENABLED).toBe(false);
+    expect(TOURNAMENT_WRITES_ENABLED).toBe(false);
+    expect(MODERATION_WRITES_ENABLED).toBe(false);
+    expect(TOURNAMENT_MODERATED_PUBLISHING_ENABLED).toBe(true);
+  });
+});
+
+describe("P27.2-B lifecycle vocabulary helpers", () => {
+  it("labels submitted as Pending review without inventing DB states", () => {
+    expect(tournamentLifecycleLabel("draft")).toBe("Draft");
+    expect(tournamentLifecycleLabel("submitted")).toBe("Pending review");
+    expect(tournamentLifecycleLabel("published")).toBe("Published");
+    expect(tournamentLifecycleLabel("unpublished")).toBe("Withdrawn");
+  });
+
+  it("gates edit / submit / withdraw by lifecycle", () => {
+    expect(canEditTournamentLifecycle("draft")).toBe(true);
+    expect(canEditTournamentLifecycle("unpublished")).toBe(true);
+    expect(canEditTournamentLifecycle("submitted")).toBe(false);
+    expect(canEditTournamentLifecycle("published")).toBe(false);
+    expect(canSubmitTournamentLifecycle("draft")).toBe(true);
+    expect(canSubmitTournamentLifecycle("unpublished")).toBe(false);
+    expect(canWithdrawTournamentLifecycle("published")).toBe(true);
+    expect(canWithdrawTournamentLifecycle("draft")).toBe(false);
+  });
+
+  it("accepts only approved moderation decisions", () => {
+    expect(isTournamentModerationDecision("publish")).toBe(true);
+    expect(isTournamentModerationDecision("return_to_draft")).toBe(true);
+    expect(isTournamentModerationDecision("approve")).toBe(false);
+    expect(isTournamentModerationDecision("reject")).toBe(false);
+  });
+
+  it("surfaces latest return_to_draft reason for organiser feedback", () => {
+    expect(
+      latestReturnToDraftReason([
+        {
+          id: "1",
+          tournamentId: "t",
+          decision: "publish",
+          fromLifecycle: "submitted",
+          toLifecycle: "published",
+          reason: "Looks good",
+          createdAt: "2026-01-02T00:00:00Z",
+          reviewerId: null,
+        },
+        {
+          id: "2",
+          tournamentId: "t",
+          decision: "return_to_draft",
+          fromLifecycle: "submitted",
+          toLifecycle: "draft",
+          reason: "Fix registration URL",
+          createdAt: "2026-01-01T00:00:00Z",
+          reviewerId: null,
+        },
+      ]),
+    ).toBe("Fix registration URL");
+  });
+});
+
+describe("P27.2-B draft form validation", () => {
+  it("accepts a complete create payload", () => {
+    const parsed = parseCreateTournamentForm({ ...TOURNAMENT_BASE });
+    expect(parsed.ok).toBe(true);
+  });
+
+  it("rejects missing registration URL and protected lifecycle fields", () => {
+    expect(
+      parseCreateTournamentForm({ ...TOURNAMENT_BASE, registrationUrl: "" }).ok,
+    ).toBe(false);
+    expect(
+      parseCreateTournamentForm({
+        ...TOURNAMENT_BASE,
+        lifecycle: "published",
+      }).ok,
+    ).toBe(false);
+  });
+
+  it("accepts editable draft update fields and rejects slug/game mutation", () => {
+    const ok = parseUpdateTournamentForm("11111111-1111-4111-8111-111111111111", {
+      title: "City Clash Cup Revised",
+      regionCode: "india",
+      format: "team",
+      startsAt: TOURNAMENT_BASE.startsAt,
+      endsAt: TOURNAMENT_BASE.endsAt,
+      timezone: "Asia/Kolkata",
+      registrationUrl: "https://organizer.example/register",
+    });
+    expect(ok.ok).toBe(true);
+
+    const blocked = parseUpdateTournamentForm("11111111-1111-4111-8111-111111111111", {
+      title: "City Clash Cup Revised",
+      regionCode: "india",
+      format: "team",
+      startsAt: TOURNAMENT_BASE.startsAt,
+      endsAt: TOURNAMENT_BASE.endsAt,
+      timezone: "Asia/Kolkata",
+      registrationUrl: "https://organizer.example/register",
+      slug: "mutated-slug",
+    });
+    expect(blocked.ok).toBe(false);
+  });
+});
+
+describe("P27.2-B server integration wiring (static)", () => {
+  it("organiser actions call moderated RPC wrappers only", () => {
+    const actions = readFileSync(
+      join(root, "app", "workspace", "organizer", "actions.ts"),
+      "utf8",
+    );
+    expect(actions).toContain('from "@/features/tournaments/server/tournament-moderation"');
+    expect(actions).toContain("submitTournamentForReview");
+    expect(actions).toContain("withdrawTournament");
+    expect(actions).not.toMatch(/\.(insert|update|delete|upsert)\(/);
+  });
+
+  it("moderation server uses DEFINER RPC names from P27.2", () => {
+    const server = readFileSync(
+      join(root, "features", "tournaments", "server", "tournament-moderation.ts"),
+      "utf8",
+    );
+    expect(server).toContain('rpc("create_tournament_draft"');
+    expect(server).toContain('rpc("update_tournament_draft"');
+    expect(server).toContain('rpc("submit_tournament_for_review"');
+    expect(server).toContain('rpc("decide_tournament_moderation"');
+    expect(server).toContain('rpc("withdraw_tournament"');
+    expect(server).toContain('rpc("list_submitted_tournaments_for_moderation"');
+    expect(server).toContain('rpc("list_tournament_moderation_decisions"');
+    expect(server).toContain("requireSuperAdmin");
+  });
+
+  it("organiser tournament pages gate unverified creates and show lifecycle UX", () => {
+    const listPage = readFileSync(
+      join(root, "app", "workspace", "organizer", "tournaments", "page.tsx"),
+      "utf8",
+    );
+    const newPage = readFileSync(
+      join(root, "app", "workspace", "organizer", "tournaments", "new", "page.tsx"),
+      "utf8",
+    );
+    const editPage = readFileSync(
+      join(
+        root,
+        "app",
+        "workspace",
+        "organizer",
+        "tournaments",
+        "[id]",
+        "edit",
+        "page.tsx",
+      ),
+      "utf8",
+    );
+    const editForm = readFileSync(
+      join(
+        root,
+        "app",
+        "workspace",
+        "organizer",
+        "tournaments",
+        "_components",
+        "tournament-edit-form.tsx",
+      ),
+      "utf8",
+    );
+    expect(listPage).toContain('trustState === "confirmed"');
+    expect(listPage).toContain("tournamentLifecycleLabel");
+    expect(newPage).toContain("Organiser verification required");
+    expect(editPage).toContain("latestReturnToDraftReason");
+    expect(editForm).toContain("TournamentLifecycleActions");
+    expect(editForm).toContain("Returned to draft");
+  });
+
+  it("super-admin tournament review requires reason and uses decide RPC path", () => {
+    const card = readFileSync(
+      join(
+        root,
+        "app",
+        "workspace",
+        "moderation",
+        "tournaments",
+        "_components",
+        "tournament-review-card.tsx",
+      ),
+      "utf8",
+    );
+    expect(card).toContain('value="publish"');
+    expect(card).toContain('value="return_to_draft"');
+    expect(card).toContain("minLength={5}");
+    expect(card).toContain("Decision history");
+    expect(card).toContain("Self-approval");
+  });
+});

@@ -29,7 +29,7 @@ export function ClosingCTA({
               href={"/signup?intent=organiser&next=%2Fonboarding%2Forganiser" as "/signup"}
               variant="ghost-on-light"
             >
-              Host a tournament
+              Create organiser workspace
             </MarketingCTA>
           </div>
         </div>

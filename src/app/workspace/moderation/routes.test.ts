@@ -32,11 +32,15 @@ const routeSources = listRouteSources();
 const p10ShellSources = routeSources.filter(
   (s) =>
     !s.path.includes(`${join("moderation", "bgmi-ownership")}`) &&
-    !s.path.includes(`${join("moderation", "organizers")}`),
+    !s.path.includes(`${join("moderation", "organizers")}`) &&
+    !s.path.includes(`${join("moderation", "tournaments")}`),
 );
 const m2b4Sources = routeSources.filter((s) => s.path.includes(`${join("moderation", "bgmi-ownership")}`));
 const organiserVerificationSources = routeSources.filter((s) =>
   s.path.includes(`${join("moderation", "organizers")}`),
+);
+const tournamentModerationSources = routeSources.filter((s) =>
+  s.path.includes(`${join("moderation", "tournaments")}`),
 );
 
 const writerPath = join(
@@ -132,6 +136,34 @@ describe("Organiser verification Control Center surface", () => {
     expect(page).toContain("requireSuperAdmin");
     expect(actions).toContain("decideOrganizerVerification");
     expect(actions).not.toContain("SERVICE_ROLE");
+  });
+});
+
+describe("P27.2 tournament moderation Control Center surface", () => {
+  it("exists as an isolated super-admin review route", () => {
+    expect(tournamentModerationSources.length).toBeGreaterThan(0);
+    expect(tournamentModerationSources.some((s) => s.path.endsWith("actions.ts"))).toBe(true);
+    expect(tournamentModerationSources.some((s) => s.path.endsWith("page.tsx"))).toBe(true);
+  });
+
+  it("gates decisions through requireSuperAdmin and decideTournamentModeration", () => {
+    const page =
+      tournamentModerationSources.find((s) => s.path.endsWith("page.tsx"))?.content ?? "";
+    const actions =
+      tournamentModerationSources.find((s) => s.path.endsWith("actions.ts"))?.content ?? "";
+    expect(page).toContain("requireSuperAdmin");
+    expect(page).toContain("listSubmittedTournamentsForModeration");
+    expect(actions).toContain("decideTournamentModeration");
+    expect(actions).not.toContain("SERVICE_ROLE");
+    expect(actions).not.toMatch(/\.(insert|update|delete|upsert)\(/);
+  });
+
+  it("never embeds service-role keys or direct supabase-js clients in route modules", () => {
+    for (const { path, content } of tournamentModerationSources) {
+      expect(content, `${path}: service key`).not.toContain("SERVICE_ROLE");
+      expect(content, `${path}: direct client import`).not.toContain("@supabase/supabase-js");
+      expect(content, `${path}: createAdminClient`).not.toContain("createAdminClient");
+    }
   });
 });
 

@@ -53,11 +53,23 @@ export interface ManagedTournament {
   readonly startsAt: string;
   readonly endsAt: string;
   readonly role: OrganizerRole;
+  readonly regionCode: string;
+  readonly format: string;
+  readonly timezone: string;
+  readonly registrationUrl: string | null;
+  readonly description: string | null;
+  readonly contactInstructions: string | null;
+  readonly entryFeeMinor: number | null;
+  readonly prizePoolMinor: number | null;
+  readonly currency: string | null;
+  readonly registrationClosesAt: string | null;
+  readonly gameKey: string;
 }
 
 const MANAGED_ORGANIZER_COLUMNS = "id,slug,name,region_code,organizer_type,game_keys,trust_state";
 
-const MANAGED_TOURNAMENT_COLUMNS = "id,slug,title,organizer_id,lifecycle,starts_at,ends_at";
+const MANAGED_TOURNAMENT_COLUMNS =
+  "id,slug,title,organizer_id,lifecycle,starts_at,ends_at,region_code,format,timezone,registration_url,description,contact_instructions,entry_fee_minor,prize_pool_minor,currency,registration_closes_at,game_key";
 
 function isUuid(value: unknown): value is string {
   return (
@@ -171,29 +183,63 @@ export async function listManagedTournaments(
   const rows = ((data ?? []) as Array<Record<string, unknown>>).slice();
   const managed: ManagedTournament[] = [];
   for (const row of rows) {
-    if (
-      !isUuid(row["id"]) ||
-      typeof row["slug"] !== "string" ||
-      typeof row["title"] !== "string" ||
-      typeof row["organizer_id"] !== "string" ||
-      !isOrganizerTournamentLifecycle(row["lifecycle"]) ||
-      typeof row["starts_at"] !== "string" ||
-      typeof row["ends_at"] !== "string"
-    ) {
+    const mapped = mapManagedTournamentRow(row, role);
+    if (mapped === null) {
       throw new OrganizerDirectoryOperationError();
     }
-    managed.push({
-      id: row["id"] as string,
-      slug: row["slug"] as string,
-      title: row["title"] as string,
-      organizerId: row["organizer_id"] as string,
-      lifecycle: row["lifecycle"] as OrganizerTournamentLifecycle,
-      startsAt: row["starts_at"] as string,
-      endsAt: row["ends_at"] as string,
-      role,
-    });
+    managed.push(mapped);
   }
   return managed;
+}
+
+function mapManagedTournamentRow(
+  row: Record<string, unknown>,
+  role: OrganizerRole,
+): ManagedTournament | null {
+  if (
+    !isUuid(row["id"]) ||
+    typeof row["slug"] !== "string" ||
+    typeof row["title"] !== "string" ||
+    typeof row["organizer_id"] !== "string" ||
+    !isOrganizerTournamentLifecycle(row["lifecycle"]) ||
+    typeof row["starts_at"] !== "string" ||
+    typeof row["ends_at"] !== "string" ||
+    typeof row["region_code"] !== "string" ||
+    typeof row["format"] !== "string" ||
+    typeof row["timezone"] !== "string" ||
+    typeof row["game_key"] !== "string"
+  ) {
+    return null;
+  }
+  return {
+    id: row["id"] as string,
+    slug: row["slug"] as string,
+    title: row["title"] as string,
+    organizerId: row["organizer_id"] as string,
+    lifecycle: row["lifecycle"] as OrganizerTournamentLifecycle,
+    startsAt: row["starts_at"] as string,
+    endsAt: row["ends_at"] as string,
+    role,
+    regionCode: row["region_code"] as string,
+    format: row["format"] as string,
+    timezone: row["timezone"] as string,
+    registrationUrl:
+      typeof row["registration_url"] === "string" ? (row["registration_url"] as string) : null,
+    description: typeof row["description"] === "string" ? (row["description"] as string) : null,
+    contactInstructions:
+      typeof row["contact_instructions"] === "string"
+        ? (row["contact_instructions"] as string)
+        : null,
+    entryFeeMinor: typeof row["entry_fee_minor"] === "number" ? (row["entry_fee_minor"] as number) : null,
+    prizePoolMinor:
+      typeof row["prize_pool_minor"] === "number" ? (row["prize_pool_minor"] as number) : null,
+    currency: typeof row["currency"] === "string" ? (row["currency"] as string) : null,
+    registrationClosesAt:
+      typeof row["registration_closes_at"] === "string"
+        ? (row["registration_closes_at"] as string)
+        : null,
+    gameKey: row["game_key"] as string,
+  };
 }
 
 // Load one managed tournament by id. Invisible tournaments resolve to null.
@@ -228,26 +274,11 @@ export async function getManagedTournament(
   if (!isOrganizerRole(membership?.role)) {
     return null;
   }
-  if (
-    !isUuid(row["id"]) ||
-    typeof row["slug"] !== "string" ||
-    typeof row["title"] !== "string" ||
-    !isOrganizerTournamentLifecycle(row["lifecycle"]) ||
-    typeof row["starts_at"] !== "string" ||
-    typeof row["ends_at"] !== "string"
-  ) {
+  const mapped = mapManagedTournamentRow(row, membership?.role as OrganizerRole);
+  if (mapped === null) {
     throw new OrganizerDirectoryOperationError();
   }
-  return {
-    id: row["id"] as string,
-    slug: row["slug"] as string,
-    title: row["title"] as string,
-    organizerId: row["organizer_id"] as string,
-    lifecycle: row["lifecycle"] as OrganizerTournamentLifecycle,
-    startsAt: row["starts_at"] as string,
-    endsAt: row["ends_at"] as string,
-    role: membership?.role as OrganizerRole,
-  };
+  return mapped;
 }
 
 export function parseOrganizerSlugInput(input: unknown): string {

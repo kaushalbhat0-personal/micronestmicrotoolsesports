@@ -36,7 +36,7 @@ export function ArenaHero() {
               }
               variant="ghost-on-dark"
             >
-              Host a tournament
+              Create organiser workspace
             </MarketingCTA>
           </div>
           <p className="mt-3">
