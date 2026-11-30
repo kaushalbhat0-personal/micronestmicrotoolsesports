@@ -11,11 +11,13 @@ export const siteConfig = {
    */
   copyrightYear: 2026,
   /**
-   * Official master logo: `public/assets/Logo/Fragix Logo.png`
-   * (served as `/assets/Logo/Fragix%20Logo.png`). Favicon remains interim
+   * Official master logo artwork: `public/assets/Logo/Fragix Logo.png`
+   * (kept as the named master). Runtime/public URL must be space-free —
+   * Vercel 404s `/assets/Logo/Fragix%20Logo.png`. Served twin (identical
+   * bytes): `/assets/Logo/fragix-logo.png`. Favicon remains interim
    * geometric `src/app/icon.svg` until a dedicated icon asset is approved.
    */
   markStatus: "official-logo" as const,
-  logoSrc: "/assets/Logo/Fragix Logo.png",
-  logoHref: "/assets/Logo/Fragix%20Logo.png",
+  logoSrc: "/assets/Logo/fragix-logo.png",
+  logoHref: "/assets/Logo/fragix-logo.png",
 } as const;

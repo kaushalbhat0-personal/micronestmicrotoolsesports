@@ -89,7 +89,9 @@ describe("SiteHeaderShell — P14-D10 navigation (anonymous vs authenticated)", 
 
   it("uses the official FRAGIX logo asset in the brand mark", () => {
     const html = renderToStaticMarkup(<SiteHeaderShell signedIn={false} />);
-    expect(html).toMatch(/Fragix(%20|%2520| )Logo\.png/);
+    // Space-free public twin of master `Fragix Logo.png` (Vercel 404s the spaced path).
+    expect(html).toContain("/assets/Logo/fragix-logo.png");
+    expect(html).not.toContain("Fragix Logo.png");
     expect(html).not.toContain("#C8102E");
   });
 

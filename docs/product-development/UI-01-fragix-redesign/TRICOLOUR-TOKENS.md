@@ -17,4 +17,6 @@ Sources of truth:
 - `src/lib/share-kit/colors.ts`
 
 Official FRAGIX logo artwork is unchanged and not recoloured.
+Runtime URL: `/assets/Logo/fragix-logo.png` (identical bytes to master `Fragix Logo.png`).
+The spaced path `/assets/Logo/Fragix%20Logo.png` 404s on Vercel and must not be used at runtime.
 Green must not imply tournament publishing approval unless the listing is actually approved.

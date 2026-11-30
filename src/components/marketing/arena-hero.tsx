@@ -1,14 +1,20 @@
-// Homepage hero: carbon arena band with FRAGIX identity + player showcase.
+// Homepage hero: carbon arena band with FRAGIX identity + player spotlight.
 // Competition-led brand composition. CTAs link only to real routes.
+// Spotlight slot is injected by the page (server-fetched registry players).
 
 import Link from "next/link";
+import type { ReactNode } from "react";
 import type { Route } from "next";
 import { FragixLogo } from "@/components/brand/fragix-logo";
 import { siteConfig } from "@/config/site";
-import { DemoPlayerShowcase } from "./demo-player-showcase";
 import { MarketingCTA } from "./cta-button";
+import { VerifiedPlayerSpotlightView } from "./verified-player-spotlight";
 
-export function ArenaHero() {
+export function ArenaHero({
+  spotlight = <VerifiedPlayerSpotlightView players={[]} />,
+}: {
+  spotlight?: ReactNode;
+}) {
   return (
     <div className="bg-arena-950 w-full text-white">
       <div className="mx-auto grid w-full max-w-6xl gap-10 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-[1fr_1.15fr] lg:items-start lg:gap-12 lg:py-16">
@@ -55,7 +61,7 @@ export function ArenaHero() {
           </p>
         </div>
 
-        <DemoPlayerShowcase />
+        {spotlight}
       </div>
     </div>
   );

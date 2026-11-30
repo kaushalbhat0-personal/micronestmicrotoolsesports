@@ -10,6 +10,10 @@ import { ToolsShowcase } from "@/components/marketing/tools-showcase";
 import { siteConfig } from "@/config/site";
 import { buildMarketingCanonical } from "@/lib/canonical";
 import {
+  HomePlayerSpotlight,
+  HomePlayerSpotlightFallback,
+} from "./_components/home-player-spotlight";
+import {
   HomeTournamentShowcase,
   HomeTournamentShowcaseFallback,
 } from "./_components/home-tournament-showcase";
@@ -30,11 +34,17 @@ export const metadata: Metadata = {
   },
 };
 
-// Competitive Arena homepage. Live tournament showcase streams after shell paint.
+// Competitive Arena homepage. Spotlight + tournament showcase stream after shell paint.
 export default function HomePage() {
   return (
     <div className="marketing-sharp">
-      <ArenaHero />
+      <ArenaHero
+        spotlight={
+          <Suspense fallback={<HomePlayerSpotlightFallback />}>
+            <HomePlayerSpotlight />
+          </Suspense>
+        }
+      />
       <AudiencePathways />
       <Suspense fallback={<HomeTournamentShowcaseFallback />}>
         <HomeTournamentShowcase />

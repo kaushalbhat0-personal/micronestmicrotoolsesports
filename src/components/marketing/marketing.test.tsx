@@ -138,20 +138,16 @@ describe("Truthful labelling — no fabricated listings or verification claims",
     expect(homeHtml).not.toContain('href="#"');
   });
 
-  it("marks the fictional showcase carousel clearly, never as real players", () => {
-    // Initial slide only (single-card carousel) — not a four-up grid.
-    expect(homeHtml).toContain("ARJUN");
-    expect(homeHtml).toContain("In-Game Leader");
-    expect(homeHtml).toContain("%2Fassets%2Fdemo-players%2Fdemo-igl.webp");
-    expect(homeHtml).toContain("not a real FRAGIX player");
-    expect(homeHtml).toContain("Fictional showcase profile");
+  it("keeps player spotlight free of fictional demo identities", () => {
     expect(homeHtml).toContain("Player spotlight");
-    expect(homeHtml).toContain('aria-roledescription="carousel"');
-    expect(homeHtml).toContain('aria-label="Previous fictional showcase profile"');
-    expect(homeHtml).toContain('aria-label="Next fictional showcase profile"');
-    expect(homeHtml).toContain('aria-label="Show RAZOR"');
-    expect(homeHtml).toContain('aria-label="Show FROST"');
-    expect(homeHtml).toContain('aria-label="Show NOVA"');
+    expect(homeHtml).toContain("Be the first player featured on FRAGIX.");
+    expect(homeHtml).toContain("Create player profile");
+    expect(homeHtml).not.toContain("ARJUN");
+    expect(homeHtml).not.toContain("RAZOR");
+    expect(homeHtml).not.toContain("FROST");
+    expect(homeHtml).not.toContain("demo-players");
+    expect(homeHtml).not.toContain("Fictional showcase profile");
+    expect(homeHtml).not.toContain("FICTIONAL");
     expect(homeHtml).not.toContain("lg:grid-cols-4");
     expect(homeHtml).not.toContain("DEMO_IGL");
     expect(homeHtml).not.toContain("Illustrative specimen");

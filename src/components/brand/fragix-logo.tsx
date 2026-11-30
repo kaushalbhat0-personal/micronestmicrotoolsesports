@@ -1,5 +1,7 @@
 // Official FRAGIX logo — original artwork only.
-// Asset: public/assets/Logo/Fragix Logo.png (2000² RGBA, transparent).
+// Master file kept at: public/assets/Logo/Fragix Logo.png (2000² RGBA, transparent).
+// Public URL must be space-free: Vercel returns 404 for `/assets/Logo/Fragix%20Logo.png`.
+// Served twin (identical SHA-256): public/assets/Logo/fragix-logo.png
 // Do not crop, recolour, or redraw. Favicon remains src/app/icon.svg interim.
 
 import Image from "next/image";
@@ -7,12 +9,14 @@ import { cn } from "@/lib/cn";
 import { siteConfig } from "@/config/site";
 
 /**
- * Public path for the approved master logo (file: public/assets/Logo/Fragix Logo.png).
- * Pass the unencoded path to next/image so the optimizer encodes once (%20).
- * Browser URL equivalent: /assets/Logo/Fragix%20Logo.png
+ * Stable public path for the approved master logo.
+ * Identical bytes to `public/assets/Logo/Fragix Logo.png`.
+ * Do not use the spaced filename in runtime `src` — it 404s on Vercel.
  */
-export const FRAGIX_LOGO_SRC = "/assets/Logo/Fragix Logo.png";
-export const FRAGIX_LOGO_HREF = "/assets/Logo/Fragix%20Logo.png";
+export const FRAGIX_LOGO_SRC = "/assets/Logo/fragix-logo.png";
+/** @deprecated Spaced path — kept for docs/audit only; do not fetch at runtime. */
+export const FRAGIX_LOGO_LEGACY_HREF = "/assets/Logo/Fragix%20Logo.png";
+export const FRAGIX_LOGO_HREF = FRAGIX_LOGO_SRC;
 
 export const FRAGIX_LOGO_INTRINSIC = {
   width: 2000,
@@ -48,6 +52,8 @@ export function FragixLogo({
       width={FRAGIX_LOGO_INTRINSIC.width}
       height={FRAGIX_LOGO_INTRINSIC.height}
       priority={priority}
+      // Brand mark: serve the official PNG as-is (no optimizer re-encode/recolour).
+      unoptimized
       sizes={`${px}px`}
       className={cn("h-auto w-auto object-contain", className)}
       style={{ width: px, height: px }}
