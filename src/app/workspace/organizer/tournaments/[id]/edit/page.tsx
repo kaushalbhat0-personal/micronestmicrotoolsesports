@@ -4,12 +4,20 @@ import { notFound } from "next/navigation";
 import { UnauthenticatedError } from "@/features/player-profile/domain/app-user";
 import { OrganizerDirectoryValidationError } from "@/features/organizers/domain/organizer";
 import { getManagedTournament } from "@/features/organizers/server/organizer-workspace";
+import { latestReturnToDraftReason } from "@/features/tournaments/domain/moderation";
 import {
-  latestReturnToDraftReason,
-  tournamentLifecycleLabel,
-} from "@/features/tournaments/domain/moderation";
+  DEFAULT_DISPLAY_TIMEZONE,
+  gameKeyLabel,
+  isoInstantToWallParts,
+  minorToRupeeInput,
+  tournamentStatusLabel,
+} from "@/features/tournaments/domain/presentation";
 import { listTournamentModerationDecisions } from "@/features/tournaments/server/tournament-moderation";
 import { createClient } from "@/lib/supabase/server";
+import {
+  OrganiserWorkspaceShell,
+  WorkspacePageHeader,
+} from "../../../_components/workspace-shell";
 import { WorkspaceSignInPrompt, WorkspaceUnavailable } from "../../../_components/workspace-states";
 import { TournamentEditForm } from "../../_components/tournament-edit-form";
 
@@ -30,18 +38,18 @@ export default async function EditTournamentPage({ params }: { params: Promise<{
   } catch (error) {
     if (error instanceof UnauthenticatedError) {
       return (
-        <div className="mx-auto w-full max-w-3xl px-4 py-10 sm:px-6">
+        <OrganiserWorkspaceShell>
           <WorkspaceSignInPrompt />
-        </div>
+        </OrganiserWorkspaceShell>
       );
     }
     if (error instanceof OrganizerDirectoryValidationError) {
       notFound();
     }
     return (
-      <div className="mx-auto w-full max-w-3xl px-4 py-10 sm:px-6">
+      <OrganiserWorkspaceShell>
         <WorkspaceUnavailable />
-      </div>
+      </OrganiserWorkspaceShell>
     );
   }
   if (tournament === null) {
@@ -57,22 +65,42 @@ export default async function EditTournamentPage({ params }: { params: Promise<{
   }
 
   const canWithdrawRole = tournament.role === "owner" || tournament.role === "admin";
+  const zone =
+    tournament.timezone && tournament.timezone.length > 0
+      ? tournament.timezone
+      : DEFAULT_DISPLAY_TIMEZONE;
+  const startParts = isoInstantToWallParts(tournament.startsAt, zone);
+  const endParts = isoInstantToWallParts(tournament.endsAt, zone);
+  const closesParts = tournament.registrationClosesAt
+    ? isoInstantToWallParts(tournament.registrationClosesAt, zone)
+    : null;
 
   return (
-    <div className="mx-auto w-full max-w-3xl px-4 py-10 sm:px-6">
-      <p className="mb-4 text-sm">
-        <Link
-          href={`/workspace/organizer/tournaments?organizer=${tournament.organizerId}`}
-          className="rounded text-slate-600 underline-offset-2 hover:underline"
-        >
-          ← Back to managed tournaments
-        </Link>
-      </p>
-      <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">Manage tournament</h1>
-      <p className="mt-3 text-sm text-slate-600">
-        {tournament.title} (@{tournament.slug}) · {tournamentLifecycleLabel(tournament.lifecycle)} ·
-        your basis: {tournament.role}. Slug and game stay locked.
-      </p>
+    <OrganiserWorkspaceShell maxWidth="max-w-4xl">
+      <WorkspacePageHeader
+        title="Manage tournament"
+        description={
+          <>
+            <span className="font-semibold text-white">{tournament.title}</span>
+            <span className="text-slate-400"> · </span>
+            <span>{tournamentStatusLabel(tournament.lifecycle)}</span>
+            <span className="text-slate-400"> · </span>
+            <span className="font-mono text-slate-400">/{tournament.slug}</span>
+            <span className="mt-2 block text-slate-400">
+              Tournament URL and game stay locked. Organiser verification does not grant publishing
+              approval.
+            </span>
+          </>
+        }
+        backLink={
+          <Link
+            href={`/workspace/organizer/tournaments?organizer=${tournament.organizerId}`}
+            className="rounded text-slate-400 underline-offset-2 hover:text-white hover:underline"
+          >
+            ← Back to managed tournaments
+          </Link>
+        }
+      />
       <TournamentEditForm
         tournamentId={tournament.id}
         lifecycle={tournament.lifecycle}
@@ -86,20 +114,22 @@ export default async function EditTournamentPage({ params }: { params: Promise<{
           title: tournament.title,
           regionCode: tournament.regionCode,
           format: tournament.format,
-          startsAt: tournament.startsAt,
-          endsAt: tournament.endsAt,
-          timezone: tournament.timezone,
+          timezone: zone,
+          startsDate: startParts?.date ?? "",
+          startsTime: startParts?.time ?? "",
+          endsDate: endParts?.date ?? "",
+          endsTime: endParts?.time ?? "",
           registrationUrl: tournament.registrationUrl ?? "",
           description: tournament.description ?? "",
           contactInstructions: tournament.contactInstructions ?? "",
-          entryFeeMinor:
-            tournament.entryFeeMinor !== null ? String(tournament.entryFeeMinor) : "",
-          entryFeeCurrency: tournament.currency ?? "",
-          prizePoolMinor:
-            tournament.prizePoolMinor !== null ? String(tournament.prizePoolMinor) : "",
-          prizePoolCurrency: tournament.currency ?? "",
+          entryFeeRupees: minorToRupeeInput(tournament.entryFeeMinor),
+          prizePoolRupees: minorToRupeeInput(tournament.prizePoolMinor),
+          registrationClosesDate: closesParts?.date ?? "",
+          registrationClosesTime: closesParts?.time ?? "",
+          slug: tournament.slug,
+          gameLabel: gameKeyLabel(tournament.gameKey),
         }}
       />
-    </div>
+    </OrganiserWorkspaceShell>
   );
 }

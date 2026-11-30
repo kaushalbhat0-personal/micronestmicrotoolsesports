@@ -10,6 +10,12 @@ export const siteConfig = {
    * across server/client clocks and time zones near year boundaries.
    */
   copyrightYear: 2026,
-  /** Interim geometric mark only — final approved brand logo still required. */
-  markStatus: "interim-geometric" as const,
+  /**
+   * Official master logo: `public/assets/Logo/Fragix Logo.png`
+   * (served as `/assets/Logo/Fragix%20Logo.png`). Favicon remains interim
+   * geometric `src/app/icon.svg` until a dedicated icon asset is approved.
+   */
+  markStatus: "official-logo" as const,
+  logoSrc: "/assets/Logo/Fragix Logo.png",
+  logoHref: "/assets/Logo/Fragix%20Logo.png",
 } as const;

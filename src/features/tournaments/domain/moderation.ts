@@ -28,24 +28,12 @@ export function isTournamentModerationDecision(
   );
 }
 
-export function tournamentLifecycleLabel(lifecycle: OrganizerTournamentLifecycle): string {
-  switch (lifecycle) {
-    case "draft":
-      return "Draft";
-    case "submitted":
-      return "Pending review";
-    case "published":
-      return "Published";
-    case "unpublished":
-      return "Withdrawn";
-    case "archived":
-      return "Archived";
-    default: {
-      const _exhaustive: never = lifecycle;
-      return _exhaustive;
-    }
-  }
-}
+/** User-facing lifecycle labels — canonical implementation in presentation.ts. */
+export {
+  tournamentLifecycleLabel,
+  tournamentStatusLabel,
+  moderationDecisionLabel,
+} from "./presentation";
 
 export function canEditTournamentLifecycle(lifecycle: OrganizerTournamentLifecycle): boolean {
   return lifecycle === "draft" || lifecycle === "unpublished";
@@ -115,8 +103,17 @@ export type SubmittedTournamentQueueItem = {
   readonly organizerName: string;
   readonly organizerSlug: string | null;
   readonly lifecycle: OrganizerTournamentLifecycle;
+  readonly gameKey: string;
+  readonly regionCode: string;
+  readonly format: string;
+  readonly timezone: string;
   readonly startsAt: string;
   readonly endsAt: string;
+  readonly entryFeeMinor: number | null;
+  readonly prizePoolMinor: number | null;
+  readonly currency: string | null;
+  readonly description: string | null;
+  readonly contactInstructions: string | null;
   readonly registrationUrl: string | null;
   readonly submissionVersion: number;
   readonly updatedAt: string;

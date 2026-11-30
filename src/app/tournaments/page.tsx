@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import {
-  DirectoryHero,
   DirectoryPageShell,
   InvalidFiltersBanner,
 } from "@/components/shared/directory-shell";
@@ -22,19 +21,13 @@ const directoryCopy = buildTournamentsMetadata();
 export const metadata: Metadata = {
   title: directoryCopy.title,
   description: directoryCopy.description,
-  // Tournament discovery defaults to noindex (same posture as the player
-  // and team directories): query-filtered URLs are never indexed.
   robots: { index: false, follow: true },
   ...(buildTournamentsCanonicalUrl("/tournaments") === undefined
     ? {}
     : { alternates: { canonical: buildTournamentsCanonicalUrl("/tournaments") } }),
 };
 
-// Public tournament directory (P3). Thin orchestration only: parse the
-// shareable URL query state, render the shell, stream the results block.
-// All tournament data flows through TournamentReader (PROPOSED masked RPC
-// pair, no migration exists): no base-table reads, no elevated database
-// client, no new RPCs, no invented rows.
+// Public tournament directory. Thin orchestration only.
 export default async function TournamentsPage({
   searchParams,
 }: {
@@ -45,11 +38,21 @@ export default async function TournamentsPage({
   return (
     <DirectoryPageShell>
       <PageViewTracker eventName="tournament_directory_viewed" />
-      <DirectoryHero
-        eyebrow="Tournaments"
-        title="Compete"
-        lede="Discover tournaments and understand whether you can participate — entry terms, eligibility, and registration handoff up front."
-      />
+      <div className="overflow-hidden bg-arena-950 text-white">
+        <div className="border-b-2 border-accent-600 px-4 py-8 sm:px-6">
+          <p className="flex items-center gap-2 text-xs font-bold tracking-[0.18em] text-accent-300 uppercase">
+            <span aria-hidden="true" className="inline-block h-3 w-1 bg-accent-600" />
+            Compete
+          </p>
+          <h1 className="font-display mt-2 text-3xl font-extrabold tracking-tight uppercase sm:text-4xl">
+            Tournament discovery
+          </h1>
+          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-300">
+            Find published competitions, compare entry terms and prize pools, and open registration
+            on the organiser&apos;s site when you are ready.
+          </p>
+        </div>
+      </div>
 
       <div className="mt-6">
         <DirectoryFilterDisclosure activeCount={activeCount}>

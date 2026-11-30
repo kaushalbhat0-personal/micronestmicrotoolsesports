@@ -1,11 +1,19 @@
-// Homepage competition section (P25.1).
-// FRAGIX discovers tournaments — it does not run brackets, live scoring, or escrow.
-// Homepage stays honest: no invented live listings or counts.
+// Homepage competition section (presentational).
+// Live data is fetched by the homepage route shell — marketing never imports
+// Supabase clients or tournament readers.
 
+import { TournamentCard } from "@/app/tournaments/_components/tournament-card";
+import type { PublicTournamentCard } from "@/features/tournaments/domain/public-card";
 import { MarketingCTA } from "./cta-button";
 import { MarketingSection } from "./section";
 
-export function TournamentShowcase() {
+export function TournamentShowcaseView({
+  cards,
+  loadFailed = false,
+}: {
+  cards: ReadonlyArray<PublicTournamentCard>;
+  loadFailed?: boolean;
+}) {
   return (
     <MarketingSection
       id="tournaments"
@@ -14,13 +22,30 @@ export function TournamentShowcase() {
       title="The next match starts here."
       lede="Explore competitive opportunities, discover tournaments and follow the action as the FRAGIX ecosystem grows."
     >
-      <p
-        role="status"
-        className="border border-white/15 bg-arena-900 px-4 py-3 text-sm leading-relaxed text-slate-300"
-      >
-        No tournaments listed yet. Check back as the competition grows — or browse the directory for
-        newly published events.
-      </p>
+      {loadFailed ? (
+        <p
+          role="alert"
+          className="border border-white/15 bg-arena-900 px-4 py-3 text-sm leading-relaxed text-slate-300"
+        >
+          Tournament listings are temporarily unavailable. Browse the directory to try again.
+        </p>
+      ) : cards.length === 0 ? (
+        <p
+          role="status"
+          className="border border-white/15 bg-arena-900 px-4 py-3 text-sm leading-relaxed text-slate-300"
+        >
+          No tournaments listed yet. Check back as the competition grows — or browse the directory
+          for newly published events.
+        </p>
+      ) : (
+        <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+          {cards.map((card) => (
+            <li key={card.slug} className="min-w-0">
+              <TournamentCard card={card} compact />
+            </li>
+          ))}
+        </ul>
+      )}
       <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
         <MarketingCTA href="/tournaments">Explore tournaments</MarketingCTA>
         <MarketingCTA
@@ -36,4 +61,9 @@ export function TournamentShowcase() {
       </p>
     </MarketingSection>
   );
+}
+
+/** @deprecated Prefer TournamentShowcaseView — kept for older imports. */
+export function TournamentShowcase() {
+  return <TournamentShowcaseView cards={[]} />;
 }

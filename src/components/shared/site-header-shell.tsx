@@ -3,7 +3,7 @@
 // discovery destinations under one "Discover" menu. Top-level row is now
 // Brand | Discover ▾ · Tournaments · News · Tools · About | Auth actions.
 // P0-5: workspace links reflect server-derived identity capabilities.
-// Carbon Competitive Arena treatment (arena-950 band, crimson signup).
+// Carbon Competitive Arena treatment (arena-950 band, brand-orange signup).
 // No PII props: only booleans + hrefs cross the boundary.
 
 "use client";
@@ -11,6 +11,7 @@
 import type { Route } from "next";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { FragixLogo } from "@/components/brand/fragix-logo";
 import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/cn";
 
@@ -41,12 +42,7 @@ function BrandMark() {
       className="flex min-h-[44px] items-center gap-2.5 rounded-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
       aria-label={`${siteConfig.name} — home`}
     >
-      {/* Interim geometric F mark — matches src/app/icon.svg; final logo TBD. */}
-      <svg aria-hidden="true" width="28" height="28" viewBox="0 0 28 28" className="shrink-0">
-        <rect width="28" height="28" rx="3" fill="#FFFFFF" />
-        <path d="M8 7h12v3H11v3.5h7.5v3H11V21H8V7z" fill="#0A0E14" />
-        <rect x="8" y="21" width="12" height="2.5" fill="#C8102E" />
-      </svg>
+      <FragixLogo size="sm" priority alt="" className="shrink-0" />
       <span className="font-display text-lg font-extrabold tracking-tight uppercase">
         {siteConfig.name}
       </span>

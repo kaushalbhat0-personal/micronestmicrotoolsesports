@@ -87,6 +87,12 @@ describe("SiteHeaderShell — P14-D10 navigation (anonymous vs authenticated)", 
     expect(html).not.toContain("Opportunities");
   });
 
+  it("uses the official FRAGIX logo asset in the brand mark", () => {
+    const html = renderToStaticMarkup(<SiteHeaderShell signedIn={false} />);
+    expect(html).toMatch(/Fragix(%20|%2520| )Logo\.png/);
+    expect(html).not.toContain("#C8102E");
+  });
+
   it("shows Control Center only when server-derived isSuperAdmin is true", () => {
     const ordinary = renderToStaticMarkup(<SiteHeaderShell signedIn={true} />);
     expect(ordinary).not.toContain("Control Center");

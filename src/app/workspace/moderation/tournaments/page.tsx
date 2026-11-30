@@ -110,32 +110,48 @@ export default async function ModerationTournamentsPage() {
   return (
     <div className="min-h-[70vh] bg-arena-950 text-white">
       <div className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6">
-        <p className="flex items-center gap-2 text-[11px] font-bold tracking-[0.18em] text-accent-300 uppercase">
-          <span aria-hidden="true" className="inline-block h-3 w-1 bg-accent-600" />
-          Control Center
-        </p>
-        <h1 className="font-display mt-2 text-2xl font-extrabold tracking-tight uppercase sm:text-3xl">
-          Tournament reviews
-        </h1>
-        <p className="mt-2 max-w-2xl text-sm text-slate-400">
-          Review submitted listings. Approve publishes to discovery; return to draft with a reason.
-          Organiser verification is a separate queue. Self-approval is blocked in the database.
-        </p>
+        <header className="border-b-2 border-accent-600 pb-6">
+          <p className="flex items-center gap-2 text-[11px] font-bold tracking-[0.18em] text-accent-300 uppercase">
+            <span aria-hidden="true" className="inline-block h-3 w-1 bg-accent-600" />
+            Control Center
+          </p>
+          <h1 className="font-display mt-2 text-2xl font-extrabold tracking-tight uppercase sm:text-3xl">
+            Tournament reviews
+          </h1>
+          <p className="mt-2 max-w-2xl text-sm text-slate-400">
+            Review submitted listings. Approve publishes to discovery; return for changes with a
+            reason. Organiser verification is a separate queue. Self-approval is blocked in the
+            database.
+          </p>
+          {loadError === null ? (
+            <p className="mt-4 text-sm text-slate-300" role="status">
+              {queue.length === 0
+                ? "No tournaments pending review."
+                : `${queue.length} ${queue.length === 1 ? "tournament" : "tournaments"} pending review.`}
+            </p>
+          ) : null}
+        </header>
         <div className="mt-6">
           <AdminNav />
         </div>
 
         {loadError !== null ? (
-          <p className="mt-8 text-sm text-amber-300" role="alert">
-            {loadError}
-          </p>
+          <div
+            role="alert"
+            className="mt-8 border border-amber-500/40 bg-amber-500/10 p-6 text-sm text-amber-100"
+          >
+            <h2 className="font-display text-lg font-extrabold tracking-tight uppercase">
+              Queue unavailable
+            </h2>
+            <p className="mt-2">{loadError}</p>
+          </div>
         ) : queue.length === 0 ? (
-          <div className="mt-8 rounded-none border border-white/10 bg-arena-900 p-6" role="status">
+          <div className="mt-8 rounded-none border border-dashed border-white/20 bg-arena-900 p-6" role="status">
             <h2 className="font-display text-lg font-extrabold tracking-tight uppercase">
               No submissions waiting
             </h2>
             <p className="mt-2 text-sm text-slate-400">
-              When confirmed organisers submit drafts, they appear here for publish or return-to-draft
+              When confirmed organisers submit drafts, they appear here for approve or return-for-changes
               decisions.
             </p>
           </div>

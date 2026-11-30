@@ -189,7 +189,7 @@ export interface RouteMetadata {
 // Directory metadata: static copy only, no projection data, no PII.
 export function buildTournamentsMetadata(): RouteMetadata {
   return {
-    title: "Tournament directory",
+    title: "Tournament discovery",
     description: "Discover FRAGIX tournaments by game, region, status or name.",
   };
 }
@@ -197,14 +197,13 @@ export function buildTournamentsMetadata(): RouteMetadata {
 // Detail metadata derived ONLY from the public tournament card
 // (generateMetadata from projection only — no private value can leak here).
 export function buildTournamentDetailMetadata(card: PublicTournamentDetail): RouteMetadata {
-  const title = `${card.title} (@${card.slug})`;
+  const title = card.title;
   if (card.description !== null && card.description.trim() !== "") {
     return { title, description: card.description.trim().slice(0, 160) };
   }
-  const bits = [card.game_key, card.region_code, card.status];
   return {
     title,
-    description: `Tournament listing for ${card.title} (@${card.slug}): ${bits.join(" · ")}.`,
+    description: `Competition listing for ${card.title} on FRAGIX.`,
   };
 }
 

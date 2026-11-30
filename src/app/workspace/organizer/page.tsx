@@ -13,10 +13,19 @@ import {
 } from "@/features/organizers/server/organizer-verification";
 import type { OrganizerVerificationStatusView } from "@/features/organizers/domain/verification";
 import { ORGANIZER_VERIFICATION_ENABLED } from "@/features/organizers/domain/verification";
+import {
+  isOrganizerTrustState,
+  organizerTrustLabel,
+} from "@/features/organizers/domain/trust";
 import { createClient } from "@/lib/supabase/server";
 import { PageViewTracker } from "@/features/product-analytics/components/page-view-tracker";
+import { Badge } from "@/components/ui";
 import { OrganiserWorkspaceNav } from "./_components/workspace-nav";
 import { OrganiserVerificationSection } from "./_components/verification-section";
+import {
+  OrganiserWorkspaceShell,
+  WorkspacePageHeader,
+} from "./_components/workspace-shell";
 import {
   WorkspaceEmptyOrganizers,
   WorkspaceSignInPrompt,
@@ -55,6 +64,30 @@ function pickActiveOrganizer(
   return null;
 }
 
+function trustBadgeTone(
+  trustState: string,
+): "success" | "warning" | "neutral" | "danger" | "info" {
+  if (trustState === "confirmed") return "success";
+  if (trustState === "submitted" || trustState === "under_review") return "info";
+  if (trustState === "rejected" || trustState === "revoked") return "danger";
+  if (trustState === "expired") return "warning";
+  return "neutral";
+}
+
+function formatTrust(trustState: string): string {
+  if (isOrganizerTrustState(trustState)) {
+    return organizerTrustLabel(trustState);
+  }
+  return "Verification status unavailable";
+}
+
+function formatRole(role: string): string {
+  if (role === "owner") return "Owner";
+  if (role === "admin") return "Admin";
+  if (role === "staff") return "Staff";
+  return role;
+}
+
 function OrganiserOverview({
   organizer,
   verification,
@@ -63,51 +96,58 @@ function OrganiserOverview({
   verification: OrganizerVerificationStatusView | null;
 }) {
   return (
-    <section
-      aria-labelledby="organiser-overview-heading"
-      className="mt-6 rounded-lg border border-slate-200 bg-white p-4 sm:p-6"
-    >
-      <OrganiserWorkspaceNav organizerId={organizer.id} />
-      <div className="mt-6">
-        <p className="text-xs font-bold tracking-[0.18em] text-accent-600 uppercase">Overview</p>
-        <h2 id="organiser-overview-heading" className="font-display mt-2 text-xl font-extrabold tracking-tight uppercase">
+    <section aria-labelledby="organiser-overview-heading" className="mt-6">
+      <OrganiserWorkspaceNav organizerId={organizer.id} active="overview" />
+      <div className="mt-6 border border-white/10 bg-arena-900 p-4 sm:p-6">
+        <p className="text-xs font-bold tracking-[0.18em] text-accent-300 uppercase">Overview</p>
+        <h2
+          id="organiser-overview-heading"
+          className="font-display mt-2 text-xl font-extrabold tracking-tight uppercase"
+        >
           {organizer.name}
         </h2>
-        <p className="mt-2 text-sm text-slate-600">
-          @{organizer.slug} · Role: <span className="font-medium text-slate-900">{organizer.role}</span>{" "}
-          · Trust: {organizer.trustState}
+        <div className="mt-3 flex flex-wrap items-center gap-2 text-sm text-slate-300">
+          <span className="font-mono text-slate-400">@{organizer.slug}</span>
+          <span aria-hidden="true">·</span>
+          <span>{formatRole(organizer.role)}</span>
+          <Badge tone={trustBadgeTone(organizer.trustState)} className="normal-case tracking-normal">
+            {formatTrust(organizer.trustState)}
+          </Badge>
+        </div>
+        <p className="mt-3 text-xs text-slate-400">
+          Organiser verification does not automatically grant tournament publishing approval.
         </p>
       </div>
 
-      <div className="mt-6 grid gap-4 sm:grid-cols-2">
-        <div className="rounded-md border border-slate-200 bg-slate-50 p-4">
-          <h3 className="text-sm font-semibold text-slate-900">Next steps</h3>
-          <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-slate-600">
+      <div className="mt-4 grid gap-4 sm:grid-cols-2">
+        <div className="border border-white/10 bg-arena-900 p-4">
+          <h3 className="text-sm font-semibold text-white">Next steps</h3>
+          <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-slate-300">
             <li>Keep your public organiser identity accurate.</li>
             <li>
               Confirm verification before drafting tournaments. Native registration is not
-              available — listings use external registration URLs only.
+              available — listings use external registration links only.
             </li>
             <li>
               Share your public profile when ready:{" "}
               <Link
                 href={`/organizers/${organizer.slug}` as Route}
-                className="font-semibold text-accent-600 underline-offset-4 hover:underline"
+                className="font-semibold text-accent-300 underline-offset-4 hover:underline"
               >
                 /organizers/{organizer.slug}
               </Link>
             </li>
           </ul>
         </div>
-        <div className="rounded-md border border-slate-200 bg-slate-50 p-4">
-          <h3 className="text-sm font-semibold text-slate-900">Tournaments</h3>
-          <p className="mt-2 text-sm text-slate-600">
-            Confirmed organisers can draft listings and submit them for Super Admin review.
-            Public discovery stays published-only.
+        <div className="border border-white/10 bg-arena-900 p-4">
+          <h3 className="text-sm font-semibold text-white">Tournaments</h3>
+          <p className="mt-2 text-sm text-slate-300">
+            Confirmed organisers can draft listings and submit them for Super Admin review. Public
+            discovery stays published-only.
           </p>
           <Link
             href={`/workspace/organizer/tournaments?organizer=${organizer.id}` as Route}
-            className="mt-3 inline-flex min-h-[44px] items-center text-sm font-semibold text-accent-600 underline-offset-4 hover:underline"
+            className="mt-3 inline-flex min-h-[44px] items-center text-sm font-semibold text-accent-300 underline-offset-4 hover:underline"
           >
             Manage tournaments
           </Link>
@@ -124,22 +164,30 @@ function OrganiserOverview({
 function OrganiserSelector({ organizers }: { organizers: ManagedOrganizer[] }) {
   return (
     <div className="mt-6">
-      <p role="status" className="text-sm text-slate-600">
+      <p role="status" className="text-sm text-slate-300">
         Select an organiser workspace. You manage {organizers.length} profiles.
       </p>
-      <ul className="mt-4 grid gap-4">
+      <ul className="mt-4 grid gap-3">
         {organizers.map((organizer) => (
-          <li key={organizer.id} className="rounded-lg border border-slate-200 bg-white p-4">
-            <div className="flex flex-wrap items-start justify-between gap-2">
+          <li key={organizer.id} className="border border-white/10 bg-arena-900 p-4">
+            <div className="flex flex-wrap items-start justify-between gap-3">
               <div className="min-w-0">
-                <h2 className="text-base font-semibold">{organizer.name}</h2>
-                <p className="mt-1 text-sm text-slate-600">
-                  @{organizer.slug} · {organizer.role} · {organizer.trustState}
+                <h2 className="text-base font-semibold text-white">{organizer.name}</h2>
+                <p className="mt-1 flex flex-wrap items-center gap-2 text-sm text-slate-300">
+                  <span className="font-mono text-slate-400">@{organizer.slug}</span>
+                  <span aria-hidden="true">·</span>
+                  <span>{formatRole(organizer.role)}</span>
+                  <Badge
+                    tone={trustBadgeTone(organizer.trustState)}
+                    className="normal-case tracking-normal"
+                  >
+                    {formatTrust(organizer.trustState)}
+                  </Badge>
                 </p>
               </div>
               <Link
                 href={`/workspace/organizer?organizer=${organizer.id}` as Route}
-                className="rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white"
+                className="inline-flex min-h-[44px] items-center bg-accent-600 px-4 text-sm font-bold tracking-wide text-white uppercase hover:bg-accent-700"
               >
                 Open workspace
               </Link>
@@ -147,11 +195,11 @@ function OrganiserSelector({ organizers }: { organizers: ManagedOrganizer[] }) {
           </li>
         ))}
       </ul>
-      <p className="mt-4 text-sm text-slate-600">
+      <p className="mt-4 text-sm text-slate-300">
         Need another profile?{" "}
         <Link
           href={"/onboarding/organiser" as Route}
-          className="font-semibold text-accent-600 underline-offset-4 hover:underline"
+          className="font-semibold text-accent-300 underline-offset-4 hover:underline"
         >
           Create organiser
         </Link>
@@ -198,7 +246,6 @@ async function WorkspaceBody({
     try {
       const ctx = await resolveOrganizerContext(client, requestedOrganizerId);
       if (ctx === null) {
-        // Not a member (or missing): fall back to selector / single without leaking existence.
         const active = pickActiveOrganizer(organizers, undefined);
         if (active) {
           return (
@@ -245,18 +292,12 @@ export default async function OrganizerWorkspacePage({
   const requested = typeof params.organizer === "string" ? params.organizer : undefined;
 
   return (
-    <div className="mx-auto w-full max-w-3xl overflow-x-clip px-4 py-10 sm:px-6">
+    <OrganiserWorkspaceShell>
       <PageViewTracker eventName="organiser_workspace_viewed" />
-      <p className="flex items-center gap-2 text-xs font-bold tracking-[0.18em] text-accent-600 uppercase">
-        <span aria-hidden="true" className="inline-block h-3 w-1 bg-accent-600" />
-        Workspace
-      </p>
-      <h1 className="font-display mt-2 text-2xl font-extrabold tracking-tight uppercase sm:text-3xl">
-        Organiser workspace
-      </h1>
-      <p className="mt-3 text-sm text-slate-600">
-        Organiser profiles you own or administer. Membership and role are enforced on the server.
-      </p>
+      <WorkspacePageHeader
+        title="Organiser workspace"
+        description="Organiser profiles you own or administer. Membership and role are enforced on the server."
+      />
       <Suspense fallback={<WorkspaceSkeleton />}>
         {requested === undefined ? (
           <WorkspaceBody />
@@ -264,6 +305,6 @@ export default async function OrganizerWorkspacePage({
           <WorkspaceBody requestedOrganizerId={requested} />
         )}
       </Suspense>
-    </div>
+    </OrganiserWorkspaceShell>
   );
 }

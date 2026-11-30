@@ -3,6 +3,7 @@
 
 import Link from "next/link";
 import type { Route } from "next";
+import { FragixLogo } from "@/components/brand/fragix-logo";
 import { siteConfig } from "@/config/site";
 
 const footerLinks = [
@@ -29,12 +30,17 @@ export function SiteFooter() {
       <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6">
         <div className="grid gap-8 md:grid-cols-[1.2fr_1fr]">
           <div className="min-w-0">
-            <p className="font-display text-lg font-extrabold tracking-tight uppercase">
-              {siteConfig.name}
-            </p>
-            <p className="mt-1 text-xs font-bold tracking-[0.16em] text-accent-300 uppercase">
-              {siteConfig.tagline}
-            </p>
+            <div className="flex items-center gap-3">
+              <FragixLogo size="md" alt="" className="shrink-0" />
+              <div>
+                <p className="font-display text-lg font-extrabold tracking-tight uppercase">
+                  {siteConfig.name}
+                </p>
+                <p className="mt-1 text-xs font-bold tracking-[0.16em] text-accent-300 uppercase">
+                  {siteConfig.tagline}
+                </p>
+              </div>
+            </div>
             <p className="mt-3 max-w-md text-sm leading-relaxed text-slate-300">
               A competitive esports platform connecting players, teams and tournament organisers —
               starting with BGMI.

@@ -59,15 +59,15 @@ describe("DemoPlayerShowcase — initial single-card carousel", () => {
 describe("ArenaHero — CTAs preserved with carousel showcase", () => {
   const html = renderToStaticMarkup(<ArenaHero />);
 
-  it("keeps player and organiser signup CTAs plus tournament discovery", () => {
-    expect(html).toContain("Join as a player");
-    expect(html).toContain("Create organiser workspace");
+  it("keeps tournament discovery, player discovery and organiser entry CTAs", () => {
     expect(html).toContain("Explore tournaments");
-    expect(html).toContain("/signup?intent=player");
+    expect(html).toContain("Discover players");
+    expect(html).toContain("Create an organiser workspace");
+    expect(html).toContain('href="/tournaments"');
+    expect(html).toContain('href="/players"');
     expect(html).toContain(
       "/signup?intent=organiser&amp;next=%2Fonboarding%2Forganiser",
     );
-    expect(html).toContain('href="/tournaments"');
   });
 
   it("embeds the single-player carousel, not a four-up grid", () => {

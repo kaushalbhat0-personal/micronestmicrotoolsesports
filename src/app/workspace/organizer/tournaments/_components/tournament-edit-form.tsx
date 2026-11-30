@@ -1,46 +1,45 @@
 "use client";
 
 import { useActionState } from "react";
+import { Button } from "@/components/ui";
 import { updateTournamentDraftAction } from "../../actions";
 import type { OrganizerWorkspaceActionState } from "../../_lib/boundary";
 import { TournamentLifecycleActions } from "./tournament-lifecycle-actions";
 import type { OrganizerTournamentLifecycle } from "@/features/organizers/domain/permissions";
 import { canEditTournamentLifecycle } from "@/features/tournaments/domain/moderation";
+import { tournamentStatusLabel } from "@/features/tournaments/domain/presentation";
+import {
+  DateTimeFields,
+  DescriptionField,
+  FormBanner,
+  FormSection,
+  FormatSelect,
+  RegionSelect,
+  TextField,
+  TimezoneSelect,
+} from "./tournament-form-fields";
 
 const initialState: OrganizerWorkspaceActionState = { ok: false, message: "" };
 
-function Field({
-  label,
-  name,
-  defaultValue,
-  type,
-  hint,
-  required,
-}: {
-  label: string;
-  name: string;
-  defaultValue?: string;
-  type?: string;
-  hint?: string;
-  required?: boolean;
-}) {
-  return (
-    <label className="grid gap-1 text-sm">
-      <span className="font-medium text-slate-700">
-        {label}
-        {required ? " *" : ""}
-      </span>
-      <input
-        name={name}
-        defaultValue={defaultValue}
-        type={type ?? "text"}
-        required={required}
-        className="rounded-md border border-slate-300 px-3 py-2"
-      />
-      {hint !== undefined ? <span className="text-xs text-slate-500">{hint}</span> : null}
-    </label>
-  );
-}
+export type TournamentEditFormInitial = {
+  title: string;
+  regionCode: string;
+  format: string;
+  timezone: string;
+  startsDate: string;
+  startsTime: string;
+  endsDate: string;
+  endsTime: string;
+  registrationUrl: string;
+  description: string;
+  contactInstructions: string;
+  entryFeeRupees: string;
+  prizePoolRupees: string;
+  registrationClosesDate: string;
+  registrationClosesTime: string;
+  slug: string;
+  gameLabel: string;
+};
 
 export function TournamentEditForm({
   tournamentId,
@@ -53,157 +52,204 @@ export function TournamentEditForm({
   lifecycle: OrganizerTournamentLifecycle;
   canWithdrawRole: boolean;
   rejectionReason: string | null;
-  initial: {
-    title: string;
-    regionCode: string;
-    format: string;
-    startsAt: string;
-    endsAt: string;
-    timezone: string;
-    registrationUrl: string;
-    description: string;
-    contactInstructions: string;
-    entryFeeMinor: string;
-    entryFeeCurrency: string;
-    prizePoolMinor: string;
-    prizePoolCurrency: string;
-  };
+  initial: TournamentEditFormInitial;
 }) {
   const [state, action, pending] = useActionState(updateTournamentDraftAction, initialState);
   const editable = canEditTournamentLifecycle(lifecycle);
 
   return (
-    <div className="mt-6">
+    <div className="mt-6 grid gap-4">
       {rejectionReason !== null && lifecycle === "draft" ? (
-        <div
-          role="status"
-          className="mb-4 rounded-md border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-950"
-        >
-          <p className="font-semibold">Returned to draft</p>
-          <p className="mt-1">{rejectionReason}</p>
-          <p className="mt-2 text-amber-900">
-            Revise the listing below, then submit again for review.
-          </p>
-        </div>
+        <FormBanner tone="warning" title="Returned to draft">
+          <p>{rejectionReason}</p>
+          <p className="mt-2">Revise the listing below, then submit again for review.</p>
+        </FormBanner>
       ) : null}
 
       {lifecycle === "submitted" ? (
-        <p
-          role="status"
-          className="mb-4 rounded-md border border-sky-200 bg-sky-50 px-4 py-3 text-sm text-sky-950"
-        >
+        <FormBanner tone="info">
           Pending review — editing is locked until a moderator decides. Organiser verification is
           separate from tournament approval.
-        </p>
+        </FormBanner>
+      ) : null}
+
+      {!editable ? (
+        <FormBanner tone="info">
+          Status: {tournamentStatusLabel(lifecycle)}. Field edits are locked for this status.
+          Lifecycle changes use the actions below.
+        </FormBanner>
       ) : null}
 
       {editable ? (
-        <form
-          action={action}
-          className="grid gap-4 rounded-lg border border-slate-200 bg-white p-4"
-        >
+        <form action={action} className="grid gap-4">
           <input type="hidden" name="tournament_id" value={tournamentId} />
-          <p className="rounded-md border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-600">
-            Locked through edits: slug and game. Lifecycle changes go through submit, withdraw, or
-            moderator decision — not this form.
-          </p>
-          <Field label="Tournament title" name="title" defaultValue={initial.title} required />
-          <div className="grid gap-4 sm:grid-cols-2">
-            <Field
-              label="Region code"
-              name="regionCode"
-              defaultValue={initial.regionCode}
+          <input type="hidden" name="entryFeeCurrency" value="INR" />
+          <input type="hidden" name="prizePoolCurrency" value="INR" />
+
+          <FormSection
+            id="basics-heading"
+            title="1. Tournament basics"
+            description="The public URL and game stay locked after creation — editing the title will not rename the URL."
+          >
+            <TextField
+              id="title"
+              label="Tournament title"
+              name="title"
+              defaultValue={initial.title}
               required
-              hint="BGMI vocabulary regions only."
             />
-            <label className="grid gap-1 text-sm">
-              <span className="font-medium text-slate-700">Format *</span>
-              <select
-                name="format"
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div className="min-w-0 space-y-1.5">
+                <p className="text-sm font-semibold text-slate-200">Public URL</p>
+                <p className="min-h-[44px] break-all border border-white/15 bg-arena-950 px-3 py-2 font-mono text-sm text-slate-300">
+                  /tournaments/{initial.slug}
+                </p>
+                <p className="text-xs text-slate-400">
+                  Generated when this draft was created. Stable across edits, withdraw, and resubmit.
+                </p>
+              </div>
+              <div className="min-w-0 space-y-1.5">
+                <p className="text-sm font-semibold text-slate-200">Game</p>
+                <p className="min-h-[44px] border border-white/15 bg-arena-950 px-3 py-2 text-sm text-white">
+                  {initial.gameLabel}
+                </p>
+              </div>
+            </div>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <RegionSelect
+                id="regionCode"
+                name="regionCode"
+                defaultValue={initial.regionCode}
                 required
+              />
+              <FormatSelect
+                id="format"
+                name="format"
                 defaultValue={initial.format}
-                className="rounded-md border border-slate-300 px-3 py-2"
-              >
-                <option value="team">Teams</option>
-                <option value="individual">Individual players</option>
-                <option value="both">Teams and individual players</option>
-              </select>
-            </label>
-          </div>
-          <div className="grid gap-4 sm:grid-cols-2">
-            <Field
-              label="Starts at (UTC ISO)"
-              name="startsAt"
-              defaultValue={initial.startsAt}
+                required
+              />
+            </div>
+          </FormSection>
+
+          <FormSection
+            id="schedule-heading"
+            title="2. Schedule and timing"
+            description="Times are shown in your selected zone and stored as precise instants."
+          >
+            <TimezoneSelect
+              id="timezone"
+              name="timezone"
+              defaultValue={initial.timezone}
               required
             />
-            <Field label="Ends at (UTC ISO)" name="endsAt" defaultValue={initial.endsAt} required />
-          </div>
-          <Field
-            label="Timezone (IANA)"
-            name="timezone"
-            defaultValue={initial.timezone}
-            required
-            hint="Display-only. Must be a valid IANA timezone."
-          />
-          <div className="grid gap-4 sm:grid-cols-2">
-            <Field
-              label="Entry fee (minor units)"
-              name="entryFeeMinor"
-              defaultValue={initial.entryFeeMinor}
+            <DateTimeFields
+              dateId="startsDate"
+              timeId="startsTime"
+              dateName="startsDate"
+              timeName="startsTime"
+              label="Starts"
+              required
+              defaultDate={initial.startsDate}
+              defaultTime={initial.startsTime}
+              hint="Start must be before the end."
             />
-            <Field
-              label="Entry fee currency (ISO)"
-              name="entryFeeCurrency"
-              defaultValue={initial.entryFeeCurrency}
+            <DateTimeFields
+              dateId="endsDate"
+              timeId="endsTime"
+              dateName="endsDate"
+              timeName="endsTime"
+              label="Ends"
+              required
+              defaultDate={initial.endsDate}
+              defaultTime={initial.endsTime}
             />
-          </div>
-          <div className="grid gap-4 sm:grid-cols-2">
-            <Field
-              label="Prize pool (minor units)"
-              name="prizePoolMinor"
-              defaultValue={initial.prizePoolMinor}
+          </FormSection>
+
+          <FormSection
+            id="prize-heading"
+            title="3. Prize and entry"
+            description="Amounts in Indian Rupees. Blank = not disclosed. 0 = free entry."
+          >
+            <div className="grid gap-4 sm:grid-cols-2">
+              <TextField
+                id="entryFeeRupees"
+                label="Entry fee"
+                name="entryFeeRupees"
+                optional
+                prefix="₹"
+                inputMode="decimal"
+                defaultValue={initial.entryFeeRupees}
+                placeholder="0 or leave blank"
+                hint="Blank means not disclosed; 0 means free."
+              />
+              <TextField
+                id="prizePoolRupees"
+                label="Prize pool"
+                name="prizePoolRupees"
+                optional
+                prefix="₹"
+                inputMode="decimal"
+                defaultValue={initial.prizePoolRupees}
+                placeholder="Leave blank if not disclosed"
+              />
+            </div>
+          </FormSection>
+
+          <FormSection id="registration-heading" title="4. Registration">
+            <TextField
+              id="registrationUrl"
+              label="Registration link"
+              name="registrationUrl"
+              defaultValue={initial.registrationUrl}
+              required
+              type="url"
+              inputMode="url"
+              hint="Must be https. External registration only."
             />
-            <Field
-              label="Prize currency (ISO)"
-              name="prizePoolCurrency"
-              defaultValue={initial.prizePoolCurrency}
+            <TextField
+              id="contactInstructions"
+              label="Contact instructions"
+              name="contactInstructions"
+              optional
+              defaultValue={initial.contactInstructions}
             />
-          </div>
-          <Field
-            label="Registration URL (https)"
-            name="registrationUrl"
-            defaultValue={initial.registrationUrl}
-            required
-            hint="External only. https, no credentials."
-          />
-          <Field
-            label="Contact instructions"
-            name="contactInstructions"
-            defaultValue={initial.contactInstructions}
-          />
-          <Field label="Description" name="description" defaultValue={initial.description} />
-          {state.message !== "" ? (
-            <p
-              role={state.ok ? "status" : "alert"}
-              className={`rounded-md px-4 py-3 text-sm ${
-                state.ok
-                  ? "border border-emerald-200 bg-emerald-50 text-emerald-900"
-                  : "border border-amber-200 bg-amber-50 text-amber-900"
-              }`}
-            >
-              {state.message}
-            </p>
-          ) : null}
-          <div>
-            <button
-              type="submit"
-              disabled={pending}
-              className="rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white disabled:opacity-50"
-            >
+            <DateTimeFields
+              dateId="registrationClosesDate"
+              timeId="registrationClosesTime"
+              dateName="registrationClosesDate"
+              timeName="registrationClosesTime"
+              label="Registration closes"
+              defaultDate={initial.registrationClosesDate}
+              defaultTime={initial.registrationClosesTime}
+              hint="Optional."
+            />
+          </FormSection>
+
+          <FormSection id="eligibility-heading" title="5. Eligibility and description">
+            <DescriptionField
+              id="description"
+              name="description"
+              defaultValue={initial.description}
+            />
+          </FormSection>
+
+          <FormSection
+            id="review-heading"
+            title="6. Review and save"
+            description="Saving updates the draft only. Submit for review separately. Organiser verification does not grant publishing approval."
+          >
+            {state.message !== "" ? (
+              <FormBanner
+                tone={state.ok ? "success" : "warning"}
+                role={state.ok ? "status" : "alert"}
+              >
+                {state.message}
+              </FormBanner>
+            ) : null}
+            <Button type="submit" variant="primary" disabled={pending}>
               {pending ? "Saving…" : "Save changes"}
-            </button>
-          </div>
+            </Button>
+          </FormSection>
         </form>
       ) : null}
 

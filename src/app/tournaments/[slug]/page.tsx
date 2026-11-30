@@ -18,18 +18,8 @@ import {
 
 type SlugParams = { slug: string };
 
-// Seconds-scale revalidation: unpublishing hides the row on the next query;
-// short caching bounds stale public pages without revalidating on every
-// request (same posture as the team detail route).
 export const revalidate = 60;
 
-// Public tournament listing (P3). Resolves the slug through
-// getTournamentBySlug only (PROPOSED masked RPC, no migration exists): no
-// base-table reads, no elevated database client, no new RPCs. Missing and
-// unpublished slugs return the identical generic not-found
-// (404-equivalence). Reader outages (including the proposed-RPC missing
-// case) resolve to the intentional unavailable state — never a 500 with
-// internal detail, never a misleading not-found (P3 correction).
 export async function generateMetadata({
   params,
 }: {
@@ -65,8 +55,6 @@ export async function generateMetadata({
         robots: { index: false, follow: true },
       };
     }
-    // Invalid slug syntax exposes the generic not-found copy (no existence
-    // oracle).
     const notFoundCopy = buildTournamentNotFoundMetadata();
     return {
       title: notFoundCopy.title,
@@ -83,10 +71,6 @@ export default async function TournamentDetailPage({ params }: { params: Promise
   try {
     card = await getTournamentBySlug(client, slug);
   } catch (error) {
-    // Invalid syntax is indistinguishable from missing (no existence oracle);
-    // reader outages render the intentional unavailable state inline (P3
-    // correction: a valid slug with an unreachable database is NOT a 404 and
-    // must not leak internal database errors).
     if (error instanceof TournamentDirectoryValidationError) {
       notFound();
     }
@@ -96,22 +80,22 @@ export default async function TournamentDetailPage({ params }: { params: Promise
           <p className="mb-6 text-sm">
             <Link
               href="/tournaments"
-              className="rounded text-slate-600 underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900"
+              className="inline-flex min-h-[44px] items-center text-sm font-semibold text-slate-600 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-600"
             >
               ← Back to tournaments
             </Link>
           </p>
-          <div
-            role="alert"
-            className="rounded-lg border border-slate-200 bg-white p-6 text-center"
-          >
-            <h1 className="text-lg font-semibold">Tournament unavailable</h1>
-            <p className="mt-2 text-sm text-slate-600">
+          <div role="alert" className="border border-slate-200 bg-paper px-5 py-10 text-center">
+            <div className="mx-auto mb-4 h-0.5 w-12 bg-accent-600" aria-hidden="true" />
+            <h1 className="font-display text-xl font-extrabold tracking-tight uppercase">
+              Tournament unavailable
+            </h1>
+            <p className="mx-auto mt-3 max-w-md text-sm text-slate-600">
               Could not load this tournament listing. Please try again.
             </p>
             <Link
               href="/tournaments"
-              className="mt-4 inline-block rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white"
+              className="mt-6 inline-flex min-h-[44px] items-center bg-accent-600 px-4 text-sm font-bold tracking-wide text-white uppercase hover:bg-accent-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-600"
             >
               Back to tournaments
             </Link>
@@ -130,7 +114,7 @@ export default async function TournamentDetailPage({ params }: { params: Promise
       <p className="mb-6 text-sm">
         <Link
           href="/tournaments"
-          className="rounded text-slate-600 underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900"
+          className="inline-flex min-h-[44px] items-center text-sm font-semibold text-slate-600 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-600"
         >
           ← Back to tournaments
         </Link>

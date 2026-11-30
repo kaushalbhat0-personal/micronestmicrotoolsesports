@@ -26,8 +26,16 @@ import {
 
 export { latestReturnToDraftReason };
 import { isOrganizerTournamentLifecycle } from "@/features/organizers/domain/permissions";
+import {
+  TOURNAMENT_SLUG_MAX_ALLOCATION_ATTEMPTS,
+  tournamentSlugCandidate,
+} from "../domain/slug";
 
 type TournamentRow = Record<string, unknown>;
+
+function isSlugAlreadyExistsError(message: string | undefined): boolean {
+  return (message ?? "").toLowerCase().includes("slug already exists");
+}
 
 function assertPublishingEnabled(): void {
   if (!TOURNAMENT_MODERATED_PUBLISHING_ENABLED) {
@@ -149,8 +157,18 @@ function mapQueueItem(row: TournamentRow): SubmittedTournamentQueueItem {
     organizerName: typeof row["organizer_name"] === "string" ? row["organizer_name"] : "Unknown organiser",
     organizerSlug: typeof row["organizer_slug"] === "string" ? row["organizer_slug"] : null,
     lifecycle,
+    gameKey: typeof row["game_key"] === "string" ? row["game_key"] : "bgmi",
+    regionCode: typeof row["region_code"] === "string" ? row["region_code"] : "",
+    format: typeof row["format"] === "string" ? row["format"] : "",
+    timezone: typeof row["timezone"] === "string" ? row["timezone"] : "Asia/Kolkata",
     startsAt: typeof row["starts_at"] === "string" ? row["starts_at"] : "",
     endsAt: typeof row["ends_at"] === "string" ? row["ends_at"] : "",
+    entryFeeMinor: typeof row["entry_fee_minor"] === "number" ? row["entry_fee_minor"] : null,
+    prizePoolMinor: typeof row["prize_pool_minor"] === "number" ? row["prize_pool_minor"] : null,
+    currency: typeof row["currency"] === "string" ? row["currency"] : null,
+    description: typeof row["description"] === "string" ? row["description"] : null,
+    contactInstructions:
+      typeof row["contact_instructions"] === "string" ? row["contact_instructions"] : null,
     registrationUrl:
       typeof row["registration_url"] === "string" ? row["registration_url"] : null,
     submissionVersion:
@@ -180,36 +198,49 @@ export async function createTournamentDraft(
   await ensureAppUser(client);
   const parsed = parseCreateTournamentInput(input);
   const money = moneyParts(parsed);
+  const baseSlug = parsed.slug;
 
-  const { data, error } = await client.rpc("create_tournament_draft", {
-    p_organizer_id: parsed.organizerId,
-    p_slug: parsed.slug,
-    p_title: parsed.title,
-    p_game_key: parsed.gameKey,
-    p_region_code: parsed.regionCode,
-    p_format: parsed.format,
-    p_starts_at: parsed.startsAt,
-    p_ends_at: parsed.endsAt,
-    p_timezone: parsed.timezone,
-    p_registration_url: parsed.registration.url,
-    p_description: parsed.description ?? null,
-    p_entry_fee_minor: money.entryFeeMinor,
-    p_prize_pool_minor: money.prizePoolMinor,
-    p_currency: money.currency,
-    p_contact_instructions: parsed.registration.contactInstructions ?? null,
-    p_registration_closes_at: parsed.registrationClosesAt ?? null,
-    p_eligibility: eligibilityJson(parsed.eligibility),
-  });
+  // Preserve RPC contract (p_slug required). On uniqueness races, retry with
+  // deterministic suffixes while the DB unique constraint remains the source of truth.
+  for (let attempt = 1; attempt <= TOURNAMENT_SLUG_MAX_ALLOCATION_ATTEMPTS; attempt += 1) {
+    const candidateSlug = tournamentSlugCandidate(baseSlug, attempt);
+    const { data, error } = await client.rpc("create_tournament_draft", {
+      p_organizer_id: parsed.organizerId,
+      p_slug: candidateSlug,
+      p_title: parsed.title,
+      p_game_key: parsed.gameKey,
+      p_region_code: parsed.regionCode,
+      p_format: parsed.format,
+      p_starts_at: parsed.startsAt,
+      p_ends_at: parsed.endsAt,
+      p_timezone: parsed.timezone,
+      p_registration_url: parsed.registration.url,
+      p_description: parsed.description ?? null,
+      p_entry_fee_minor: money.entryFeeMinor,
+      p_prize_pool_minor: money.prizePoolMinor,
+      p_currency: money.currency,
+      p_contact_instructions: parsed.registration.contactInstructions ?? null,
+      p_registration_closes_at: parsed.registrationClosesAt ?? null,
+      p_eligibility: eligibilityJson(parsed.eligibility),
+    });
 
-  if (error) {
+    if (!error) {
+      const row = (Array.isArray(data) ? data[0] : data) as TournamentRow | null;
+      if (row === null || row === undefined) {
+        throw new TournamentModerationOperationError();
+      }
+      return { id: readTournamentId(row), slug: readSlug(row) };
+    }
+
+    if (isSlugAlreadyExistsError(error.message) && attempt < TOURNAMENT_SLUG_MAX_ALLOCATION_ATTEMPTS) {
+      continue;
+    }
     mapRpcError(error.message);
   }
 
-  const row = (Array.isArray(data) ? data[0] : data) as TournamentRow | null;
-  if (row === null || row === undefined) {
-    throw new TournamentModerationOperationError();
-  }
-  return { id: readTournamentId(row), slug: readSlug(row) };
+  throw new TournamentModerationValidationError(
+    "Could not allocate a unique tournament URL. Try a more distinctive title.",
+  );
 }
 
 export async function updateTournamentDraft(

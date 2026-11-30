@@ -110,6 +110,17 @@ describe("P27.2-B draft form validation", () => {
     expect(parsed.ok).toBe(true);
   });
 
+  it("auto-generates a slug from the title when slug is omitted", () => {
+    const { slug: _omit, ...withoutSlug } = TOURNAMENT_BASE;
+    void _omit;
+    const parsed = parseCreateTournamentForm({
+      ...withoutSlug,
+      title: "BGMI ₹1 Lakh Showdown",
+    });
+    expect(parsed.ok).toBe(true);
+    expect((parsed.value as { slug: string }).slug).toBe("bgmi-1-lakh-showdown");
+  });
+
   it("rejects missing registration URL and protected lifecycle fields", () => {
     expect(
       parseCreateTournamentForm({ ...TOURNAMENT_BASE, registrationUrl: "" }).ok,
@@ -146,6 +157,87 @@ describe("P27.2-B draft form validation", () => {
     });
     expect(blocked.ok).toBe(false);
   });
+
+  it("converts IST wall date/time into stored UTC instants at the form boundary", () => {
+    const parsed = parseCreateTournamentForm({
+      ...TOURNAMENT_BASE,
+      startsDate: "2026-12-01",
+      startsTime: "15:30",
+      endsDate: "2026-12-02",
+      endsTime: "23:30",
+      timezone: "Asia/Kolkata",
+    });
+    expect(parsed.ok).toBe(true);
+    const value = parsed.value as {
+      startsAt: string;
+      endsAt: string;
+    };
+    expect(value.startsAt).toBe("2026-12-01T10:00:00.000Z");
+    expect(value.endsAt).toBe("2026-12-02T18:00:00.000Z");
+  });
+
+  it("rejects end before start for wall-clock inputs", () => {
+    expect(
+      parseCreateTournamentForm({
+        ...TOURNAMENT_BASE,
+        startsDate: "2026-12-02",
+        startsTime: "18:00",
+        endsDate: "2026-12-01",
+        endsTime: "10:00",
+        timezone: "Asia/Kolkata",
+      }).ok,
+    ).toBe(false);
+  });
+
+  it("converts rupee inputs to minor units and preserves null vs zero", () => {
+    const free = parseCreateTournamentForm({
+      ...TOURNAMENT_BASE,
+      entryFeeRupees: "0",
+      prizePoolRupees: "",
+    });
+    expect(free.ok).toBe(true);
+    const freeValue = free.value as {
+      entryFee?: { amountMinor: number; currency: string } | null;
+      prizePool?: { amountMinor: number; currency: string } | null;
+    };
+    expect(freeValue.entryFee).toEqual({ amountMinor: 0, currency: "INR" });
+    expect(freeValue.prizePool).toBeUndefined();
+
+    const large = parseCreateTournamentForm({
+      ...TOURNAMENT_BASE,
+      entryFeeRupees: "99",
+      prizePoolRupees: "1,00,000",
+    });
+    expect(large.ok).toBe(true);
+    const largeValue = large.value as {
+      entryFee: { amountMinor: number };
+      prizePool: { amountMinor: number };
+    };
+    expect(largeValue.entryFee.amountMinor).toBe(9900);
+    expect(largeValue.prizePool.amountMinor).toBe(10_000_000);
+
+    const decimal = parseCreateTournamentForm({
+      ...TOURNAMENT_BASE,
+      entryFeeRupees: "1234.50",
+      prizePoolRupees: "₹12,50,000",
+    });
+    expect(decimal.ok).toBe(true);
+    const decimalValue = decimal.value as {
+      entryFee: { amountMinor: number };
+      prizePool: { amountMinor: number };
+    };
+    expect(decimalValue.entryFee.amountMinor).toBe(123450);
+    expect(decimalValue.prizePool.amountMinor).toBe(125_000_000);
+  });
+
+  it("rejects invalid rupee precision at the form boundary", () => {
+    expect(
+      parseCreateTournamentForm({
+        ...TOURNAMENT_BASE,
+        entryFeeRupees: "1.234",
+      }).ok,
+    ).toBe(false);
+  });
 });
 
 describe("P27.2-B server integration wiring (static)", () => {
@@ -154,10 +246,17 @@ describe("P27.2-B server integration wiring (static)", () => {
       join(root, "app", "workspace", "organizer", "actions.ts"),
       "utf8",
     );
+    const server = readFileSync(
+      join(root, "features", "tournaments", "server", "tournament-moderation.ts"),
+      "utf8",
+    );
     expect(actions).toContain('from "@/features/tournaments/server/tournament-moderation"');
     expect(actions).toContain("submitTournamentForReview");
     expect(actions).toContain("withdrawTournament");
     expect(actions).not.toMatch(/\.(insert|update|delete|upsert)\(/);
+    expect(server).toContain("tournamentSlugCandidate");
+    expect(server).toContain("TOURNAMENT_SLUG_MAX_ALLOCATION_ATTEMPTS");
+    expect(server).toContain("slug already exists");
   });
 
   it("moderation server uses DEFINER RPC names from P27.2", () => {
@@ -230,7 +329,7 @@ describe("P27.2-B server integration wiring (static)", () => {
       "utf8",
     );
     expect(listPage).toContain('trustState === "confirmed"');
-    expect(listPage).toContain("tournamentLifecycleLabel");
+    expect(listPage).toContain("tournamentStatusLabel");
     expect(newPage).toContain("Organiser verification required");
     expect(editPage).toContain("latestReturnToDraftReason");
     expect(editForm).toContain("TournamentLifecycleActions");

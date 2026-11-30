@@ -171,21 +171,21 @@ describe("buildTournamentsHref — filter preservation", () => {
 describe("metadata builders — projection fields only", () => {
   it("builds the detail title and description from projection fields", () => {
     const copy = buildTournamentDetailMetadata(CARD);
-    expect(copy.title).toBe("Monsoon Showdown Cup (@monsoon-showdown-cup)");
+    expect(copy.title).toBe("Monsoon Showdown Cup");
     expect(copy.description).toBe(CARD.description);
   });
 
   it("falls back to a projection-derived description when description is absent", () => {
     const copy = buildTournamentDetailMetadata({ ...CARD, description: null });
-    expect(copy.title).toBe("Monsoon Showdown Cup (@monsoon-showdown-cup)");
-    expect(copy.description).toContain("bgmi");
-    expect(copy.description).toContain("india");
-    expect(copy.description).toContain("upcoming");
+    expect(copy.title).toBe("Monsoon Showdown Cup");
+    expect(copy.description).toContain("Monsoon Showdown Cup");
+    expect(copy.description).toContain("FRAGIX");
+    expect(copy.description).not.toContain("owner_user_id");
   });
 
   it("keeps directory and not-found copy generic (no PII, no existence signal)", () => {
     const directory = buildTournamentsMetadata();
-    expect(directory.title).toBe("Tournament directory");
+    expect(directory.title).toBe("Tournament discovery");
     expect(JSON.stringify(directory)).not.toContain("owner_user_id");
     const missing = buildTournamentNotFoundMetadata();
     expect(missing.title).toBe("Tournament not found");

@@ -19,7 +19,7 @@ import { AudiencePathways } from "./audience-pathways";
 import { ClosingCTA } from "./closing-cta";
 import { EditorialGuides } from "./editorial-guides";
 import { ToolsShowcase } from "./tools-showcase";
-import { TournamentShowcase } from "./tournament-showcase";
+import { TournamentShowcase, TournamentShowcaseView } from "./tournament-showcase";
 import { MarketingSection } from "./section";
 import AboutPage from "@/app/about/page";
 import HomePage from "@/app/page";
@@ -278,6 +278,7 @@ describe("Marketing section primitives", () => {
       renderToStaticMarkup(<ArenaHero />),
       renderToStaticMarkup(<AudiencePathways />),
       renderToStaticMarkup(<TournamentShowcase />),
+      renderToStaticMarkup(<TournamentShowcaseView cards={[]} />),
       renderToStaticMarkup(<EditorialGuides />),
       renderToStaticMarkup(<ToolsShowcase />),
       renderToStaticMarkup(<ClosingCTA />),
@@ -285,5 +286,12 @@ describe("Marketing section primitives", () => {
     for (const html of blocks) {
       expect(html.length).toBeGreaterThan(200);
     }
+  });
+
+  it("tournament showcase empty state stays honest with no fabricated listings", () => {
+    const html = renderToStaticMarkup(<TournamentShowcaseView cards={[]} />);
+    expect(html).toContain("No tournaments listed yet");
+    expect(html).toContain('href="/tournaments"');
+    expect(html).not.toContain("/tournaments/sample");
   });
 });

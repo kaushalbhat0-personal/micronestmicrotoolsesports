@@ -11,12 +11,12 @@ import { cn } from "@/lib/cn";
 type MarketingCTAVariant = "accent" | "dark" | "ghost-on-dark" | "ghost-on-light";
 
 const variantClass: Record<MarketingCTAVariant, string> = {
-  // Crimson solid: white text on #C8102E (5.88), hover deep crimson #9B0014.
+  // Brand orange solid: white text on #F45800, hover #C9490C.
   accent:
     "bg-accent-600 text-white hover:bg-accent-700 focus-visible:outline-accent-600 border border-accent-600 hover:border-accent-700",
-  // Carbon solid: white text on #0A0E14, hover crimson.
+  // Carbon solid: white text on #0A0E14, hover brand orange.
   dark: "bg-arena-950 text-white hover:bg-accent-600 hover:border-accent-600 border border-arena-950 focus-visible:outline-accent-600",
-  // Paper text + border on arena; never accent text on dark (3.29, fails AA).
+  // Paper text + border on arena; use accent-300/highlight for accent text on dark.
   "ghost-on-dark":
     "border border-white/40 text-white hover:border-white hover:bg-white/10 focus-visible:outline-white",
   "ghost-on-light":

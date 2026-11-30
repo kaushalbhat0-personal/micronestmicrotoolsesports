@@ -1,48 +1,62 @@
-// Public tournament result card. Renders ONLY public directory fields:
-// title/slug link, game, region, format, dates in the event timezone,
-// entry fee + prize pool (or "Not disclosed" — never invented), organizer
-// name, status badge, and the registration availability indicator. No IDs,
-// no contact surface, no metrics, no verification badges.
+// Public tournament result card. Renders ONLY public directory fields.
+// Premium competition card: hierarchy on title, schedule, prize, and status.
+// No IDs, contact surface, metrics, or invented artwork.
 
 import Link from "next/link";
 import type { PublicTournamentCard } from "@/features/tournaments/domain/public-card";
 import { organizerKindLabel } from "@/features/tournaments/domain/organizer";
+import { GameIdentityPanel } from "./game-identity-panel";
 import {
   RegistrationIndicator,
   TournamentDates,
+  TournamentMetaLine,
   TournamentMoney,
   TournamentStatusBadge,
-  gameDisplayName,
 } from "./tournament-bits";
 
-export function TournamentCard({ card }: { card: PublicTournamentCard }) {
+export function TournamentCard({
+  card,
+  compact = false,
+}: {
+  card: PublicTournamentCard;
+  compact?: boolean;
+}) {
   const headingId = `tournament-${card.slug}-name`;
   return (
     <article
       aria-labelledby={headingId}
-      className="rounded-lg border border-slate-200 bg-white p-4"
+      className="group flex h-full min-w-0 flex-col overflow-hidden border border-slate-200 bg-paper transition-colors hover:border-accent-600/40"
     >
-      <div className="flex flex-wrap items-start justify-between gap-2">
-        <h3 id={headingId} className="min-w-0 text-base font-semibold">
-          <Link
-            href={`/tournaments/${card.slug}`}
-            className="rounded underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900"
-          >
-            {card.title}
-          </Link>
-        </h3>
-        <TournamentStatusBadge status={card.status} />
-      </div>
-      <p className="mt-1 text-sm text-slate-600">
-        {gameDisplayName(card.game_key)} · {card.region_code} · {card.format}
-      </p>
-      <TournamentDates card={card} />
-      <TournamentMoney card={card} />
-      <div className="mt-3 flex flex-wrap items-center gap-2">
-        <RegistrationIndicator card={card} nowMs={Date.now()} />
-        <span className="text-xs text-slate-500">
-          by {card.organizer.name} ({organizerKindLabel(card.organizer.kind)})
-        </span>
+      <Link
+        href={`/tournaments/${card.slug}`}
+        className="block focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent-600"
+        tabIndex={-1}
+        aria-hidden="true"
+      >
+        <GameIdentityPanel gameKey={card.game_key} compact={compact} />
+      </Link>
+      <div className="flex flex-1 flex-col p-4">
+        <div className="flex flex-wrap items-start justify-between gap-2">
+          <h3 id={headingId} className="min-w-0 text-base font-semibold text-ink-900">
+            <Link
+              href={`/tournaments/${card.slug}`}
+              className="underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-600"
+            >
+              {card.title}
+            </Link>
+          </h3>
+          <TournamentStatusBadge status={card.status} />
+        </div>
+        <TournamentMetaLine card={card} />
+        <TournamentDates card={card} />
+        <TournamentMoney card={card} />
+        <div className="mt-auto flex flex-wrap items-center gap-2 pt-3">
+          <RegistrationIndicator card={card} nowMs={Date.now()} />
+          <span className="text-xs text-slate-500">
+            by {card.organizer.name}
+            <span className="text-slate-400"> · {organizerKindLabel(card.organizer.kind)}</span>
+          </span>
+        </div>
       </div>
     </article>
   );

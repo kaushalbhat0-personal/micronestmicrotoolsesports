@@ -49,10 +49,11 @@ describe("TournamentCard", () => {
     const html = renderToStaticMarkup(<TournamentCard card={CARD} />);
     expect(html).toContain('href="/tournaments/monsoon-showdown-cup"');
     expect(html).toContain("Monsoon Showdown Cup");
-    expect(html).toContain("upcoming");
+    expect(html).toContain("Upcoming");
     expect(html).toContain("BGMI");
-    expect(html).toContain("india");
+    expect(html).toContain("India");
     expect(html).toContain("Free entry");
+    expect(html).toContain("₹1,00,000");
     expect(html).toContain("Nova Events");
     expect(html).toContain("Registration open");
     expect(html).toContain("<article");
@@ -136,8 +137,10 @@ describe("TournamentDetail", () => {
     expect(html).toContain("<h1");
     expect(html).toContain("Monsoon Showdown Cup");
     expect(html).toContain("Battlegrounds Mobile India");
-    expect(html).toContain("Asia/Kolkata");
+    expect(html).toContain("India Standard Time");
+    expect(html).not.toContain("Asia/Kolkata");
     expect(html).toContain("Free entry");
+    expect(html).toContain("₹1,00,000");
     expect(html).toContain("Squad size");
     expect(html).toContain("Nova Events");
   });
@@ -149,6 +152,17 @@ describe("TournamentDetail", () => {
     expect(html).toContain('rel="noopener noreferrer"');
     expect(html).toContain("leave FRAGIX");
     expect(html).not.toContain("Pay now");
+  });
+
+  it("shows closed registration without inventing a new status", () => {
+    const html = renderToStaticMarkup(
+      <TournamentDetail
+        card={{ ...CARD, status: "completed", registration_closes_at: "2020-01-01T00:00:00.000Z" }}
+        nowMs={Date.parse("2099-12-02T12:00:00.000Z")}
+      />,
+    );
+    expect(html).toContain("Registration is closed");
+    expect(html).not.toContain("Register on the organiser");
   });
 
   it("falls back to contact instructions when no URL exists", () => {

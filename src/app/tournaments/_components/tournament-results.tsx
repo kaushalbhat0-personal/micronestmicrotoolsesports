@@ -1,8 +1,12 @@
-import Link from "next/link";
 import { TournamentDirectoryValidationError } from "@/features/tournaments/domain/public-card";
 import { searchTournaments } from "@/features/tournaments/server/tournament-reader";
 import { createClient } from "@/lib/supabase/server";
 import { TournamentCard } from "./tournament-card";
+import {
+  TournamentsEmptyState,
+  TournamentsNoMatchState,
+  TournamentsUnavailableState,
+} from "./tournament-empty-states";
 import { TournamentsPagination } from "./tournaments-pagination";
 import {
   TOURNAMENTS_PAGE_SIZE,
@@ -10,18 +14,8 @@ import {
   type ParsedTournamentsQuery,
 } from "../_lib/query";
 
-// Async results block for /tournaments (streams inside a Suspense boundary
-// so the directory shell paints first). Reads exclusively through
-// TournamentReader (PROPOSED masked RPC pair, no migration exists): no
-// base-table reads, no elevated database client, no new RPCs, no invented
-// rows. Reader failures fail safely inline: vocabulary rejections render an
-// explained empty state, transport failures (including the proposed-RPC
-// missing-function case) a retryable error state. Neither leaks which slugs
-// exist.
-//
-// Sections: without a status filter the page slice is grouped into
-// Upcoming / Ongoing / Completed sections; with a status filter the list
-// renders flat. Grouping is presentation of the fetched page only.
+// Async results block for /tournaments (streams inside a Suspense boundary).
+// Reads exclusively through TournamentReader — published listings only.
 export async function TournamentResults({ parsed }: { parsed: ParsedTournamentsQuery }) {
   const client = await createClient();
   let cards: Awaited<ReturnType<typeof searchTournaments>> = [];
@@ -42,79 +36,32 @@ export async function TournamentResults({ parsed }: { parsed: ParsedTournamentsQ
     parsed.filters.query !== undefined;
 
   if (readerError === "invalid") {
-    return (
-      <div className="mt-6 rounded-lg border border-slate-200 bg-white p-6 text-center">
-        <h2 className="text-lg font-semibold">No tournaments match</h2>
-        <p className="mt-2 text-sm text-slate-600">
-          This filter combination is not available. Try different filters.
-        </p>
-        <Link
-          href="/tournaments"
-          className="mt-4 inline-block rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white"
-        >
-          Reset filters
-        </Link>
-      </div>
-    );
+    return <TournamentsNoMatchState />;
   }
 
   if (readerError === "unavailable") {
-    return (
-      <div
-        role="alert"
-        className="mt-6 rounded-lg border border-slate-200 bg-white p-6 text-center"
-      >
-        <h2 className="text-lg font-semibold">Tournament directory unavailable</h2>
-        <p className="mt-2 text-sm text-slate-600">
-          Could not load tournaments. Please try again.
-        </p>
-        <Link
-          href="/tournaments"
-          className="mt-4 inline-block rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white"
-        >
-          Try again
-        </Link>
-      </div>
-    );
+    return <TournamentsUnavailableState />;
   }
 
   if (cards.length === 0) {
-    return (
-      <div className="mt-6 rounded-lg border border-slate-200 bg-white p-6 text-center">
-        <h2 className="text-lg font-semibold">Nothing here yet</h2>
-        <p className="mt-2 text-sm text-slate-600">
-          {hasActiveFilters
-            ? "No tournaments match these filters. Try widening your search."
-            : "Check back as the competition grows — newly listed tournaments will appear here."}
-        </p>
-        {hasActiveFilters ? (
-          <Link
-            href="/tournaments"
-            className="mt-4 inline-block rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white"
-          >
-            Reset filters
-          </Link>
-        ) : null}
-      </div>
-    );
+    return <TournamentsEmptyState hasActiveFilters={hasActiveFilters} />;
   }
 
   const grouped = parsed.filters.status === undefined;
-  const sections =
-    grouped
-      ? (
-          [
-            { status: "upcoming", title: "Upcoming" },
-            { status: "ongoing", title: "Ongoing" },
-            { status: "completed", title: "Completed" },
-          ] as const
-        )
-          .map((section) => ({
-            ...section,
-            cards: cards.filter((card) => card.status === section.status),
-          }))
-          .filter((section) => section.cards.length > 0)
-      : [];
+  const sections = grouped
+    ? (
+        [
+          { status: "upcoming", title: "Upcoming" },
+          { status: "ongoing", title: "Live now" },
+          { status: "completed", title: "Completed" },
+        ] as const
+      )
+        .map((section) => ({
+          ...section,
+          cards: cards.filter((card) => card.status === section.status),
+        }))
+        .filter((section) => section.cards.length > 0)
+    : [];
 
   return (
     <div className="mt-6">
@@ -134,7 +81,7 @@ export async function TournamentResults({ parsed }: { parsed: ParsedTournamentsQ
               </h2>
               <ul className="mt-3 grid gap-4 md:grid-cols-2">
                 {section.cards.map((card) => (
-                  <li key={card.slug}>
+                  <li key={card.slug} className="min-w-0">
                     <TournamentCard card={card} />
                   </li>
                 ))}
@@ -145,7 +92,7 @@ export async function TournamentResults({ parsed }: { parsed: ParsedTournamentsQ
       ) : (
         <ul className="mt-4 grid gap-4 md:grid-cols-2">
           {cards.map((card) => (
-            <li key={card.slug}>
+            <li key={card.slug} className="min-w-0">
               <TournamentCard card={card} />
             </li>
           ))}

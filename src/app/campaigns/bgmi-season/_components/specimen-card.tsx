@@ -23,7 +23,7 @@ export function SpecimenCard() {
         <svg width="40" height="40" viewBox="0 0 28 28" aria-hidden="true" className="shrink-0">
           <rect width="28" height="28" rx="3" fill="#FFFFFF" />
           <path d="M8 7h12v3H11v3.5h7.5v3H11V21H8V7z" fill="#0A0E14" />
-          <rect x="8" y="21" width="12" height="2.5" fill="#C8102E" />
+          <rect x="8" y="21" width="12" height="2.5" fill="#FF9933" />
         </svg>
         <div className="min-w-0">
           <p className="font-display text-sm font-extrabold tracking-tight uppercase">

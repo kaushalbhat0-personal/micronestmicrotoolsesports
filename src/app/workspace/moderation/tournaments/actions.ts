@@ -7,7 +7,10 @@ import {
   TournamentModerationOperationError,
   TournamentModerationValidationError,
   isTournamentModerationDecision,
+  moderationDecisionLabel,
+  tournamentStatusLabel,
 } from "@/features/tournaments/domain/moderation";
+import type { OrganizerTournamentLifecycle } from "@/features/organizers/domain/permissions";
 import { decideTournamentModeration } from "@/features/tournaments/server/tournament-moderation";
 import {
   ForbiddenSuperAdminError,
@@ -46,9 +49,17 @@ export async function decideTournamentModerationAction(
     revalidatePath("/workspace/organizer/tournaments");
     revalidatePath(`/workspace/organizer/tournaments/${result.id}/edit`);
     revalidatePath("/tournaments");
+    const lifecycleLabel =
+      result.lifecycle === "draft" ||
+      result.lifecycle === "submitted" ||
+      result.lifecycle === "published" ||
+      result.lifecycle === "unpublished" ||
+      result.lifecycle === "archived"
+        ? tournamentStatusLabel(result.lifecycle as OrganizerTournamentLifecycle)
+        : result.lifecycle;
     return {
       ok: true,
-      message: `Decision recorded: ${decisionRaw}. Lifecycle is now ${result.lifecycle}.`,
+      message: `Decision recorded: ${moderationDecisionLabel(decisionRaw)}. Status is now ${lifecycleLabel}.`,
     };
   } catch (error) {
     if (error instanceof UnauthenticatedError) {

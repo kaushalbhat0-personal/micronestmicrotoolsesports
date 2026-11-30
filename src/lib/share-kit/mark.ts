@@ -1,6 +1,6 @@
 import { SHARE_COLORS } from "./colors";
 
-/** Interim geometric F mark — matches `src/app/icon.svg` (final logo TBD). */
+/** Interim geometric F mark for canvas share cards — matches `src/app/icon.svg`. */
 export function drawShareMark(
   ctx: CanvasRenderingContext2D,
   x: number,
@@ -57,7 +57,7 @@ export function strokeRoundedRect(
   ctx.stroke();
 }
 
-/** Crimson L-brackets at opposing corners of a square frame. */
+/** Brand-accent L-brackets at opposing corners of a square frame. */
 export function drawCornerBrackets(
   ctx: CanvasRenderingContext2D,
   x: number,
