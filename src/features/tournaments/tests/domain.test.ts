@@ -111,21 +111,21 @@ describe("money", () => {
 });
 
 describe("organizer refs", () => {
-  it("accepts independent and organization refs with verification frozen false", () => {
+  it("accepts independent and organization refs with boolean verified", () => {
     expect(
       isOrganizerRef({ kind: "independent", name: "Nova Events", slug: null, verified: false }),
     ).toBe(true);
     expect(
-      isOrganizerRef({ kind: "organization", name: "Nova Org", slug: "nova-org", verified: false }),
+      isOrganizerRef({ kind: "organization", name: "Nova Org", slug: "nova-org", verified: true }),
     ).toBe(true);
     expect(organizerKindLabel("independent")).toContain("Independent");
     expect(organizerKindLabel("organization")).toContain("Organization");
     expect(ORGANIZER_TRUST_NOTE).toContain("self-declared");
   });
 
-  it("rejects badges, short names and unknown kinds", () => {
+  it("rejects non-boolean verified, short names and unknown kinds", () => {
     expect(
-      isOrganizerRef({ kind: "independent", name: "Nova Events", slug: null, verified: true }),
+      isOrganizerRef({ kind: "independent", name: "Nova Events", slug: null, verified: "yes" }),
     ).toBe(false);
     expect(isOrganizerRef({ kind: "sponsor", name: "Nova Events", slug: null, verified: false })).toBe(
       false,

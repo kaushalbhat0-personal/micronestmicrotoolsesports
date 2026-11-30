@@ -52,7 +52,7 @@ export function canEditTournamentLifecycle(lifecycle: OrganizerTournamentLifecyc
 }
 
 export function canSubmitTournamentLifecycle(lifecycle: OrganizerTournamentLifecycle): boolean {
-  return lifecycle === "draft";
+  return lifecycle === "draft" || lifecycle === "unpublished";
 }
 
 export function canWithdrawTournamentLifecycle(lifecycle: OrganizerTournamentLifecycle): boolean {

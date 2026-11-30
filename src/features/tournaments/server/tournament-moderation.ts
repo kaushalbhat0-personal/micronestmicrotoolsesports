@@ -215,7 +215,7 @@ export async function createTournamentDraft(
 export async function updateTournamentDraft(
   client: SupabaseClient,
   input: unknown,
-): Promise<{ id: string }> {
+): Promise<{ id: string; lifecycle: string }> {
   assertPublishingEnabled();
   await ensureAppUser(client);
   const parsed = parseUpdateTournamentInput(input);
@@ -248,7 +248,10 @@ export async function updateTournamentDraft(
   if (row === null || row === undefined) {
     throw new TournamentModerationOperationError();
   }
-  return { id: readTournamentId(row) };
+  return {
+    id: readTournamentId(row),
+    lifecycle: typeof row["lifecycle"] === "string" ? row["lifecycle"] : "draft",
+  };
 }
 
 export async function submitTournamentForReview(

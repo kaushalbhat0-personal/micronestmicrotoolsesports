@@ -25,8 +25,11 @@ export const TOURNAMENT_DRAFT_CREATE_SUCCESS_MESSAGE =
 export const TOURNAMENT_DRAFT_UPDATE_SUCCESS_MESSAGE =
   "Draft updated. Submit for review when the listing is ready.";
 
+export const TOURNAMENT_WITHDRAWN_UPDATE_SUCCESS_MESSAGE =
+  "Withdrawn listing updated. Submit for review when you want moderators to consider republishing it.";
+
 export const TOURNAMENT_SUBMIT_SUCCESS_MESSAGE =
   "Submitted for review. Moderators will publish or return the listing with feedback.";
 
 export const TOURNAMENT_WITHDRAW_SUCCESS_MESSAGE =
-  "Tournament withdrawn. It is no longer visible in public discovery.";
+  "Tournament withdrawn. It is no longer visible in public discovery. Edit if needed, then submit for review to request republish.";

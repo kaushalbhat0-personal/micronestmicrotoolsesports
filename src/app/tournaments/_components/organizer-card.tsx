@@ -1,8 +1,6 @@
-// Organizer identity card (P3 + P9 integration). Presents the public
-// organizer reference — kind label, name, and an explicit unverified note.
-// Verification does not exist: no badge, no checkmark, no implied trust.
-// Independent organizers and organizations render identically apart from the
-// kind label, because neither carries authority in this phase.
+// Organizer identity card (P3 + P9 + P27.1). Presents the public organizer
+// reference — kind label, name, and an honest trust note. Confirmed
+// organiser trust is not tournament endorsement.
 //
 // P9: when the organizer reference carries a public slug (an organizer
 // profile exists in the registry), the name links to /organizers/[slug].
@@ -11,7 +9,7 @@
 // only and is never treated as proof of identity.
 
 import Link from "next/link";
-import { ORGANIZER_TRUST_NOTE, organizerKindLabel } from "@/features/tournaments/domain/organizer";
+import { organizerKindLabel, organizerTrustNote } from "@/features/tournaments/domain/organizer";
 import type { PublicTournamentCard } from "@/features/tournaments/domain/public-card";
 
 export function OrganizerCard({ organizer }: { organizer: PublicTournamentCard["organizer"] }) {
@@ -36,7 +34,7 @@ export function OrganizerCard({ organizer }: { organizer: PublicTournamentCard["
         )}{" "}
         <span className="font-normal text-slate-500">({organizerKindLabel(organizer.kind)})</span>
       </p>
-      <p className="mt-1 text-xs text-slate-500">{ORGANIZER_TRUST_NOTE}</p>
+      <p className="mt-1 text-xs text-slate-500">{organizerTrustNote(organizer.verified)}</p>
     </section>
   );
 }

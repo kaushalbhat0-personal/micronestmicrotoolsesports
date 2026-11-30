@@ -125,7 +125,7 @@ describe("searchTournaments — strict mapping", () => {
     );
   });
 
-  it("fails closed on inverted dates and verified organizer flags", async () => {
+  it("fails closed on inverted dates and maps verified organizer refs", async () => {
     const { client: c1 } = fakeClient([
       { ...SEARCH_ROW, starts_at: "2099-12-03T18:00:00.000Z", ends_at: "2099-12-01T10:00:00.000Z" },
     ]);
@@ -133,11 +133,19 @@ describe("searchTournaments — strict mapping", () => {
       TournamentDirectoryOperationError,
     );
     const { client: c2 } = fakeClient([
-      { ...SEARCH_ROW, organizer: { kind: "independent", name: "Nova", slug: null, verified: true } },
+      {
+        ...SEARCH_ROW,
+        organizer: {
+          kind: "independent",
+          name: "Nova Events",
+          slug: null,
+          verified: true,
+        },
+      },
     ]);
-    await expect(searchTournaments(c2 as never, { limit: 25, offset: 0 })).rejects.toBeInstanceOf(
-      TournamentDirectoryOperationError,
-    );
+    const rows = await searchTournaments(c2 as never, { limit: 25, offset: 0 });
+    expect(rows).toHaveLength(1);
+    expect(rows[0]?.organizer.verified).toBe(true);
   });
 
   it("maps transport failures to a generic operation error (no raw detail)", async () => {

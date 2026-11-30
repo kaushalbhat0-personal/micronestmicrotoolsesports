@@ -86,6 +86,12 @@ export const LIFECYCLE_TRANSITIONS: ReadonlyArray<LifecycleTransition> = [
   },
   {
     from: "unpublished",
+    to: "submitted",
+    allowedBy: ["owner", "admin", "editor"],
+    disabledReason: null,
+  },
+  {
+    from: "unpublished",
     to: "published",
     allowedBy: ["moderator"],
     disabledReason:

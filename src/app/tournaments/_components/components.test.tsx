@@ -174,7 +174,14 @@ describe("OrganizerCard", () => {
     expect(html).toContain("Nova Events");
     expect(html).toContain("Independent organizer");
     expect(html).toContain("self-declared");
-    expect(html).not.toContain("Verified");
+  });
+
+  it("states platform-verified identity without tournament endorsement", () => {
+    const html = renderToStaticMarkup(
+      <OrganizerCard organizer={{ ...CARD.organizer, verified: true }} />,
+    );
+    expect(html).toContain("platform-verified");
+    expect(html).toContain("not a FRAGIX endorsement");
   });
 });
 

@@ -63,7 +63,8 @@ describe("P27.2-B lifecycle vocabulary helpers", () => {
     expect(canEditTournamentLifecycle("submitted")).toBe(false);
     expect(canEditTournamentLifecycle("published")).toBe(false);
     expect(canSubmitTournamentLifecycle("draft")).toBe(true);
-    expect(canSubmitTournamentLifecycle("unpublished")).toBe(false);
+    expect(canSubmitTournamentLifecycle("unpublished")).toBe(true);
+    expect(canSubmitTournamentLifecycle("submitted")).toBe(false);
     expect(canWithdrawTournamentLifecycle("published")).toBe(true);
     expect(canWithdrawTournamentLifecycle("draft")).toBe(false);
   });
@@ -208,12 +209,37 @@ describe("P27.2-B server integration wiring (static)", () => {
       ),
       "utf8",
     );
+    const lifecycleActions = readFileSync(
+      join(
+        root,
+        "app",
+        "workspace",
+        "organizer",
+        "tournaments",
+        "_components",
+        "tournament-lifecycle-actions.tsx",
+      ),
+      "utf8",
+    );
+    const boundary = readFileSync(
+      join(root, "app", "workspace", "organizer", "_lib", "boundary.ts"),
+      "utf8",
+    );
+    const actions = readFileSync(
+      join(root, "app", "workspace", "organizer", "actions.ts"),
+      "utf8",
+    );
     expect(listPage).toContain('trustState === "confirmed"');
     expect(listPage).toContain("tournamentLifecycleLabel");
     expect(newPage).toContain("Organiser verification required");
     expect(editPage).toContain("latestReturnToDraftReason");
     expect(editForm).toContain("TournamentLifecycleActions");
     expect(editForm).toContain("Returned to draft");
+    expect(editForm).toContain('lifecycle === "draft"');
+    expect(lifecycleActions).toContain("Submit withdrawn listing for review");
+    expect(lifecycleActions).toContain("canSubmitTournamentLifecycle(lifecycle)");
+    expect(boundary).toContain("TOURNAMENT_WITHDRAWN_UPDATE_SUCCESS_MESSAGE");
+    expect(actions).toContain('updated.lifecycle === "unpublished"');
   });
 
   it("super-admin tournament review requires reason and uses decide RPC path", () => {

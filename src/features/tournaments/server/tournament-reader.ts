@@ -148,7 +148,7 @@ function toPublicTournamentCard(row: TournamentSearchRpcRow): PublicTournamentCa
       kind: row.organizer.kind,
       name: row.organizer.name,
       slug: row.organizer.slug,
-      verified: false,
+      verified: row.organizer.verified,
     },
     lifecycle: row.lifecycle,
     registration_url: toUrlOrNull(row.registration_url),

@@ -34,6 +34,7 @@ export function TournamentLifecycleActions({
 
   const showSubmit = canSubmitTournamentLifecycle(lifecycle);
   const showWithdraw = canWithdrawTournamentLifecycle(lifecycle) && canWithdrawRole;
+  const isWithdrawnSubmit = lifecycle === "unpublished";
 
   if (!showSubmit && !showWithdraw) {
     return null;
@@ -47,10 +48,13 @@ export function TournamentLifecycleActions({
           className="rounded-md border border-slate-200 bg-slate-50 p-4"
         >
           <input type="hidden" name="tournament_id" value={tournamentId} />
-          <h3 className="text-sm font-semibold text-slate-900">Submit for review</h3>
+          <h3 className="text-sm font-semibold text-slate-900">
+            {isWithdrawnSubmit ? "Submit withdrawn listing for review" : "Submit for review"}
+          </h3>
           <p className="mt-1 text-sm text-slate-600">
-            Moderators will publish the listing or return it to draft with feedback. You cannot edit
-            while it is pending review.
+            {isWithdrawnSubmit
+              ? "Moderators will republish the listing or return it to draft with feedback. You cannot edit while it is pending review."
+              : "Moderators will publish the listing or return it to draft with feedback. You cannot edit while it is pending review."}
           </p>
           {submitState.message !== "" ? (
             <p
@@ -83,7 +87,7 @@ export function TournamentLifecycleActions({
           <h3 className="text-sm font-semibold text-amber-950">Withdraw published listing</h3>
           <p className="mt-1 text-sm text-amber-900">
             Withdrawal removes the tournament from public discovery immediately. A reason is
-            required. You can revise the draft afterward and request republish through moderation.
+            required. You can revise afterward and submit again for moderator republish review.
           </p>
           <label className="mt-3 grid gap-1 text-sm">
             <span className="font-medium text-amber-950">Withdrawal reason *</span>

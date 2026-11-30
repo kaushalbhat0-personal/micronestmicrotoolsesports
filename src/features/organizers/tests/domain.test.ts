@@ -124,6 +124,8 @@ describe("organizer permissions", () => {
     expect(canRoleTransition("owner", "published", "unpublished")).toBe(true);
     expect(canRoleTransition("admin", "published", "unpublished")).toBe(true);
     expect(canRoleTransition("editor", "published", "unpublished")).toBe(false);
+    expect(canRoleTransition("owner", "unpublished", "submitted")).toBe(true);
+    expect(canRoleTransition("editor", "unpublished", "submitted")).toBe(true);
     const republish = findTransition("unpublished", "published");
     expect(republish?.allowedBy).toEqual(["moderator"]);
     expect(canRoleTransition("owner", "unpublished", "published")).toBe(false);

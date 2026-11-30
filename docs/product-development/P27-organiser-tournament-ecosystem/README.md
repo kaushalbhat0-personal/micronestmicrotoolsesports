@@ -55,7 +55,8 @@ Approved decisions preserved. Tournament create/publish and native registration 
 ## Status — P27.2
 
 - Audit: `P27.2-MODERATED-PUBLISHING-AUDIT.md` (**READY TO IMPLEMENT**).  
-- Implementation: `P27.2-IMPLEMENTATION-REPORT.md` — **Phase A READY FOR REVIEW** (migration local only; not applied; write flags still false).
+- Implementation: `P27.2-IMPLEMENTATION-REPORT.md` — Phase A committed (`fcfc995`); migration **not applied**.  
+- Lifecycle compatibility: `P27.2-A.1-LIFECYCLE-COMPATIBILITY-AUDIT.md` — **no blocking trigger repair** (P13 already replaced P9 blocklist).
 
 ## Deliverables
 

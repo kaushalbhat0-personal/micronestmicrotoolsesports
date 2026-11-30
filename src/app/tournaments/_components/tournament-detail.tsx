@@ -13,7 +13,7 @@
 import type { PublicTournamentDetail } from "@/features/tournaments/domain/public-card";
 import { MAX_DATETIME_DRIFT_NOTE, formatInTimezone } from "@/features/tournaments/domain/dates";
 import { formatEntryFee, formatPrizePool } from "@/features/tournaments/domain/money";
-import { ORGANIZER_TRUST_NOTE } from "@/features/tournaments/domain/organizer";
+import { organizerTrustNote } from "@/features/tournaments/domain/organizer";
 import { EXTERNAL_HANDOFF_NOTE } from "@/features/tournaments/domain/registration";
 import { getGameByKey } from "@/lib/game-catalog/catalog";
 import { OrganizerCard } from "./organizer-card";
@@ -151,7 +151,9 @@ export function TournamentDetail({ card }: { card: PublicTournamentDetail }) {
         <h2 id="tournament-trust-heading" className="text-lg font-semibold">
           Trust & reporting
         </h2>
-        <p className="mt-2 max-w-2xl text-sm text-slate-600">{ORGANIZER_TRUST_NOTE}</p>
+        <p className="mt-2 max-w-2xl text-sm text-slate-600">
+          {organizerTrustNote(card.organizer.verified)}
+        </p>
         <p className="mt-1 max-w-2xl text-sm text-slate-600">
           Tournament moderation and reporting arrive with a later decision — suspicious listings
           cannot be reported in-product yet, and no listing here implies FRAGIX endorsement.

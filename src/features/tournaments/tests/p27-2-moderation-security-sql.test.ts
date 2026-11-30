@@ -12,13 +12,17 @@ const MIG = readFileSync(
   path.join(process.cwd(), "supabase/migrations/20261130120001_p27_2_moderated_tournament_rpcs.sql"),
   "utf8",
 );
+const MIG_RESUBMIT = readFileSync(
+  path.join(process.cwd(), "supabase/migrations/20261201000001_p27_2_withdrawn_resubmit.sql"),
+  "utf8",
+);
 
-function functionBody(fnName: string): string {
+function functionBody(fnName: string, source: string = MIG): string {
   const marker = `create or replace function public.${fnName}`;
-  const start = MIG.indexOf(marker);
+  const start = source.lastIndexOf(marker);
   expect(start, fnName).toBeGreaterThanOrEqual(0);
-  const next = MIG.indexOf("create or replace function public.", start + marker.length);
-  return next === -1 ? MIG.slice(start) : MIG.slice(start, next);
+  const next = source.indexOf("create or replace function public.", start + marker.length);
+  return next === -1 ? source.slice(start) : source.slice(start, next);
 }
 
 describe("P27.2 moderated tournament SQL security", () => {
@@ -78,10 +82,11 @@ describe("P27.2 moderated tournament SQL security", () => {
     expect(functionBody("create_tournament_draft")).toContain("^https://");
   });
 
-  it("submit blocks non-draft and concurrent duplicate submissions", () => {
-    const body = functionBody("submit_tournament_for_review");
+  it("submit blocks non-draft/non-unpublished and concurrent duplicate submissions", () => {
+    const body = functionBody("submit_tournament_for_review", MIG_RESUBMIT);
     expect(body).toContain("duplicate submission blocked");
-    expect(body).toContain("and t.lifecycle = 'draft'");
+    expect(body).toContain("lifecycle not in ('draft', 'unpublished')");
+    expect(body).toContain("and t.lifecycle in ('draft', 'unpublished')");
     expect(body).toContain("concurrent submission conflict");
     expect(body).toContain("for update");
   });

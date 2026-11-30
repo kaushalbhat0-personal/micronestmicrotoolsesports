@@ -41,6 +41,7 @@ import {
   ORGANIZER_VERIFICATION_REQUEST_SUCCESS_MESSAGE,
   TOURNAMENT_DRAFT_CREATE_SUCCESS_MESSAGE,
   TOURNAMENT_DRAFT_UPDATE_SUCCESS_MESSAGE,
+  TOURNAMENT_WITHDRAWN_UPDATE_SUCCESS_MESSAGE,
   TOURNAMENT_SUBMIT_SUCCESS_MESSAGE,
   TOURNAMENT_WITHDRAW_SUCCESS_MESSAGE,
   type OrganizerWorkspaceActionState,
@@ -229,7 +230,13 @@ export async function updateTournamentDraftAction(
     const updated = await updateTournamentDraft(client, parsed.value);
     revalidatePath("/workspace/organizer/tournaments");
     revalidatePath(`/workspace/organizer/tournaments/${updated.id}/edit`);
-    return { ok: true, message: TOURNAMENT_DRAFT_UPDATE_SUCCESS_MESSAGE };
+    return {
+      ok: true,
+      message:
+        updated.lifecycle === "unpublished"
+          ? TOURNAMENT_WITHDRAWN_UPDATE_SUCCESS_MESSAGE
+          : TOURNAMENT_DRAFT_UPDATE_SUCCESS_MESSAGE,
+    };
   } catch (error) {
     return mapTournamentError(error);
   }
