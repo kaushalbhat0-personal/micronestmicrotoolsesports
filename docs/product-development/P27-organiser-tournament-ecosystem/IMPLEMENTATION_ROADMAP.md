@@ -30,29 +30,28 @@ P27.9 Tools adapters (prefill/import) — optional parallel after 27.3/27.6
 
 ## 2. Suggested milestones
 
-### P27.1 — Organiser self-serve enablement — **CONDITIONAL PASS (DB applied; auth smoke blocked)**
+### P27.1 — Organiser self-serve enablement — **PASS**
 
 **Goal:** Authenticated users create an organiser and become owner; membership-scoped workspace foundation.  
 
 **Done:**
 
 - SECURITY DEFINER `create_own_organizer` implemented and **applied** on `knniommcyyhbyiwljisk` (`20261129100001`).  
-- Live grants/RLS/negative unauth RPC verified.  
+- Production deploy `bc5239a` **READY**.  
+- Authenticated UI create smoke + DB owner membership verified; MicroNest Services preserved; smoke fixture cleaned up.  
+- Multi-organiser selector, foreign-UUID denial, tournament write gate, and responsive checks verified.  
 - Narrow `ORGANIZER_SELF_CREATE_ENABLED = true`; `ORGANIZER_WRITES_ENABLED` remains `false`.  
-- Onboarding create form + workspace foundation in local code.  
 - Analytics `organiser_creation_completed` allowlisted in DB + TS.  
 
-**Still required for full PASS:** deploy P27.1 UI + authenticated create smoke / Playwright with an existing authorized test identity (do not create new prod users).  
+**Explicitly NOT in P27.1 exit:** tournament draft persistence (deferred to P27.2+). See `P27.1-IMPLEMENTATION_REPORT.md` §15–§16.
 
-**Explicitly NOT in P27.1 exit:** tournament draft persistence (deferred to P27.2+). See `P27.1-IMPLEMENTATION_REPORT.md` §15.
+### P27.2 — Moderated tournament publishing (external registration)
 
-### P27.2 — Native tournament publication contract
+**Product lock (2026-11-30):** Super Admin moderated publish; keep external `registration_url`; reuse `draft` / `submitted` / `published` / `unpublished`; rejection = return to `draft` + `moderation_decisions` reason.
 
-- Add `registration_method`, opens_at, capacity, roster bounds.  
-- Stop requiring external URL for new drafts.  
-- Public page CTA copy pivot (native).  
-- Align TypeScript lifecycle vocabulary with DB.  
-- Decide moderation path for publish (keep moderator gate vs trusted-organiser auto-publish — **approval required**).
+- **Phase A (local, awaiting apply approval):** DEFINER RPCs in `20261130120001_p27_2_moderated_tournament_rpcs.sql` — see `P27.2-IMPLEMENTATION-REPORT.md`. Write flags remain **false**.  
+- Phase B–E: organiser UI, Super Admin queue, public verified badge wiring, honest CTAs.  
+- **Deferred to P27.3+:** native `registration_method`, capacity, opens_at, roster bounds, deprecate external URL.
 
 ### P27.3 — Registration foundation (DB)
 
