@@ -14,6 +14,9 @@ test-results
 .next
 docs/product-discovery
 docs/marketing-transformation
+# Keep docs/evidence PNGs out of the deploy bundle, but always ship public UI assets
+# (FRAGIX logo is public/assets/Logo/*.png — **/*.png alone made production logos 404).
 **/*.png
+!public/**/*.png
 **/*.mp4
 **/*.webm
