@@ -52,7 +52,7 @@ export function TournamentShowcaseView({
           href={"/signup?intent=organiser&next=%2Fonboarding%2Forganiser" as "/signup"}
           variant="ghost-on-dark"
         >
-          Create organiser workspace
+          Organise a tournament
         </MarketingCTA>
       </div>
       <p className="mt-6 max-w-2xl text-xs leading-relaxed text-slate-400">

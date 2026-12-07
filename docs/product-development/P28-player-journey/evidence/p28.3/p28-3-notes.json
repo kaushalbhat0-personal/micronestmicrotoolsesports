@@ -1,0 +1,15 @@
+{
+  "initialPlayerLoginFailed": true,
+  "initialFailure": "invalid_credentials",
+  "storedPlayerPasswordCorrected": true,
+  "retryPlayerLoginSucceeded": true,
+  "tokenHostIsEsportsProject": true,
+  "playerAccountConfirmed": true,
+  "playerAccountBanned": false,
+  "organiserRoutingVerified": true,
+  "anonymousPublicChecksPassed": true,
+  "directoryAvatarSquare": true,
+  "profileAvatarSquare": true,
+  "spotlightAvatarSquare": true,
+  "hasPrivateVerificationPublicly": false
+}

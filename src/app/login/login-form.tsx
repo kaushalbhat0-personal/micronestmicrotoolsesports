@@ -1,5 +1,6 @@
 "use client";
 
+import type { Route } from "next";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useState, useTransition } from "react";
@@ -11,10 +12,18 @@ const inputClass =
   "w-full min-w-0 rounded-none border border-slate-300 bg-white px-3 py-2 text-sm text-ink-900 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent-600";
 const labelClass = "text-sm font-medium";
 
-export function LoginForm() {
+export function LoginForm({
+  fallbackNext,
+}: {
+  fallbackNext?: Route | undefined;
+}) {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const nextPath = safeNextPath(searchParams.get("next"));
+  const rawNext = searchParams.get("next");
+  const nextPath =
+    rawNext === null || rawNext.trim().length === 0
+      ? (fallbackNext ?? safeNextPath(null))
+      : safeNextPath(rawNext);
   const linkError = searchParams.get("error");
   const [error, setError] = useState<string | null>(
     linkError === "link-expired"

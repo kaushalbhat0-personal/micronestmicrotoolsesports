@@ -1,6 +1,8 @@
-// Account identity capabilities (P0-5).
+// Account identity capabilities (P0-5 / P28.2 / P28.5).
 // Pure helpers: derive navigation/messaging from server-confirmed facts.
 // Signup intent is UX routing only — never treat it as a privilege.
+// Player and organiser portals are separate. Dual-purpose switching is
+// intentionally unsupported for the current product.
 
 import type { Route } from "next";
 
@@ -11,34 +13,59 @@ export type AccountCapabilities = {
   readonly managedOrganiserCount: number;
 };
 
+export type WorkspaceRouteOptions = {
+  readonly isSuperAdmin?: boolean | undefined;
+};
+
+export function showPlayerHome(capabilities: AccountCapabilities): boolean {
+  return capabilities.hasPlayerProfile;
+}
+
 export function showTeamWorkspace(capabilities: AccountCapabilities): boolean {
-  // Hide only for organiser-only accounts. Blank and player accounts keep
-  // Team Workspace; player-dependent actions still require a profile server-side.
-  if (capabilities.hasPlayerProfile || capabilities.managedTeamCount > 0) {
-    return true;
-  }
-  return !capabilities.hasOrganiserMembership;
+  // Team workspace is a player/team surface. Organiser-only and blank
+  // accounts do not see it; membership or a player profile is required.
+  return capabilities.hasPlayerProfile || capabilities.managedTeamCount > 0;
 }
 
 export function showOrganiserWorkspace(capabilities: AccountCapabilities): boolean {
-  // Always available when signed in: membership opens overview; empty state
-  // offers create. Players may activate an organiser identity later.
-  return true;
+  // Organiser portal navigation is for organiser-only accounts.
+  // Player identities stay in the player portal and do not receive
+  // organiser dashboard shortcuts.
+  return capabilities.hasOrganiserMembership && !capabilities.hasPlayerProfile;
 }
 
-export function primaryWorkspaceHref(capabilities: AccountCapabilities): Route {
-  const teams = showTeamWorkspace(capabilities);
-  if (capabilities.hasOrganiserMembership && !teams) {
-    return "/workspace/organizer";
-  }
-  if (teams) {
-    return "/workspace/teams";
+export function isDualPurpose(capabilities: AccountCapabilities): boolean {
+  return (
+    (capabilities.hasPlayerProfile || capabilities.managedTeamCount > 0) &&
+    capabilities.hasOrganiserMembership
+  );
+}
+
+export function isIncompleteOnboarding(capabilities: AccountCapabilities): boolean {
+  return (
+    !capabilities.hasPlayerProfile &&
+    !capabilities.hasOrganiserMembership &&
+    capabilities.managedTeamCount === 0
+  );
+}
+
+export function primaryWorkspaceHref(
+  capabilities: AccountCapabilities,
+  options?: WorkspaceRouteOptions,
+): Route {
+  // Generic and player sign-in land in the player portal when a player
+  // identity exists. Organiser sign-in uses /workspace/organizer directly.
+  if (showPlayerHome(capabilities) || capabilities.managedTeamCount > 0) {
+    return capabilities.hasPlayerProfile
+      ? ("/workspace/player" as Route)
+      : "/workspace/teams";
   }
   if (capabilities.hasOrganiserMembership) {
     return "/workspace/organizer";
   }
-  // No identities yet: default to player onboarding (signup intent is UX-only
-  // and not stored). Organiser activation remains available via nav.
+  if (options?.isSuperAdmin === true) {
+    return "/workspace/admin";
+  }
   return "/onboarding/profile";
 }
 
@@ -48,3 +75,6 @@ export function accountSettingsLabel(capabilities: AccountCapabilities): string 
   }
   return "Profile settings";
 }
+
+export const PLAYER_LOGIN_NEXT_PATH = "/workspace/player" as Route;
+export const ORGANISER_LOGIN_NEXT_PATH = "/workspace/organizer" as Route;

@@ -145,7 +145,7 @@ main:focus {
 @media (min-width: 1024px) and (min-height: 720px) {
   .studio-preview-dock {
     position: sticky;
-    top: 1.5rem;
+    top: 5.5rem;
   }
 }
 

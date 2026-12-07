@@ -33,7 +33,7 @@ import {
 
 export const metadata: Metadata = {
   title: "Account & identity",
-  description: "Manage your FRAGIX organiser and player identities.",
+  description: "Manage your FRAGIX player identity or organiser account.",
   robots: { index: false, follow: false },
 };
 
@@ -99,6 +99,14 @@ export default async function ProfileSettingsPage() {
           <p className="mt-3 text-sm text-slate-light">
             Sign in to manage your player identity studio.
           </p>
+          <p className="mt-4">
+            <Link
+              href={"/login?next=/settings/profile" as Route}
+              className="inline-flex min-h-[44px] items-center bg-accent-600 px-4 text-sm font-bold tracking-wide text-paper uppercase hover:bg-accent-700"
+            >
+              Log in
+            </Link>
+          </p>
         </div>
       </div>
     );
@@ -123,8 +131,7 @@ export default async function ProfileSettingsPage() {
               Your organiser identity
             </h1>
             <p className="mt-3 text-sm text-slate-light">
-              You run organiser workspaces on FRAGIX. A player profile is optional — only create
-              one if you also want to compete or join teams as a player.
+              You run organiser workspaces on FRAGIX. Player and organiser portals stay separate.
             </p>
 
             <section
@@ -158,29 +165,6 @@ export default async function ProfileSettingsPage() {
               </p>
             </section>
 
-            <section
-              aria-labelledby="activate-player-heading"
-              className="mt-8 rounded-none border border-white/15 bg-white/5 p-4 sm:p-5"
-            >
-              <h2
-                id="activate-player-heading"
-                className="text-sm font-semibold tracking-wide text-paper uppercase"
-              >
-                Optional player identity
-              </h2>
-              <p className="mt-2 text-sm text-slate-light">
-                Activating a player profile does not replace your organiser ownership. Team
-                membership still requires a FRAGIX player profile for every participant.
-              </p>
-              <p className="mt-4">
-                <Link
-                  href={"/onboarding/profile" as Route}
-                  className="inline-flex min-h-[44px] items-center bg-accent-600 px-4 text-sm font-bold tracking-wide text-paper uppercase hover:bg-accent-700"
-                >
-                  Activate player identity
-                </Link>
-              </p>
-            </section>
           </div>
         </div>
       );
@@ -294,7 +278,7 @@ export default async function ProfileSettingsPage() {
           Tablet (md): deliberate two-column without sticky.
           Desktop (lg+ tall): sticky preview via .studio-preview-dock.
         */}
-        <div className="mt-4 grid gap-6 md:mt-6 md:grid-cols-[minmax(0,1.45fr)_minmax(15rem,0.9fr)] md:items-start lg:grid-cols-[minmax(0,1.55fr)_minmax(18rem,0.9fr)]">
+        <div className="mt-4 grid gap-6 md:mt-6 md:grid-cols-[minmax(0,1.15fr)_minmax(18rem,0.95fr)] md:items-start lg:grid-cols-[minmax(0,1.2fr)_minmax(22rem,0.9fr)]">
           <div className="min-w-0">
             <StudioFormAccordion>
               <StudioAccordionSection id="studio-personal" title="Identity">

@@ -60,7 +60,7 @@ function SpotlightAvatar({
       alt={`Portrait of ${player.display_name}`}
       fill
       sizes="(max-width: 640px) 92vw, (max-width: 1024px) 48vw, 420px"
-      className="object-cover object-center"
+      className="object-cover object-[center_20%]"
       priority={priority}
       unoptimized
     />

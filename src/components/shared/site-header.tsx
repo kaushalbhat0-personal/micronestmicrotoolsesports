@@ -1,4 +1,4 @@
-// Server header wrapper (P14-D10 / P24 / P0-5).
+// Server header wrapper (P14-D10 / P24 / P0-5 / P28.2).
 // Orchestration only: establish session via cookie client, resolve
 // identity capabilities server-side, pass booleans to the interactive shell.
 // No PII (email, id) crosses into navigation.
@@ -10,6 +10,7 @@ import {
   accountSettingsLabel,
   primaryWorkspaceHref,
   showOrganiserWorkspace,
+  showPlayerHome,
   showTeamWorkspace,
 } from "@/features/account-identity/domain/capabilities";
 import { createClient } from "@/lib/supabase/server";
@@ -18,9 +19,10 @@ import { SiteHeaderShell } from "./site-header-shell";
 export async function SiteHeader() {
   let signedIn = false;
   let isSuperAdmin = false;
+  let showPlayer = false;
   let showTeams = false;
   let showOrganiser = false;
-  let workspaceHref: Route = "/workspace/teams";
+  let workspaceHref: Route = "/onboarding/profile";
   let settingsLabel = "Profile settings";
 
   try {
@@ -34,15 +36,17 @@ export async function SiteHeader() {
       isSuperAdmin = data === true;
       const capabilities = await resolveAccountCapabilities(client);
       if (capabilities !== null) {
+        showPlayer = showPlayerHome(capabilities);
         showTeams = showTeamWorkspace(capabilities);
         showOrganiser = showOrganiserWorkspace(capabilities);
-        workspaceHref = primaryWorkspaceHref(capabilities);
+        workspaceHref = primaryWorkspaceHref(capabilities, { isSuperAdmin });
         settingsLabel = accountSettingsLabel(capabilities);
       }
     }
   } catch {
     signedIn = false;
     isSuperAdmin = false;
+    showPlayer = false;
     showTeams = false;
     showOrganiser = false;
   }
@@ -51,6 +55,7 @@ export async function SiteHeader() {
     <SiteHeaderShell
       signedIn={signedIn}
       isSuperAdmin={isSuperAdmin}
+      showPlayerHome={showPlayer}
       showTeamWorkspace={showTeams}
       showOrganiserWorkspace={showOrganiser}
       primaryWorkspaceHref={workspaceHref}

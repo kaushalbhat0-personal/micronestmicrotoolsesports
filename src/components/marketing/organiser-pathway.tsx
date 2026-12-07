@@ -1,5 +1,6 @@
 // Dedicated organiser pathway (P25.1). Current capabilities only.
 
+import type { Route } from "next";
 import { MarketingCTA } from "./cta-button";
 import { MarketingSection } from "./section";
 
@@ -38,7 +39,10 @@ export function OrganiserPathway() {
         <MarketingCTA
           href={"/signup?intent=organiser&next=%2Fonboarding%2Forganiser" as "/signup"}
         >
-          Create organiser workspace
+          Organise a tournament
+        </MarketingCTA>
+        <MarketingCTA href={"/login/organiser" as Route} variant="ghost-on-light">
+          Organiser sign in
         </MarketingCTA>
         <MarketingCTA href="/organizers" variant="ghost-on-light">
           Browse organisers

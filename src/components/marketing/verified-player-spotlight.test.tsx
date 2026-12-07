@@ -113,7 +113,8 @@ describe("ArenaHero — CTAs preserved with spotlight slot", () => {
   it("keeps discovery CTAs and defaults to the empty spotlight", () => {
     expect(html).toContain("Explore tournaments");
     expect(html).toContain("Discover players");
-    expect(html).toContain("Create an organiser workspace");
+    expect(html).toContain("Join FRAGIX as a player");
+    expect(html).toContain("Organise a tournament");
     expect(html).toContain("Be the first player featured on FRAGIX.");
     expect(html).not.toContain("ARJUN");
     expect(html).not.toContain("demo-players");

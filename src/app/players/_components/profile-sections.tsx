@@ -75,12 +75,12 @@ export function ProfileSections({
           {/* Mobile: stacked. md+: horizontal identity hero. */}
           <div className="flex flex-col gap-5 min-[480px]:flex-row min-[480px]:items-start min-[480px]:gap-6">
             <div className="mx-auto shrink-0 min-[480px]:mx-0">
-              <div className="size-28 overflow-hidden rounded-[8px] border border-arena-line sm:size-32 md:size-36 lg:size-40">
+              <div className="size-28 overflow-hidden rounded-[8px] border border-arena-line bg-arena-800 sm:size-32 md:size-36 lg:size-40">
                 <PlayerAvatar
                   src={card.avatar_url}
                   name={card.display_name}
                   size={160}
-                  className="!size-full border-0 object-cover"
+                  className="!size-full border-0 object-cover object-center"
                 />
               </div>
             </div>
@@ -130,7 +130,7 @@ export function ProfileSections({
                 <dd
                   className={`font-display mt-1 text-sm font-semibold break-words uppercase sm:text-base ${
                     row.accent ? "text-accent-300" : "text-paper"
-                  }`}
+                  } ${row.label === "Availability" ? "normal-case" : ""}`}
                 >
                   {row.accent ? (
                     <span

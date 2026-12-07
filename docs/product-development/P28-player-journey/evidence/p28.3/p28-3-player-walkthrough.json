@@ -1,0 +1,46 @@
+{
+  "loginSucceeded": true,
+  "tokenHostIsEsports": true,
+  "postLoginPath": "/workspace",
+  "resolvedPath": "/workspace/player",
+  "playerOnly": true,
+  "profileComplete": true,
+  "discoverable": true,
+  "bgmiGameExists": true,
+  "playerIdPresent": true,
+  "gameVisible": true,
+  "ownershipApproved": true,
+  "hasAvatar": true,
+  "avatarSquare": true,
+  "organiserMembership": false,
+  "teamMembership": false,
+  "nav": {
+    "playerHome": true,
+    "teamWorkspace": true,
+    "organiserWorkspaceMenu": false,
+    "activateOrganiserLink": true,
+    "controlCenter": false,
+    "logout": true,
+    "profileSettings": true
+  },
+  "directRoutes": {
+    "workspace": "/workspace/player",
+    "playerHome": "/workspace/player",
+    "teams": "/workspace/teams",
+    "organizer": "/workspace/organizer",
+    "adminDenied": true,
+    "reviewDenied": true,
+    "settings": "/settings/profile",
+    "onboardingComplete": true
+  },
+  "settingsSectionsOpen": {
+    "identity": true,
+    "game": true,
+    "discovery": true,
+    "trust": true,
+    "account": true
+  },
+  "livePreviewOmitsPrivateEvidence": true,
+  "approvedOwnerEvidencePreviewRendered": false,
+  "overflowXAllCheckedWidths": 0
+}

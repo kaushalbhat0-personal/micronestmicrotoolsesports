@@ -1,0 +1,272 @@
+{
+  "base": "http://localhost:3000",
+  "routes": {
+    "home-1440": {
+      "status": 200,
+      "url": "http://localhost:3000/",
+      "overflow": false
+    },
+    "players-1440": {
+      "status": 200,
+      "url": "http://localhost:3000/players",
+      "overflow": false
+    },
+    "profile-1440": {
+      "status": 200,
+      "url": "http://localhost:3000/players/divinedeath170",
+      "overflow": false
+    },
+    "settings-anon-1440": {
+      "status": 200,
+      "url": "http://localhost:3000/settings/profile",
+      "overflow": false
+    },
+    "player-home-anon-1440": {
+      "status": 200,
+      "url": "http://localhost:3000/workspace/player",
+      "overflow": false
+    },
+    "workspace-anon-1440": {
+      "status": 200,
+      "url": "http://localhost:3000/login?next=/workspace",
+      "overflow": false
+    },
+    "teams-anon-1440": {
+      "status": 200,
+      "url": "http://localhost:3000/workspace/teams",
+      "overflow": false
+    },
+    "organizer-anon-1440": {
+      "status": 200,
+      "url": "http://localhost:3000/workspace/organizer",
+      "overflow": false
+    },
+    "admin-anon-1440": {
+      "status": 200,
+      "url": "http://localhost:3000/workspace/admin",
+      "overflow": false
+    },
+    "home-1024": {
+      "status": 200,
+      "url": "http://localhost:3000/",
+      "overflow": false
+    },
+    "players-1024": {
+      "status": 200,
+      "url": "http://localhost:3000/players",
+      "overflow": false
+    },
+    "profile-1024": {
+      "status": 200,
+      "url": "http://localhost:3000/players/divinedeath170",
+      "overflow": false
+    },
+    "settings-anon-1024": {
+      "status": 200,
+      "url": "http://localhost:3000/settings/profile",
+      "overflow": false
+    },
+    "player-home-anon-1024": {
+      "status": 200,
+      "url": "http://localhost:3000/workspace/player",
+      "overflow": false
+    },
+    "workspace-anon-1024": {
+      "status": 200,
+      "url": "http://localhost:3000/login?next=/workspace",
+      "overflow": false
+    },
+    "teams-anon-1024": {
+      "status": 200,
+      "url": "http://localhost:3000/workspace/teams",
+      "overflow": false
+    },
+    "organizer-anon-1024": {
+      "status": 200,
+      "url": "http://localhost:3000/workspace/organizer",
+      "overflow": false
+    },
+    "admin-anon-1024": {
+      "status": 200,
+      "url": "http://localhost:3000/workspace/admin",
+      "overflow": false
+    },
+    "home-768": {
+      "status": 200,
+      "url": "http://localhost:3000/",
+      "overflow": false
+    },
+    "players-768": {
+      "status": 200,
+      "url": "http://localhost:3000/players",
+      "overflow": false
+    },
+    "profile-768": {
+      "status": 200,
+      "url": "http://localhost:3000/players/divinedeath170",
+      "overflow": false
+    },
+    "settings-anon-768": {
+      "status": 200,
+      "url": "http://localhost:3000/settings/profile",
+      "overflow": false
+    },
+    "player-home-anon-768": {
+      "status": 200,
+      "url": "http://localhost:3000/workspace/player",
+      "overflow": false
+    },
+    "workspace-anon-768": {
+      "status": 200,
+      "url": "http://localhost:3000/login?next=/workspace",
+      "overflow": false
+    },
+    "teams-anon-768": {
+      "status": 200,
+      "url": "http://localhost:3000/workspace/teams",
+      "overflow": false
+    },
+    "organizer-anon-768": {
+      "status": 200,
+      "url": "http://localhost:3000/workspace/organizer",
+      "overflow": false
+    },
+    "admin-anon-768": {
+      "status": 200,
+      "url": "http://localhost:3000/workspace/admin",
+      "overflow": false
+    },
+    "home-390": {
+      "status": 200,
+      "url": "http://localhost:3000/",
+      "overflow": false
+    },
+    "players-390": {
+      "status": 200,
+      "url": "http://localhost:3000/players",
+      "overflow": false
+    },
+    "profile-390": {
+      "status": 200,
+      "url": "http://localhost:3000/players/divinedeath170",
+      "overflow": false
+    },
+    "settings-anon-390": {
+      "status": 200,
+      "url": "http://localhost:3000/settings/profile",
+      "overflow": false
+    },
+    "player-home-anon-390": {
+      "status": 200,
+      "url": "http://localhost:3000/workspace/player",
+      "overflow": false
+    },
+    "workspace-anon-390": {
+      "status": 200,
+      "url": "http://localhost:3000/login?next=/workspace",
+      "overflow": false
+    },
+    "teams-anon-390": {
+      "status": 200,
+      "url": "http://localhost:3000/workspace/teams",
+      "overflow": false
+    },
+    "organizer-anon-390": {
+      "status": 200,
+      "url": "http://localhost:3000/workspace/organizer",
+      "overflow": false
+    },
+    "admin-anon-390": {
+      "status": 200,
+      "url": "http://localhost:3000/workspace/admin",
+      "overflow": false
+    },
+    "home-360": {
+      "status": 200,
+      "url": "http://localhost:3000/",
+      "overflow": false
+    },
+    "players-360": {
+      "status": 200,
+      "url": "http://localhost:3000/players",
+      "overflow": false
+    },
+    "profile-360": {
+      "status": 200,
+      "url": "http://localhost:3000/players/divinedeath170",
+      "overflow": false
+    },
+    "settings-anon-360": {
+      "status": 200,
+      "url": "http://localhost:3000/settings/profile",
+      "overflow": false
+    },
+    "player-home-anon-360": {
+      "status": 200,
+      "url": "http://localhost:3000/workspace/player",
+      "overflow": false
+    },
+    "workspace-anon-360": {
+      "status": 200,
+      "url": "http://localhost:3000/login?next=/workspace",
+      "overflow": false
+    },
+    "teams-anon-360": {
+      "status": 200,
+      "url": "http://localhost:3000/workspace/teams",
+      "overflow": false
+    },
+    "organizer-anon-360": {
+      "status": 200,
+      "url": "http://localhost:3000/workspace/organizer",
+      "overflow": false
+    },
+    "admin-anon-360": {
+      "status": 200,
+      "url": "http://localhost:3000/workspace/admin",
+      "overflow": false
+    }
+  },
+  "captures": [
+    "after-home-1440.png",
+    "after-players-1440.png",
+    "after-profile-1440.png",
+    "after-settings-anon-1440.png",
+    "after-player-home-anon-1440.png",
+    "after-home-1024.png",
+    "after-players-1024.png",
+    "after-profile-1024.png",
+    "after-settings-anon-1024.png",
+    "after-player-home-anon-1024.png",
+    "after-home-768.png",
+    "after-players-768.png",
+    "after-profile-768.png",
+    "after-settings-anon-768.png",
+    "after-player-home-anon-768.png",
+    "after-home-390.png",
+    "after-players-390.png",
+    "after-profile-390.png",
+    "after-settings-anon-390.png",
+    "after-player-home-anon-390.png",
+    "after-home-360.png",
+    "after-players-360.png",
+    "after-profile-360.png",
+    "after-settings-anon-360.png",
+    "after-player-home-anon-360.png",
+    "after-organiser-landing-1440.png",
+    "after-organiser-workspace-1440.png"
+  ],
+  "organiser": {
+    "loginOk": false,
+    "landedPath": "/login",
+    "hasOrganiserWorkspace": false,
+    "hasTeamWorkspace": false,
+    "hasPlayerHome": false,
+    "playerHomePath": "/workspace/organizer",
+    "teamsPath": "/workspace/organizer",
+    "organizerPath": "/workspace/organizer",
+    "adminPath": "/workspace/admin",
+    "adminForbidden": true
+  },
+  "overflow": []
+}

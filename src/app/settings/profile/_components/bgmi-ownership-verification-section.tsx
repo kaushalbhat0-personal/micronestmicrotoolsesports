@@ -18,6 +18,7 @@ import {
   withdrawBgmiOwnershipCaseAction,
   type SettingsActionState,
 } from "../actions";
+import { EvidenceImagePreview } from "@/components/shared/evidence-image-preview";
 import { EvidenceUploadForm } from "./evidence-upload-form";
 import {
   studioHeading,
@@ -450,14 +451,11 @@ function EvidencePreviewButton({
         {pending ? "Opening…" : "Preview"}
       </button>
       {url ? (
-        <a
-          href={url}
-          target="_blank"
-          rel="noreferrer"
-          className="text-xs font-medium text-accent-300 underline underline-offset-2"
-        >
-          Open preview (expires in 60s)
-        </a>
+        <EvidenceImagePreview
+          src={url}
+          alt="BGMI ownership evidence preview"
+          openLabel="Open full-size preview (expires in 60s)"
+        />
       ) : null}
       {error ? (
         <p role="alert" className="text-xs text-danger">

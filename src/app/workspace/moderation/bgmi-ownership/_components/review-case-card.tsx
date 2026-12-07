@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState, useState, useTransition } from "react";
+import { EvidenceImagePreview } from "@/components/shared/evidence-image-preview";
 import { Button } from "@/components/ui/button";
 import type {
   BgmiOwnershipEvidenceSummary,
@@ -202,14 +203,11 @@ function ReviewerPreviewButton({
         {pending ? "Opening…" : "Inspect (60s)"}
       </Button>
       {url ? (
-        <a
-          href={url}
-          target="_blank"
-          rel="noreferrer"
-          className="text-xs font-medium text-accent-300 underline underline-offset-2"
-        >
-          Open signed preview
-        </a>
+        <EvidenceImagePreview
+          src={url}
+          alt="Submitted BGMI ownership evidence"
+          openLabel="Open full-size signed preview"
+        />
       ) : null}
       {error ? (
         <p role="alert" className="text-xs text-accent-300">

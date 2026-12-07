@@ -140,8 +140,8 @@ describe("Truthful labelling — no fabricated listings or verification claims",
 
   it("keeps player spotlight free of fictional demo identities", () => {
     expect(homeHtml).toContain("Player spotlight");
-    expect(homeHtml).toContain("Be the first player featured on FRAGIX.");
-    expect(homeHtml).toContain("Create player profile");
+    expect(homeHtml).toContain("Loading ownership-reviewed players");
+    expect(homeHtml).not.toContain("Create player profile");
     expect(homeHtml).not.toContain("ARJUN");
     expect(homeHtml).not.toContain("RAZOR");
     expect(homeHtml).not.toContain("FROST");
@@ -190,6 +190,9 @@ describe("Marketing navigation", () => {
     expect(footerHtml).toContain('href="/tools/roster-slot-builder"');
     expect(footerHtml).toContain('href="/tools/tiebreak-qualifier"');
     expect(footerHtml).toContain('href="/campaigns/bgmi-season"');
+    expect(footerHtml).toContain("Join FRAGIX as a player");
+    expect(footerHtml).toContain("Organise a tournament");
+    expect(footerHtml).toContain('href="/login/organiser"');
     expect(footerHtml).toContain('aria-label="Footer"');
     expect(footerHtml).toContain("KRAFTON");
     expect(footerHtml).not.toContain("/terms");
@@ -214,8 +217,10 @@ describe("Homepage render contract", () => {
     expect(homeHtml).toContain("FRAGIX");
     expect(homeHtml).toContain("Where Competition Connects");
     expect(homeHtml).toContain("Your game. Your identity. Your arena.");
-    expect(homeHtml).toContain("Join as a player");
-    expect(homeHtml).toContain("Create organiser workspace");
+    expect(homeHtml).toContain("Join FRAGIX as a player");
+    expect(homeHtml).toContain("Organise a tournament");
+    expect(homeHtml).toContain('href="/login/organiser"');
+    expect(homeHtml).toContain('href="/organizers"');
     expect(homeHtml).toContain("Explore tournaments");
   });
 

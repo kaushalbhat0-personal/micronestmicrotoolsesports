@@ -20,8 +20,10 @@ const footerLinks = [
   { href: "/campaigns/bgmi-season", label: "Create your player card" },
   { href: "/about", label: `About ${siteConfig.name}` },
   { href: "/settings/analytics", label: "Analytics preference" },
-  { href: "/signup", label: "Sign up" },
-  { href: "/login", label: "Log in" },
+  { href: "/signup?intent=player", label: "Join FRAGIX as a player" },
+  { href: "/login", label: "Player sign in" },
+  { href: "/signup?intent=organiser&next=%2Fonboarding%2Forganiser", label: "Organise a tournament" },
+  { href: "/login/organiser", label: "Organiser sign in" },
 ] as const;
 
 export function SiteFooter() {

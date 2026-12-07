@@ -1,0 +1,184 @@
+{
+  "projectOk": true,
+  "accounts": {
+    "player": {
+      "status": 200,
+      "ok": true,
+      "errorCode": null,
+      "hasAccessToken": true,
+      "confirmed": true,
+      "banned": false,
+      "isSuperAdmin": false,
+      "hasPlayerProfile": true,
+      "organiserMembershipCount": 0,
+      "teamMembershipCount": 0,
+      "dualPurpose": false
+    },
+    "organiser": {
+      "status": 200,
+      "ok": true,
+      "errorCode": null,
+      "hasAccessToken": true,
+      "confirmed": true,
+      "banned": false,
+      "isSuperAdmin": false,
+      "hasPlayerProfile": false,
+      "organiserMembershipCount": 1,
+      "teamMembershipCount": 0,
+      "dualPurpose": false
+    },
+    "superadmin": {
+      "status": 200,
+      "ok": true,
+      "errorCode": null,
+      "hasAccessToken": true,
+      "confirmed": true,
+      "banned": false,
+      "isSuperAdmin": true,
+      "hasPlayerProfile": true,
+      "organiserMembershipCount": 0,
+      "teamMembershipCount": 0,
+      "dualPurpose": false
+    }
+  },
+  "browser": {
+    "superadmin": {
+      "login": {
+        "tokenStatus": 200,
+        "landed": "/workspace"
+      },
+      "nav": {
+        "hasPlayerHome": true,
+        "hasTeamWorkspace": true,
+        "hasOrganiserWorkspace": false,
+        "hasControlCenter": true,
+        "logout": true
+      },
+      "routes": {
+        "/workspace": {
+          "status": 200,
+          "path": "/workspace/player",
+          "heading": "player-home",
+          "denied": false,
+          "chooser": false
+        },
+        "/workspace/admin": {
+          "status": 200,
+          "path": "/workspace/admin",
+          "heading": "Overview",
+          "denied": false
+        },
+        "/workspace/moderation/bgmi-ownership": {
+          "status": 200,
+          "path": "/workspace/moderation/bgmi-ownership",
+          "heading": "BGMI ownership review",
+          "denied": false,
+          "emptyQueue": true,
+          "hasApprove": 0,
+          "hasReject": 0
+        },
+        "/workspace/moderation/organizers": {
+          "status": 200,
+          "path": "/workspace/moderation/organizers",
+          "heading": "Organiser verification",
+          "denied": false,
+          "emptyPendingQueue": true,
+          "hasApprove": 0,
+          "hasReject": 0
+        },
+        "/workspace/moderation/tournaments": {
+          "status": 200,
+          "path": "/workspace/moderation/tournaments",
+          "heading": "Tournament reviews",
+          "denied": false,
+          "emptyPendingQueue": true,
+          "hasApprove": 0,
+          "hasReject": 0
+        }
+      }
+    },
+    "player": {
+      "login": {
+        "tokenStatus": 200,
+        "landed": "/workspace"
+      },
+      "nav": {
+        "hasPlayerHome": true,
+        "hasTeamWorkspace": true,
+        "hasOrganiserWorkspace": false,
+        "hasControlCenter": false,
+        "logout": true
+      },
+      "routes": {
+        "/workspace": {
+          "status": 200,
+          "path": "/workspace/player",
+          "heading": "player-home",
+          "denied": false
+        },
+        "/workspace/organizer": {
+          "status": 200,
+          "path": "/workspace/organizer",
+          "emptyOrganiser": true
+        },
+        "/workspace/admin": {
+          "status": 200,
+          "path": "/workspace/admin",
+          "denied": true
+        }
+      }
+    },
+    "organiser": {
+      "login": {
+        "tokenStatus": 200,
+        "landed": "/workspace/organizer"
+      },
+      "nav": {
+        "hasPlayerHome": false,
+        "hasTeamWorkspace": false,
+        "hasOrganiserWorkspace": true,
+        "hasControlCenter": false,
+        "logout": true
+      },
+      "routes": {
+        "/workspace": {
+          "status": 200,
+          "path": "/workspace/organizer"
+        },
+        "/workspace/player": {
+          "status": 200,
+          "path": "/workspace/organizer"
+        },
+        "/workspace/teams": {
+          "status": 200,
+          "path": "/workspace/organizer"
+        },
+        "/workspace/admin": {
+          "status": 200,
+          "path": "/workspace/admin",
+          "denied": true
+        }
+      }
+    },
+    "anonymous": {
+      "home": {
+        "hasPublicAvatar": true,
+        "square": true,
+        "privateEvidence": false,
+        "spotlightSize": { "width": 368, "height": 368 }
+      },
+      "directory": {
+        "hasPublicAvatar": true,
+        "width": 56,
+        "height": 56,
+        "square": true,
+        "privateEvidence": false
+      }
+    }
+  },
+  "dualPurposeAccountAvailable": false,
+  "overlay": {
+    "organiserWorkspace": "hydration locale mismatch on verification dates",
+    "organiserVerificationReview": "hydration locale mismatch on verification dates"
+  }
+}

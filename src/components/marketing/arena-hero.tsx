@@ -48,14 +48,21 @@ export function ArenaHero({
             </MarketingCTA>
           </div>
           <p className="mt-4 text-xs leading-relaxed text-slate-400">
-            Looking to host?{" "}
+            Join FRAGIX as a player?{" "}
+            <Link
+              href={"/signup?intent=player" as Route}
+              className="font-semibold text-silver-100 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            >
+              Join FRAGIX as a player
+            </Link>
+            . Looking to host?{" "}
             <Link
               href={
                 "/signup?intent=organiser&next=%2Fonboarding%2Forganiser" as Route
               }
               className="font-semibold text-silver-100 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
-              Create an organiser workspace
+              Organise a tournament
             </Link>
             .
           </p>

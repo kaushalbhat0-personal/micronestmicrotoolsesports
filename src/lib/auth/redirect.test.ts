@@ -9,6 +9,7 @@ import {
 describe("safeNextPath — allowlisted post-auth redirects (P14-D10/D12)", () => {
   it("accepts exact allowlisted destinations", () => {
     expect(safeNextPath("/workspace")).toBe("/workspace");
+    expect(safeNextPath("/workspace/player")).toBe("/workspace/player");
     expect(safeNextPath("/workspace/teams")).toBe("/workspace/teams");
     expect(safeNextPath("/teams/new")).toBe("/teams/new");
     expect(safeNextPath("/settings/profile")).toBe("/settings/profile");

@@ -43,7 +43,7 @@ export function IdentityHeader({
               alt=""
               width={112}
               height={112}
-              className="size-24 shrink-0 rounded-[8px] border border-arena-line object-cover sm:size-28"
+              className="size-24 shrink-0 rounded-[8px] border border-arena-line bg-arena-800 object-cover object-center sm:size-28"
             />
           ) : (
             <div

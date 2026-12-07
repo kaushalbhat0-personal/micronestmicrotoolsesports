@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
+import type { Route } from "next";
+import { redirect } from "next/navigation";
 import { Suspense } from "react";
+import { resolveAccountCapabilities } from "@/features/account-identity/server/resolve-capabilities";
 import { UnauthenticatedError } from "@/features/player-profile/domain/app-user";
 import { listManagedTeams } from "@/features/teams/server/workspace";
 import { createClient } from "@/lib/supabase/server";
@@ -50,8 +53,24 @@ async function WorkspaceList() {
   );
 }
 
+async function OrganiserOnlyGuard() {
+  const client = await createClient();
+  const capabilities = await resolveAccountCapabilities(client);
+  if (
+    capabilities !== null &&
+    capabilities.hasOrganiserMembership &&
+    !capabilities.hasPlayerProfile &&
+    capabilities.managedTeamCount === 0
+  ) {
+    redirect("/workspace/organizer" as Route);
+  }
+  return null;
+}
+
 export default function WorkspaceTeamsPage() {
   return (
+    <>
+      <OrganiserOnlyGuard />
     <div className="mx-auto w-full max-w-3xl overflow-x-clip px-4 py-10 sm:px-6">
       <p className="flex items-center gap-2 text-xs font-bold tracking-[0.18em] text-accent-600 uppercase">
         <span aria-hidden="true" className="inline-block h-3 w-1 bg-accent-600" />
@@ -68,5 +87,6 @@ export default function WorkspaceTeamsPage() {
         <WorkspaceList />
       </Suspense>
     </div>
+    </>
   );
 }

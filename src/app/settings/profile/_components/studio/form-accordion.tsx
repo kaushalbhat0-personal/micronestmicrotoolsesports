@@ -42,7 +42,16 @@ function useAccordionContext(): AccordionContextValue {
 }
 
 export function StudioFormAccordion({ children }: { children: ReactNode }) {
-  const [openIds, setOpenIds] = useState<Set<string>>(() => new Set());
+  const [openIds, setOpenIds] = useState<Set<string>>(
+    () =>
+      new Set([
+        "studio-personal",
+        "studio-game",
+        "studio-discovery",
+        "bgmi-ownership-verification",
+        "studio-account",
+      ]),
+  );
 
   const ensureOpen = useCallback((id: StudioSectionId) => {
     setOpenIds((prev) => ensureSectionOpen(prev, id));

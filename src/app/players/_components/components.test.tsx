@@ -47,6 +47,13 @@ describe("PlayerAvatar", () => {
     expect(html).not.toContain("<img");
     expect(html).toContain('aria-label="Default avatar for Nova"');
   });
+
+  it("keeps directory avatars square and self-aligned", () => {
+    const html = renderToStaticMarkup(<PlayerAvatar src={CARD.avatar_url} name="Nova" size={56} />);
+    expect(html).toContain("aspect-square");
+    expect(html).toContain("self-start");
+    expect(html).toContain("object-cover");
+  });
 });
 
 describe("PlayerCard", () => {

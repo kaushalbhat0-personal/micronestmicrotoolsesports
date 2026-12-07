@@ -16,6 +16,7 @@ import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/cn";
 
 export type SiteHeaderNavCapabilities = {
+  showPlayerHome?: boolean | undefined;
   showTeamWorkspace?: boolean | undefined;
   showOrganiserWorkspace?: boolean | undefined;
   primaryWorkspaceHref?: Route | undefined;
@@ -56,9 +57,10 @@ const desktopLinkClass =
 export function SiteHeaderShell({
   signedIn,
   isSuperAdmin = false,
-  showTeamWorkspace = true,
-  showOrganiserWorkspace = true,
-  primaryWorkspaceHref = "/workspace/teams",
+  showPlayerHome = false,
+  showTeamWorkspace = false,
+  showOrganiserWorkspace = false,
+  primaryWorkspaceHref = "/onboarding/profile",
   accountSettingsLabel = "Profile settings",
 }: {
   signedIn: boolean;
@@ -189,6 +191,16 @@ export function SiteHeaderShell({
                     aria-label="Account"
                     className="bg-arena-900 absolute top-full right-0 mt-1 w-60 border border-white/10 p-1.5 shadow-xl"
                   >
+                    {showPlayerHome ? (
+                      <Link
+                        href={"/workspace/player" as Route}
+                        role="menuitem"
+                        onClick={() => setAccountOpen(false)}
+                        className="flex min-h-[44px] items-center rounded-none px-3 text-sm font-semibold text-slate-200 hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-white"
+                      >
+                        Player home
+                      </Link>
+                    ) : null}
                     {showTeamWorkspace ? (
                       <Link
                         href="/workspace/teams"
@@ -310,6 +322,17 @@ export function SiteHeaderShell({
             ))}
             {signedIn ? (
               <>
+                {showPlayerHome ? (
+                  <li>
+                    <Link
+                      href={"/workspace/player" as Route}
+                      onClick={() => setMobileOpen(false)}
+                      className="inline-flex min-h-[44px] w-full items-center rounded-none text-sm font-semibold text-slate-200 underline-offset-4 hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                    >
+                      Player home
+                    </Link>
+                  </li>
+                ) : null}
                 {showTeamWorkspace ? (
                   <li>
                     <Link

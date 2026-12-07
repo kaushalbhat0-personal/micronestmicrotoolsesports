@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { Route } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { AuthPageShell } from "@/components/shared/auth-shell";
@@ -33,11 +34,11 @@ export default async function SignupPage({
           Already have an account?{" "}
           <Link
             href={
-              intent !== null
-                ? (`/login?next=${encodeURIComponent(
-                    intent === "organiser" ? "/onboarding/organiser" : "/onboarding/profile",
-                  )}` as "/login")
-                : "/login"
+              intent === "organiser"
+                ? ("/login/organiser?next=/onboarding/organiser" as Route)
+                : intent === "player"
+                  ? ("/login?next=/onboarding/profile" as Route)
+                  : "/login"
             }
             className="text-accent-600 focus-visible:outline-accent-600 font-semibold underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2"
           >

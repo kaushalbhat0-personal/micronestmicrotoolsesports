@@ -99,10 +99,8 @@ describe("StudioFormAccordion markup", () => {
     expect(html).toContain(">Trust</span>");
     expect(html).toContain(">Account</span>");
 
-    expect(html.match(/aria-expanded="true"/g) ?? []).toHaveLength(0);
-    expect(html.match(/aria-expanded="false"/g) ?? []).toHaveLength(5);
-    // React serializes boolean hidden as hidden="" when collapsed.
-    expect((html.match(/\shidden(?:=|"|\s|>)/g) ?? []).length).toBeGreaterThanOrEqual(5);
+    expect(html.match(/aria-expanded="true"/g) ?? []).toHaveLength(5);
+    expect(html.match(/aria-expanded="false"/g) ?? []).toHaveLength(0);
 
     // Bodies stay mounted (hidden) so form state is preserved when expanding.
     expect(html).toContain("Identity body");

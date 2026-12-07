@@ -11,7 +11,7 @@ export function WorkspaceSignInPrompt() {
         Sign in to manage your organiser profiles and workspace.
       </p>
       <Link
-        href={"/login?next=/workspace/organizer" as Route}
+        href={"/login/organiser?next=/workspace/organizer" as Route}
         className="mt-4 inline-flex min-h-[44px] items-center bg-accent-600 px-4 text-sm font-bold tracking-wide text-white uppercase hover:bg-accent-700"
       >
         Log in

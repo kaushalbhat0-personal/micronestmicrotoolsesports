@@ -29,7 +29,7 @@ const pathways: Array<Pathway> = [
     tag: "Player identity",
     copy: "Create your player profile, share your card and establish yourself in the competitive network.",
     href: "/signup?intent=player" as Route,
-    action: "Join as a player",
+    action: "Join FRAGIX as a player",
   },
   {
     seed: "03",
@@ -45,7 +45,7 @@ const pathways: Array<Pathway> = [
     tag: "Tournament organisers",
     copy: "Create your organiser presence, get verified, and submit listings for moderator review.",
     href: "/signup?intent=organiser&next=%2Fonboarding%2Forganiser" as Route,
-    action: "Create organiser workspace",
+    action: "Organise a tournament",
   },
 ];
 

@@ -56,5 +56,17 @@ export async function HomePlayerSpotlight() {
 }
 
 export function HomePlayerSpotlightFallback() {
-  return <VerifiedPlayerSpotlightView players={[]} />;
+  return (
+    <div
+      className="min-w-0 lg:justify-self-end"
+      aria-busy="true"
+      aria-live="polite"
+    >
+      <p className="font-display text-lg font-extrabold tracking-tight text-white uppercase sm:text-xl">
+        Player spotlight
+      </p>
+      <p className="mt-1 text-sm text-slate-400">Loading ownership-reviewed players…</p>
+      <div className="bg-arena-900 mt-3 min-h-[320px] w-full max-w-md border border-white/15" />
+    </div>
+  );
 }

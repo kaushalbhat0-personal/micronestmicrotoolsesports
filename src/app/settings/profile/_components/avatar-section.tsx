@@ -56,7 +56,7 @@ export function AvatarSection({
             alt="Your current avatar"
             width={160}
             height={160}
-            className="size-40 rounded-[8px] border border-arena-line object-cover"
+            className="size-40 rounded-[8px] border border-arena-line bg-arena-800 object-cover object-center"
           />
         ) : (
           <div

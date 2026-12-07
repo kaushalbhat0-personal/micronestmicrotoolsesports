@@ -40,8 +40,8 @@ export default async function OrganiserOnboardingPage() {
           Sign in to create your organiser workspace. Independent tournament operators are welcome.
         </p>
         <div className="mt-6">
-          <MarketingCTA href={"/login?next=/onboarding/organiser" as Route}>
-            Sign in
+          <MarketingCTA href={"/login/organiser?next=/onboarding/organiser" as Route}>
+            Organiser sign in
           </MarketingCTA>
         </div>
       </div>

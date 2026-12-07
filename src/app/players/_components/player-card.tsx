@@ -27,7 +27,7 @@ export function PlayerCard({ card }: { card: PublicPlayerCard }) {
           {card.game_name}
         </p>
       </div>
-      <div className="flex min-w-0 flex-1 gap-4 p-4 sm:p-5">
+      <div className="flex min-w-0 flex-1 items-start gap-4 p-4 sm:p-5">
         <PlayerAvatar src={card.avatar_url} name={card.display_name} size={56} />
         <div className="min-w-0 flex-1">
           <h3 id={headingId} className="font-display truncate text-lg font-extrabold tracking-tight uppercase">
