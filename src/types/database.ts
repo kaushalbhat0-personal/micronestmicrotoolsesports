@@ -181,6 +181,515 @@ export type Database = {
           },
         ]
       }
+      tcg_identity_runtime: {
+        Row: {
+          singleton: boolean
+          updated_at: string
+          writes_enabled: boolean
+        }
+        Insert: {
+          singleton?: boolean
+          updated_at?: string
+          writes_enabled?: boolean
+        }
+        Update: {
+          singleton?: boolean
+          updated_at?: string
+          writes_enabled?: boolean
+        }
+        Relationships: []
+      }
+      tcg_card_participation: {
+        Row: {
+          consented_at: string | null
+          created_at: string
+          participates: boolean
+          updated_at: string
+          user_id: string
+          withdrawn_at: string | null
+        }
+        Insert: {
+          consented_at?: string | null
+          created_at?: string
+          participates?: boolean
+          updated_at?: string
+          user_id: string
+          withdrawn_at?: string | null
+        }
+        Update: {
+          consented_at?: string | null
+          created_at?: string
+          participates?: boolean
+          updated_at?: string
+          user_id?: string
+          withdrawn_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "tcg_card_participation_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: true
+            referencedRelation: "app_users"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      tcg_editions: {
+        Row: {
+          artwork_policy: string
+          created_at: string
+          display_name: string
+          family: string
+          id: string
+          is_active: boolean
+          kind: string
+          rarity_tier: string
+          season_label: string | null
+          slug: string
+          transferable: boolean
+          updated_at: string
+        }
+        Insert: {
+          artwork_policy: string
+          created_at?: string
+          display_name: string
+          family: string
+          id?: string
+          is_active?: boolean
+          kind: string
+          rarity_tier: string
+          season_label?: string | null
+          slug: string
+          transferable?: boolean
+          updated_at?: string
+        }
+        Update: {
+          artwork_policy?: string
+          created_at?: string
+          display_name?: string
+          family?: string
+          id?: string
+          is_active?: boolean
+          kind?: string
+          rarity_tier?: string
+          season_label?: string | null
+          slug?: string
+          transferable?: boolean
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      tcg_player_cards: {
+        Row: {
+          content_hash: string | null
+          created_at: string
+          edition_id: string
+          id: string
+          level: number
+          serial_label: string
+          status: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          content_hash?: string | null
+          created_at?: string
+          edition_id: string
+          id?: string
+          level?: number
+          serial_label: string
+          status?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          content_hash?: string | null
+          created_at?: string
+          edition_id?: string
+          id?: string
+          level?: number
+          serial_label?: string
+          status?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "tcg_player_cards_edition_id_fkey"
+            columns: ["edition_id"]
+            isOneToOne: false
+            referencedRelation: "tcg_editions"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "tcg_player_cards_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "app_users"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      collectibles_runtime: {
+        Row: {
+          curated_writes_enabled: boolean
+          singleton: boolean
+          updated_at: string
+        }
+        Insert: {
+          curated_writes_enabled?: boolean
+          singleton?: boolean
+          updated_at?: string
+        }
+        Update: {
+          curated_writes_enabled?: boolean
+          singleton?: boolean
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      historical_players: {
+        Row: {
+          created_at: string
+          created_by: string
+          curator_notes: string | null
+          display_name: string
+          id: string
+          known_as: string[]
+          normalized_display_name: string
+          primary_game_key: string | null
+          short_bio: string | null
+          status: string
+          updated_at: string
+          updated_by: string | null
+        }
+        Insert: {
+          created_at?: string
+          created_by: string
+          curator_notes?: string | null
+          display_name: string
+          id?: string
+          known_as?: string[]
+          normalized_display_name: string
+          primary_game_key?: string | null
+          short_bio?: string | null
+          status?: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          created_at?: string
+          created_by?: string
+          curator_notes?: string | null
+          display_name?: string
+          id?: string
+          known_as?: string[]
+          normalized_display_name?: string
+          primary_game_key?: string | null
+          short_bio?: string | null
+          status?: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "historical_players_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "app_users"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "historical_players_primary_game_key_fkey"
+            columns: ["primary_game_key"]
+            isOneToOne: false
+            referencedRelation: "games"
+            referencedColumns: ["key"]
+          },
+        ]
+      }
+      collectible_subjects: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          historical_player_id: string | null
+          id: string
+          kind: string
+          slug: string
+          status: string
+          updated_at: string
+          user_id: string | null
+        }
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          historical_player_id?: string | null
+          id?: string
+          kind: string
+          slug: string
+          status?: string
+          updated_at?: string
+          user_id?: string | null
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          historical_player_id?: string | null
+          id?: string
+          kind?: string
+          slug?: string
+          status?: string
+          updated_at?: string
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "collectible_subjects_historical_player_id_fkey"
+            columns: ["historical_player_id"]
+            isOneToOne: true
+            referencedRelation: "historical_players"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "collectible_subjects_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: true
+            referencedRelation: "app_users"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      likeness_permissions: {
+        Row: {
+          created_at: string
+          created_by: string
+          decision_notes: string | null
+          expires_at: string | null
+          granted_at: string | null
+          id: string
+          permitted_channels: string[]
+          reviewed_by: string | null
+          revoked_at: string | null
+          scope: string
+          status: string
+          subject_id: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          created_by: string
+          decision_notes?: string | null
+          expires_at?: string | null
+          granted_at?: string | null
+          id?: string
+          permitted_channels?: string[]
+          reviewed_by?: string | null
+          revoked_at?: string | null
+          scope: string
+          status?: string
+          subject_id: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string
+          decision_notes?: string | null
+          expires_at?: string | null
+          granted_at?: string | null
+          id?: string
+          permitted_channels?: string[]
+          reviewed_by?: string | null
+          revoked_at?: string | null
+          scope?: string
+          status?: string
+          subject_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "likeness_permissions_subject_id_fkey"
+            columns: ["subject_id"]
+            isOneToOne: false
+            referencedRelation: "collectible_subjects"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      collectible_permission_evidence: {
+        Row: {
+          byte_size: number
+          content_type: string
+          created_at: string
+          created_by: string
+          id: string
+          permission_id: string
+          storage_bucket: string
+          storage_path: string
+          subject_id: string
+        }
+        Insert: {
+          byte_size: number
+          content_type: string
+          created_at?: string
+          created_by: string
+          id?: string
+          permission_id: string
+          storage_bucket?: string
+          storage_path: string
+          subject_id: string
+        }
+        Update: {
+          byte_size?: number
+          content_type?: string
+          created_at?: string
+          created_by?: string
+          id?: string
+          permission_id?: string
+          storage_bucket?: string
+          storage_path?: string
+          subject_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "collectible_permission_evidence_permission_id_fkey"
+            columns: ["permission_id"]
+            isOneToOne: false
+            referencedRelation: "likeness_permissions"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "collectible_permission_evidence_subject_id_fkey"
+            columns: ["subject_id"]
+            isOneToOne: false
+            referencedRelation: "collectible_subjects"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      collectible_subject_card_links: {
+        Row: {
+          created_at: string
+          created_by: string
+          id: string
+          subject_id: string
+          tcg_card_id: string
+        }
+        Insert: {
+          created_at?: string
+          created_by: string
+          id?: string
+          subject_id: string
+          tcg_card_id: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string
+          id?: string
+          subject_id?: string
+          tcg_card_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "collectible_subject_card_links_subject_id_fkey"
+            columns: ["subject_id"]
+            isOneToOne: true
+            referencedRelation: "collectible_subjects"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "collectible_subject_card_links_tcg_card_id_fkey"
+            columns: ["tcg_card_id"]
+            isOneToOne: true
+            referencedRelation: "tcg_player_cards"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      collectible_duplicate_reviews: {
+        Row: {
+          created_at: string
+          created_by: string
+          existing_historical_player_id: string
+          id: string
+          normalized_name: string
+          proposed_display_name: string
+          reviewed_by: string | null
+          reviewer_notes: string | null
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          created_by: string
+          existing_historical_player_id: string
+          id?: string
+          normalized_name: string
+          proposed_display_name: string
+          reviewed_by?: string | null
+          reviewer_notes?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string
+          existing_historical_player_id?: string
+          id?: string
+          normalized_name?: string
+          proposed_display_name?: string
+          reviewed_by?: string | null
+          reviewer_notes?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "collectible_duplicate_reviews_existing_historical_player_id_fkey"
+            columns: ["existing_historical_player_id"]
+            isOneToOne: false
+            referencedRelation: "historical_players"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      collectible_curation_audit: {
+        Row: {
+          action: string
+          actor_user_id: string
+          created_at: string
+          detail: Json
+          entity_id: string | null
+          entity_table: string
+          id: number
+        }
+        Insert: {
+          action: string
+          actor_user_id: string
+          created_at?: string
+          detail?: Json
+          entity_id?: string | null
+          entity_table: string
+          id?: number
+        }
+        Update: {
+          action?: string
+          actor_user_id?: string
+          created_at?: string
+          detail?: Json
+          entity_id?: string | null
+          entity_table?: string
+          id?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "collectible_curation_audit_actor_user_id_fkey"
+            columns: ["actor_user_id"]
+            isOneToOne: false
+            referencedRelation: "app_users"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       player_bgmi_ownership_cases: {
         Row: {
           id: string
@@ -627,6 +1136,68 @@ export type Database = {
           is_discoverable: boolean
           updated_at: string
           user_id: string
+        }[]
+      }
+      set_tcg_card_participation: {
+        Args: { p_value: boolean }
+        Returns: {
+          consented_at: string | null
+          participates: boolean
+          updated_at: string
+          user_id: string
+          withdrawn_at: string | null
+        }[]
+      }
+      mint_or_activate_standard_identity_card: {
+        Args: Record<string, never>
+        Returns: {
+          card_id: string
+          created_at: string
+          edition_slug: string
+          level: number
+          serial_label: string
+          status: string
+          updated_at: string
+          user_id: string
+        }[]
+      }
+      get_own_tcg_card_state: {
+        Args: Record<string, never>
+        Returns: {
+          avatar_path: string | null
+          card_id: string | null
+          card_status: string | null
+          consented_at: string | null
+          cosmetic_level: number | null
+          display_name: string | null
+          edition_active: boolean
+          edition_display_name: string | null
+          edition_slug: string | null
+          game_name: string | null
+          handle: string | null
+          is_discoverable: boolean
+          participates: boolean
+          primary_role: string | null
+          rarity_tier: string | null
+          region_code: string | null
+          serial_label: string | null
+          withdrawn_at: string | null
+        }[]
+      }
+      get_public_tcg_identity_card: {
+        Args: { p_handle: string }
+        Returns: {
+          avatar_url: string | null
+          cosmetic_level: number
+          display_name: string
+          edition_display_name: string
+          edition_slug: string
+          game_name: string | null
+          handle: string
+          primary_role: string | null
+          rarity_tier: string
+          region_code: string | null
+          serial_label: string
         }[]
       }
       set_player_intent: {

@@ -1,0 +1,176 @@
+/* FRAGIX Collectibles card shell — graphite / silver / saffron / navy. Scoped. */
+
+.cx-root {
+  --cx-arena: #0a0e14;
+  --cx-elev: #11161f;
+  --cx-panel: #1c2534;
+  --cx-saffron: #ff9933;
+  --cx-silver: #eae7e5;
+  --cx-silver-mid: #b0aaa5;
+  --cx-navy: #000080;
+  --cx-green: #138808;
+  --cx-font-d: var(--font-display, "Oswald", "Arial Narrow", system-ui, sans-serif);
+  --cx-font-b: var(--font-sans, "Geist", system-ui, sans-serif);
+  --cx-w: 320px;
+  --cx-h: 448px;
+  color: var(--cx-silver);
+  font-family: var(--cx-font-b);
+}
+
+.cx-card {
+  position: relative;
+  width: var(--cx-w);
+  height: var(--cx-h);
+  max-width: 100%;
+  aspect-ratio: 5 / 7;
+  height: auto;
+  border-radius: 14px;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 80% at 50% 0%, #1c2534 0%, transparent 55%),
+    linear-gradient(165deg, #11161f 0%, #0a0e14 55%, #05070c 100%);
+  isolation: isolate;
+  box-shadow:
+    0 0 0 1px rgba(176, 170, 165, 0.28),
+    0 18px 40px rgba(0, 0, 0, 0.45);
+}
+
+.cx-card--lg {
+  --cx-w: 420px;
+}
+
+.cx-card__frame {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 6;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 153, 51, 0.22),
+    inset 0 0 0 6px rgba(0, 0, 128, 0.18);
+}
+
+.cx-card__banner {
+  position: absolute;
+  top: 0.65rem;
+  left: 0.65rem;
+  z-index: 8;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(10, 14, 20, 0.88);
+  border: 1px solid rgba(255, 153, 51, 0.55);
+  color: var(--cx-saffron);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.cx-card__art {
+  position: relative;
+  height: 48%;
+  margin: 0.7rem 0.7rem 0;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #0a0e14;
+}
+
+.cx-card__art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.cx-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.55rem 0.85rem 0.15rem;
+}
+
+.cx-card__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--cx-font-d);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cx-silver-mid);
+}
+
+.cx-card__rarity {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--cx-saffron);
+}
+
+.cx-card__body {
+  padding: 0.35rem 0.9rem 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-height: 0;
+}
+
+.cx-card__ign {
+  margin: 0;
+  font-family: var(--cx-font-d);
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  line-height: 1.05;
+  color: var(--cx-silver);
+}
+
+.cx-card__title {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--cx-silver-mid);
+}
+
+.cx-card__meta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.35rem 0.75rem;
+  margin-top: 0.25rem;
+}
+
+.cx-card__label {
+  display: block;
+  font-size: 0.58rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cx-silver-mid);
+}
+
+.cx-card__value {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--cx-silver);
+}
+
+.cx-card__list {
+  margin: 0.35rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.cx-card__list li {
+  font-size: 0.72rem;
+  color: var(--cx-silver-mid);
+  border-left: 2px solid rgba(255, 153, 51, 0.35);
+  padding-left: 0.45rem;
+}
+
+.cx-card__verified {
+  color: var(--cx-green);
+}

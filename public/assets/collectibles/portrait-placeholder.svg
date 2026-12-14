@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 900" role="img" aria-label="Neutral portrait placeholder">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#11161f"/>
+      <stop offset="100%" stop-color="#0a0e14"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="38%" r="45%">
+      <stop offset="0%" stop-color="#1c2534"/>
+      <stop offset="100%" stop-color="#0a0e14" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="750" height="900" fill="url(#bg)"/>
+  <rect width="750" height="900" fill="url(#glow)"/>
+  <ellipse cx="375" cy="320" rx="118" ry="132" fill="#1c2534" stroke="#b0aaa5" stroke-opacity="0.35" stroke-width="3"/>
+  <path d="M190 780c40-140 120-210 185-210s145 70 185 210" fill="#1c2534" stroke="#b0aaa5" stroke-opacity="0.28" stroke-width="3"/>
+  <rect x="48" y="48" width="654" height="804" fill="none" stroke="#ff9933" stroke-opacity="0.18" stroke-width="2"/>
+</svg>
