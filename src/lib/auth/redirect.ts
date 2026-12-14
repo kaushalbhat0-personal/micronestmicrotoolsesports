@@ -21,6 +21,7 @@ const EXACT_ALLOWED_NEXT = new Set<string>([
   "/settings/profile",
   "/onboarding/profile",
   "/onboarding/organiser",
+  "/reset-password",
 ]);
 
 const PREFIX_ALLOWED_NEXT = ["/workspace/", "/onboarding/"] as const;

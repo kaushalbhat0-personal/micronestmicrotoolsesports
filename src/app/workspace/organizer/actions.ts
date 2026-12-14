@@ -8,6 +8,7 @@
 import { revalidatePath } from "next/cache";
 import { UnauthenticatedError } from "@/features/player-profile/domain/app-user";
 import {
+  OrganizerCreateForbiddenError,
   OrganizerDirectoryValidationError,
   OrganizerOperationError,
   OrganizerSelfCreateDisabledError,
@@ -115,6 +116,9 @@ export async function createOrganizerAction(
     };
   } catch (error) {
     if (error instanceof OrganizerSelfCreateDisabledError) {
+      return { ok: false, message: error.message };
+    }
+    if (error instanceof OrganizerCreateForbiddenError) {
       return { ok: false, message: error.message };
     }
     if (error instanceof OrganizerDirectoryValidationError) {

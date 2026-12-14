@@ -16,6 +16,7 @@ import {
   BgmiOwnershipForbiddenError,
   BgmiOwnershipNotFoundError,
   BgmiOwnershipOperationError,
+  BgmiOwnershipRateLimitError,
   BgmiOwnershipValidationError,
   isBgmiOwnershipStatus,
   type BgmiOwnershipCase,
@@ -172,7 +173,6 @@ export async function createBgmiOwnershipDraftCase(
   client: SupabaseClient,
 ): Promise<BgmiOwnershipCase> {
   const ownerId = await requireActiveOwner(client);
-  await assertBgmiOwnershipRateLimit(client, "create_case");
 
   const liveId = await readLiveBgmiId(client, ownerId);
   if (!liveId) {
@@ -204,6 +204,10 @@ export async function createBgmiOwnershipDraftCase(
     .single();
 
   if (error || !data) {
+    const msg = error?.message?.toLowerCase() ?? "";
+    if (msg.includes("rate limit")) {
+      throw new BgmiOwnershipRateLimitError();
+    }
     throw new BgmiOwnershipOperationError();
   }
   return toCase(data as CaseRow);
@@ -214,7 +218,6 @@ export async function uploadBgmiOwnershipEvidence(
   input: unknown,
 ): Promise<BgmiOwnershipEvidence> {
   const ownerId = await requireActiveOwner(client);
-  await assertBgmiOwnershipRateLimit(client, "upload");
 
   const parsed = bgmiOwnershipUploadInputSchema.safeParse(input);
   if (!parsed.success) {
@@ -281,6 +284,10 @@ export async function uploadBgmiOwnershipEvidence(
 
   if (insertError || !row) {
     await client.storage.from(BGMI_OWNERSHIP_BUCKET).remove([storagePath]);
+    const msg = insertError?.message?.toLowerCase() ?? "";
+    if (msg.includes("rate limit")) {
+      throw new BgmiOwnershipRateLimitError();
+    }
     throw new BgmiOwnershipOperationError();
   }
 
@@ -292,7 +299,6 @@ export async function submitBgmiOwnershipCase(
   caseId: string,
 ): Promise<BgmiOwnershipCase> {
   const ownerId = await requireActiveOwner(client);
-  await assertBgmiOwnershipRateLimit(client, "submit");
 
   const ownershipCase = await loadOwnCase(client, caseId, ownerId);
   if (ownershipCase.status !== "draft") {
@@ -330,6 +336,9 @@ export async function submitBgmiOwnershipCase(
         "Submit between one and two evidence images.",
       );
     }
+    if (msg.includes("rate limit")) {
+      throw new BgmiOwnershipRateLimitError();
+    }
     throw new BgmiOwnershipOperationError();
   }
 
@@ -352,7 +361,6 @@ export async function withdrawBgmiOwnershipCase(
   caseId: string,
 ): Promise<WithdrawBgmiOwnershipResult> {
   const ownerId = await requireActiveOwner(client);
-  await assertBgmiOwnershipRateLimit(client, "withdraw");
 
   await loadOwnCase(client, caseId, ownerId);
 
@@ -364,6 +372,9 @@ export async function withdrawBgmiOwnershipCase(
     const msg = error.message?.toLowerCase() ?? "";
     if (msg.includes("not found")) {
       throw new BgmiOwnershipNotFoundError();
+    }
+    if (msg.includes("rate limit")) {
+      throw new BgmiOwnershipRateLimitError();
     }
     throw new BgmiOwnershipOperationError();
   }

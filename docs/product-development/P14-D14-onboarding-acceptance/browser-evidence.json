@@ -1,0 +1,24 @@
+{
+  "steps": [
+    "public-browse-anonymous",
+    "signup-validation",
+    "signup-happy-path-to-onboarding",
+    "session-persist-refresh",
+    "resolve-uid",
+    "teams-soft-gate-incomplete",
+    "onboarding-required-validation",
+    "onboarding-complete",
+    "onboarding-complete-state-copy",
+    "teams-soft-gate-complete",
+    "duplicate-email",
+    "login-logout",
+    "safe-redirect",
+    "mobile-header",
+    "g1-directory-anonymous"
+  ],
+  "emailHost": "micronest-esports.invalid",
+  "cookieName": "sb-knniommcyyhbyiwljisk-auth-token",
+  "cookiePresent": true,
+  "uidPresent": true,
+  "result": "PASS"
+}

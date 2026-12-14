@@ -1,0 +1,130 @@
+{
+  "results": [
+    {
+      "width": 320,
+      "overflow": {
+        "scrollWidth": 320,
+        "clientWidth": 320,
+        "overflow": false
+      },
+      "checks": {
+        "heading": true,
+        "copy": 1,
+        "download": 1,
+        "arenaMark": true,
+        "privateGameUserId": false,
+        "privatePlayerIdLabel": false
+      },
+      "shot": "public-320.png"
+    },
+    {
+      "width": 375,
+      "overflow": {
+        "scrollWidth": 375,
+        "clientWidth": 375,
+        "overflow": false
+      },
+      "checks": {
+        "heading": true,
+        "copy": 1,
+        "download": 1,
+        "arenaMark": true,
+        "privateGameUserId": false,
+        "privatePlayerIdLabel": false
+      },
+      "shot": "public-375.png"
+    },
+    {
+      "width": 390,
+      "overflow": {
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "overflow": false
+      },
+      "checks": {
+        "heading": true,
+        "copy": 1,
+        "download": 1,
+        "arenaMark": true,
+        "privateGameUserId": false,
+        "privatePlayerIdLabel": false
+      },
+      "shot": "public-390.png"
+    },
+    {
+      "width": 430,
+      "overflow": {
+        "scrollWidth": 430,
+        "clientWidth": 430,
+        "overflow": false
+      },
+      "checks": {
+        "heading": true,
+        "copy": 1,
+        "download": 1,
+        "arenaMark": true,
+        "privateGameUserId": false,
+        "privatePlayerIdLabel": false
+      },
+      "shot": "public-430.png"
+    },
+    {
+      "width": 768,
+      "overflow": {
+        "scrollWidth": 768,
+        "clientWidth": 768,
+        "overflow": false
+      },
+      "checks": {
+        "heading": true,
+        "copy": 1,
+        "download": 1,
+        "arenaMark": true,
+        "privateGameUserId": false,
+        "privatePlayerIdLabel": false
+      },
+      "shot": "public-768.png"
+    },
+    {
+      "width": 1024,
+      "overflow": {
+        "scrollWidth": 1024,
+        "clientWidth": 1024,
+        "overflow": false
+      },
+      "checks": {
+        "heading": true,
+        "copy": 1,
+        "download": 1,
+        "arenaMark": true,
+        "privateGameUserId": false,
+        "privatePlayerIdLabel": false
+      },
+      "shot": "public-1024.png"
+    },
+    {
+      "width": 1440,
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflow": false
+      },
+      "checks": {
+        "heading": true,
+        "copy": 1,
+        "download": 1,
+        "arenaMark": true,
+        "privateGameUserId": false,
+        "privatePlayerIdLabel": false
+      },
+      "shot": "public-1440.png"
+    }
+  ],
+  "png": {
+    "file": "player-kaushal1701.png",
+    "width": 1080,
+    "height": 1080,
+    "bytes": 547271
+  },
+  "studioSignedOutGate": true
+}

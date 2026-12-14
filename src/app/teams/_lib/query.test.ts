@@ -133,10 +133,39 @@ describe("toTeamSearchInput", () => {
     expect("query" in input).toBe(false);
   });
 
-  it("invents no recruiting or role filter (the RPC has neither)", () => {
-    const input = toTeamSearchInput(parseTeamsQuery({ game: "bgmi", region: "india" }));
-    expect("recruiting" in input).toBe(false);
-    expect("role" in input).toBe(false);
+  it("forwards recruitingOnly as recruiting: true and invents no role filter", () => {
+    const defaultInput = toTeamSearchInput(
+      parseTeamsQuery({ game: "bgmi", region: "india" }),
+    );
+    expect("recruiting" in defaultInput).toBe(false);
+    expect("role" in defaultInput).toBe(false);
+
+    const recruitingInput = toTeamSearchInput(
+      parseTeamsQuery({ game: "bgmi", recruiting: "1" }),
+    );
+    expect(recruitingInput.recruiting).toBe(true);
+  });
+});
+
+describe("parseTeamsQuery — recruiting filter (P29.3-D)", () => {
+  it("accepts recruiting=1 as recruitingOnly", () => {
+    const parsed = parseTeamsQuery({ recruiting: "1" });
+    expect(parsed.filters.recruitingOnly).toBe(true);
+    expect(parsed.invalid).toEqual([]);
+  });
+
+  it("drops invalid recruiting values fail-safe", () => {
+    const parsed = parseTeamsQuery({ recruiting: "true", query: "nova" });
+    expect(parsed.filters.recruitingOnly).toBeUndefined();
+    expect(parsed.filters.query).toBe("nova");
+    expect(parsed.invalid).toEqual(["recruiting"]);
+  });
+
+  it("preserves recruiting in shareable hrefs", () => {
+    expect(buildTeamsHref({ recruitingOnly: true, game: "bgmi" }, 1)).toBe(
+      "/teams?game=bgmi&recruiting=1",
+    );
+    expect(buildTeamsHref({ recruitingOnly: true }, 2)).toBe("/teams?recruiting=1&page=2");
   });
 });
 

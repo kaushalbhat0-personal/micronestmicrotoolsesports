@@ -48,6 +48,10 @@ const FORBIDDEN_KEYS = new Set([
   "is_verified",
   "looking_for",
   "is_discoverable",
+  // P29.3-B private intent — never on share / public card payloads
+  "player_kind",
+  "team_situation",
+  "intent_updated_at",
 ]);
 
 /**

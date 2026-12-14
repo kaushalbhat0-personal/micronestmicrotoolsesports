@@ -73,6 +73,25 @@ describe("updatePlayerProfileInputSchema (07, 08 T4)", () => {
     expect(updatePlayerProfileInputSchema.safeParse({}).success).toBe(false);
   });
 
+  it("rejects private intent fields in the generic patch (P29.3-B)", () => {
+    expect(
+      updatePlayerProfileInputSchema.safeParse({
+        display_name: "Nova",
+        player_kind: "competitive",
+      }).success,
+    ).toBe(false);
+    expect(
+      updatePlayerProfileInputSchema.safeParse({
+        team_situation: "looking",
+      }).success,
+    ).toBe(false);
+    expect(
+      updatePlayerProfileInputSchema.safeParse({
+        intent_updated_at: "2026-12-14T00:00:00.000Z",
+      }).success,
+    ).toBe(false);
+  });
+
   it("rejects handle changes in the generic patch (D-G1-05 open, G1-7 owns it)", () => {
     expect(
       updatePlayerProfileInputSchema.safeParse({ handle: "new_handle" })

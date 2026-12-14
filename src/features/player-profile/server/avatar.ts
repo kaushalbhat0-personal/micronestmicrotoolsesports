@@ -41,6 +41,12 @@ import {
   AvatarOperationError,
   AvatarValidationError,
 } from "../domain/avatar";
+import {
+  isPlayerKind,
+  isTeamSituation,
+  type PlayerKind,
+  type TeamSituation,
+} from "../domain/player-intent";
 import type { PlayerProfile } from "../domain/player-profile";
 import { ProfileNotFoundError } from "../domain/player-profile";
 import {
@@ -52,7 +58,7 @@ import {
 import { ensureAppUser } from "./ensure-app-user";
 
 const PLAYER_PROFILE_COLUMNS =
-  "user_id,handle,display_name,avatar_path,bio,country_code,is_discoverable,handle_changed_at,created_at,updated_at";
+  "user_id,handle,display_name,avatar_path,bio,country_code,is_discoverable,handle_changed_at,player_kind,team_situation,intent_updated_at,created_at,updated_at";
 
 interface PlayerProfileRow {
   user_id: string;
@@ -63,6 +69,9 @@ interface PlayerProfileRow {
   country_code: string | null;
   is_discoverable: boolean;
   handle_changed_at: string | null;
+  player_kind?: string | null;
+  team_situation?: string | null;
+  intent_updated_at?: string | null;
   created_at: string;
   updated_at: string;
 }
@@ -73,6 +82,12 @@ export interface AvatarUploadInput {
 }
 
 function toPlayerProfile(row: PlayerProfileRow): PlayerProfile {
+  const kind = row.player_kind ?? null;
+  const situation = row.team_situation ?? null;
+  const playerKind: PlayerKind | null = isPlayerKind(kind) ? kind : null;
+  const teamSituation: TeamSituation | null = isTeamSituation(situation)
+    ? situation
+    : null;
   return {
     user_id: row.user_id,
     handle: row.handle,
@@ -82,6 +97,9 @@ function toPlayerProfile(row: PlayerProfileRow): PlayerProfile {
     country_code: row.country_code,
     is_discoverable: row.is_discoverable,
     handle_changed_at: row.handle_changed_at ?? null,
+    player_kind: playerKind,
+    team_situation: teamSituation,
+    intent_updated_at: row.intent_updated_at ?? null,
     created_at: row.created_at,
     updated_at: row.updated_at,
   };

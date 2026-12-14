@@ -17,6 +17,8 @@ import {
   isOrganizerTrustState,
   organizerTrustLabel,
 } from "@/features/organizers/domain/trust";
+import { canAccessOrganiserCreate } from "@/features/account-identity/domain/capabilities";
+import { resolveAccountCapabilities } from "@/features/account-identity/server/resolve-capabilities";
 import { createClient } from "@/lib/supabase/server";
 import { PageViewTracker } from "@/features/product-analytics/components/page-view-tracker";
 import { Badge } from "@/components/ui";
@@ -28,6 +30,7 @@ import {
 } from "./_components/workspace-shell";
 import {
   WorkspaceEmptyOrganizers,
+  WorkspacePlayerPortalOnly,
   WorkspaceSignInPrompt,
   WorkspaceSkeleton,
   WorkspaceUnavailable,
@@ -225,6 +228,10 @@ async function WorkspaceBody({
   }
 
   if (organizers.length === 0) {
+    const capabilities = await resolveAccountCapabilities(client);
+    if (capabilities !== null && !canAccessOrganiserCreate(capabilities)) {
+      return <WorkspacePlayerPortalOnly />;
+    }
     return <WorkspaceEmptyOrganizers />;
   }
 

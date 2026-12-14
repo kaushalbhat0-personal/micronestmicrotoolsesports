@@ -19,10 +19,12 @@ export async function TeamResults({ parsed }: { parsed: ParsedTeamsQuery }) {
     readerError = error instanceof TeamDirectoryValidationError ? "invalid" : "unavailable";
   }
 
+  const recruitingOnly = parsed.filters.recruitingOnly === true;
   const hasActiveFilters =
     parsed.filters.game !== undefined ||
     parsed.filters.region !== undefined ||
-    parsed.filters.query !== undefined;
+    parsed.filters.query !== undefined ||
+    recruitingOnly;
 
   if (readerError === "invalid") {
     return (
@@ -66,24 +68,36 @@ export async function TeamResults({ parsed }: { parsed: ParsedTeamsQuery }) {
   }
 
   if (cards.length === 0) {
+    const emptyTitle = recruitingOnly ? "No recruiting teams found" : "No teams found";
+    const emptyBody = recruitingOnly
+      ? "No public teams are currently marked as recruiting. Browse the full directory or clear the recruiting filter."
+      : hasActiveFilters
+        ? "No public teams match these filters. Try widening your search."
+        : "No public teams are discoverable yet. Create a team to get started.";
     return (
       <div className="mt-6 border border-slate-deep/20 bg-paper p-6 text-center">
         <h2 className="font-display text-lg font-extrabold tracking-tight uppercase">
-          No teams found
+          {emptyTitle}
         </h2>
-        <p className="mt-2 text-sm text-ink-600">
-          {hasActiveFilters
-            ? "No public teams match these filters. Try widening your search."
-            : "No public teams are discoverable yet. Create a team to get started."}
-        </p>
+        <p className="mt-2 text-sm text-ink-600">{emptyBody}</p>
         <div className="mt-4 flex flex-col items-center justify-center gap-3 sm:flex-row">
           {hasActiveFilters ? (
-            <Link
-              href="/teams"
-              className="inline-flex min-h-[44px] items-center bg-arena-950 px-4 text-sm font-bold text-paper"
-            >
-              Reset filters
-            </Link>
+            <>
+              <Link
+                href="/teams"
+                className="inline-flex min-h-[44px] items-center bg-arena-950 px-4 text-sm font-bold text-paper"
+              >
+                Full team directory
+              </Link>
+              {recruitingOnly ? (
+                <Link
+                  href="/teams"
+                  className="inline-flex min-h-[44px] items-center border border-slate-deep/30 px-4 text-sm font-bold text-ink-900"
+                >
+                  Clear recruiting filter
+                </Link>
+              ) : null}
+            </>
           ) : (
             <>
               <Link

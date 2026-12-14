@@ -33,6 +33,26 @@ export function WorkspaceUnavailable() {
   );
 }
 
+export function WorkspacePlayerPortalOnly() {
+  return (
+    <div className="mt-6 border border-white/10 bg-arena-900 p-6 text-center">
+      <h2 className="font-display text-lg font-extrabold tracking-tight uppercase">
+        Organiser workspace only
+      </h2>
+      <p className="mt-2 text-sm text-slate-300">
+        Player accounts stay in the player portal. This workspace is for tournament
+        organiser accounts.
+      </p>
+      <Link
+        href={"/workspace/player" as Route}
+        className="mt-4 inline-flex min-h-[44px] items-center bg-accent-600 px-4 text-sm font-bold tracking-wide text-white uppercase hover:bg-accent-700"
+      >
+        Player home
+      </Link>
+    </div>
+  );
+}
+
 export function WorkspaceEmptyOrganizers() {
   return (
     <div className="mt-6 border border-dashed border-white/20 bg-arena-900 p-6 text-center">

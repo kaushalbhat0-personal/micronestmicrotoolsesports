@@ -38,6 +38,8 @@ export interface TeamsFilters {
   game?: string | undefined;
   region?: string | undefined;
   query?: string | undefined;
+  /** URL `recruiting=1` → recruiting-only public teams. */
+  recruitingOnly?: boolean | undefined;
 }
 
 export interface ParsedTeamsQuery {
@@ -45,7 +47,7 @@ export interface ParsedTeamsQuery {
   page: number;
   limit: number;
   offset: number;
-  // Names of dropped parameters ("game" | "region" | "query" | "page").
+  // Names of dropped parameters ("game" | "region" | "query" | "recruiting" | "page").
   invalid: string[];
 }
 
@@ -102,6 +104,17 @@ export function parseTeamsQuery(
     }
   }
 
+  // P29.3-D: recruiting=1 enables recruiting-only. Absent/empty = default directory.
+  // Any other value is dropped (fail-safe) without inventing a filter.
+  const recruitingRaw = clean(raw["recruiting"]);
+  if (recruitingRaw !== undefined) {
+    if (recruitingRaw === "1") {
+      filters.recruitingOnly = true;
+    } else {
+      invalid.push("recruiting");
+    }
+  }
+
   const pageRaw = clean(raw["page"]);
   let page = 1;
   if (pageRaw !== undefined) {
@@ -123,9 +136,8 @@ export function parseTeamsQuery(
 }
 
 // Map the parsed route query to the reader input contract. Field names match
-// the reader; undefined fields are omitted (never forwarded). The D1 RPC has
-// no recruiting/role filter, so none is invented here — recruiting status is
-// display-only in P1 (see the integration notes).
+// the reader; undefined fields are omitted (never forwarded).
+// P29.3-D: recruitingOnly → recruiting: true for the optional RPC predicate.
 export function toTeamSearchInput(parsed: ParsedTeamsQuery): SearchTeamsInput {
   // +1 over-read detects a next page without total-count queries.
   const input: SearchTeamsInput = {
@@ -140,6 +152,9 @@ export function toTeamSearchInput(parsed: ParsedTeamsQuery): SearchTeamsInput {
   }
   if (parsed.filters.query !== undefined) {
     input.query = parsed.filters.query;
+  }
+  if (parsed.filters.recruitingOnly === true) {
+    input.recruiting = true;
   }
   return input;
 }
@@ -157,6 +172,9 @@ export function buildTeamsHref(filters: TeamsFilters, page: number): `/teams` | 
   if (filters.query !== undefined) {
     params.set("query", filters.query);
   }
+  if (filters.recruitingOnly === true) {
+    params.set("recruiting", "1");
+  }
   if (page > 1) {
     params.set("page", String(page));
   }
@@ -170,7 +188,14 @@ export interface RouteMetadata {
 }
 
 // Directory metadata: static copy only, no projection data, no PII.
-export function buildTeamsMetadata(): RouteMetadata {
+export function buildTeamsMetadata(filters?: TeamsFilters): RouteMetadata {
+  if (filters?.recruitingOnly === true) {
+    return {
+      title: "Recruiting teams",
+      description:
+        "Browse public FRAGIX teams that have indicated they are open to new players.",
+    };
+  }
   return {
     title: "Team directory",
     description: "Search public FRAGIX teams by game, region or name.",

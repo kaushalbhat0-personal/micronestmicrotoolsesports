@@ -16,7 +16,7 @@ export default function ForgotPasswordPage() {
     <AuthPageShell
       eyebrow="Account recovery"
       title="Forgot password"
-      lede="Enter your account email and we will send a reset link if an account exists."
+      lede="Enter your account email. If an account exists, we will send a reset link that opens a set-new-password page."
       footer={
         <Link
           href="/login"

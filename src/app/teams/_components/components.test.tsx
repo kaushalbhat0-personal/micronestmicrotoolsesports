@@ -43,6 +43,8 @@ describe("TeamCard", () => {
     expect(html).toContain("competitive");
     expect(html).toContain("self-reported");
     expect(html).toContain("Recruiting");
+    expect(html).toContain("open to new players");
+    expect(html).toContain("Membership is not automatic");
     expect(html).toContain("5 members");
     expect(html).toContain("View team");
     expect(html).toContain("Target");
@@ -53,7 +55,7 @@ describe("TeamCard", () => {
   it("marks non-recruiting teams distinctly", () => {
     const html = renderToStaticMarkup(<TeamCard card={{ ...CARD, recruiting: false }} />);
     expect(html).toContain("Not recruiting");
-    expect(html).not.toContain(">Recruiting<");
+    expect(html).not.toContain("open to new players");
   });
 
   it("never renders owner, org, applicant or decision internals", () => {
@@ -77,6 +79,9 @@ describe("TeamFilters", () => {
     const html = renderToStaticMarkup(<TeamFilters filters={{ game: "bgmi", query: "nova" }} />);
     expect(html).toContain('method="get"');
     expect(html).toContain('action="/teams"');
+    expect(html).toContain("Recruiting only");
+    expect(html).toContain('name="recruiting"');
+    expect(html).toContain('value="1"');
     for (const id of ["team-filter-query", "team-filter-game", "team-filter-region"]) {
       expect(html).toContain(`for="${id}"`);
       expect(html).toContain(`id="${id}"`);

@@ -88,6 +88,12 @@ export function TeamCard({ card }: { card: PublicTeamCard }) {
               {card.member_count} {card.member_count === 1 ? "member" : "members"}
             </li>
           </ul>
+          {card.recruiting ? (
+            <p className="mt-2 text-xs leading-relaxed text-ink-600">
+              Recruiting — this team has indicated it is open to new players. Membership is not
+              automatic.
+            </p>
+          ) : null}
           <Link
             href={`/teams/${card.slug}`}
             aria-label={`View team ${card.name} (@${card.slug})`}

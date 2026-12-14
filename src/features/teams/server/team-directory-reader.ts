@@ -185,6 +185,8 @@ export async function searchTeams(
     p_query: parsed.query ?? null,
     p_limit: parsed.limit,
     p_offset: parsed.offset,
+    // P29.3-D: null preserves default directory (all public active teams).
+    p_recruiting: parsed.recruiting ?? null,
   });
   if (error) {
     throw new TeamDirectoryOperationError();

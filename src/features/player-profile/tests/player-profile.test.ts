@@ -37,6 +37,9 @@ const PROFILE_ROW = {
   country_code: "IN",
   is_discoverable: false,
   handle_changed_at: null,
+  player_kind: null,
+  team_situation: null,
+  intent_updated_at: null,
   created_at: "2026-11-10T00:00:00.000Z",
   updated_at: "2026-11-10T00:00:00.000Z",
 };

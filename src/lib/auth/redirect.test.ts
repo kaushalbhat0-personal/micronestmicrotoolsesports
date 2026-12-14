@@ -15,6 +15,7 @@ describe("safeNextPath — allowlisted post-auth redirects (P14-D10/D12)", () =>
     expect(safeNextPath("/settings/profile")).toBe("/settings/profile");
     expect(safeNextPath("/onboarding/profile")).toBe("/onboarding/profile");
     expect(safeNextPath("/onboarding/organiser")).toBe("/onboarding/organiser");
+    expect(safeNextPath("/reset-password")).toBe("/reset-password");
   });
 
   it("accepts workspace sub-routes under the /workspace/ prefix", () => {
@@ -37,6 +38,10 @@ describe("safeNextPath — allowlisted post-auth redirects (P14-D10/D12)", () =>
     expect(safeNextPath("/players")).toBe(DEFAULT_NEXT_PATH);
     expect(safeNextPath("/teams")).toBe(DEFAULT_NEXT_PATH);
     expect(safeNextPath("/about")).toBe(DEFAULT_NEXT_PATH);
+    expect(safeNextPath("/reset-password/../workspace/player")).toBe(DEFAULT_NEXT_PATH);
+    expect(safeNextPath("/reset-password?next=https://evil.example")).toBe(
+      DEFAULT_NEXT_PATH,
+    );
   });
 
   it("rejects trailing-slash bare workspace without a sub-route", () => {

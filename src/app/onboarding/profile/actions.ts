@@ -131,8 +131,10 @@ export async function completeProfileOnboardingAction(
   }
 
   revalidatePath("/onboarding/profile");
+  revalidatePath("/onboarding/intent");
   revalidatePath("/settings/profile");
   revalidatePath("/players");
   revalidatePath("/workspace/teams");
-  redirect("/settings/profile" as Route);
+  // P29.3-B: optional intent step after profile + initial BGMI game profile.
+  redirect("/onboarding/intent" as Route);
 }

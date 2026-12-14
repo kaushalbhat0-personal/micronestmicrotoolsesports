@@ -68,11 +68,14 @@ describe("accordion open-state helpers", () => {
 });
 
 describe("StudioFormAccordion markup", () => {
-  it("renders all five sections collapsed with accessible triggers and bodies mounted", () => {
+  it("renders all studio sections with accessible triggers and bodies mounted", () => {
     const html = renderToStaticMarkup(
       <StudioFormAccordion>
         <StudioAccordionSection id="studio-personal" title="Identity">
           <p>Identity body</p>
+        </StudioAccordionSection>
+        <StudioAccordionSection id="studio-how-you-play" title="How you play">
+          <p>Intent body</p>
         </StudioAccordionSection>
         <StudioAccordionSection id="studio-game" title="Game">
           <p>Game body</p>
@@ -94,16 +97,20 @@ describe("StudioFormAccordion markup", () => {
     }
 
     expect(html).toContain(">Identity</span>");
+    expect(html).toContain(">How you play</span>");
     expect(html).toContain(">Game</span>");
     expect(html).toContain(">Discovery</span>");
     expect(html).toContain(">Trust</span>");
     expect(html).toContain(">Account</span>");
 
-    expect(html.match(/aria-expanded="true"/g) ?? []).toHaveLength(5);
+    expect(html.match(/aria-expanded="true"/g) ?? []).toHaveLength(
+      STUDIO_SECTION_IDS.length,
+    );
     expect(html.match(/aria-expanded="false"/g) ?? []).toHaveLength(0);
 
     // Bodies stay mounted (hidden) so form state is preserved when expanding.
     expect(html).toContain("Identity body");
+    expect(html).toContain("Intent body");
     expect(html).toContain("Game body");
     expect(html).toContain("Trust body");
     expect(html).toContain('aria-controls=');
@@ -112,6 +119,7 @@ describe("StudioFormAccordion markup", () => {
     // Accordion headings are the sole visible section navigation — no jump-link row.
     expect(html).not.toContain('aria-label="Identity studio sections"');
     expect(html).not.toContain('href="#studio-personal"');
+    expect(html).not.toContain('href="#studio-how-you-play"');
     expect(html).not.toContain('href="#studio-game"');
     expect(html).not.toContain('href="#studio-discovery"');
     expect(html).not.toContain('href="#bgmi-ownership-verification"');

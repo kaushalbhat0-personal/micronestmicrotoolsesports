@@ -6,7 +6,9 @@ export type BgmiOwnershipRateEventType = keyof typeof BGMI_OWNERSHIP_RATE_LIMITS
 
 /**
  * Durable per-user rate limit via SECURITY DEFINER RPC + rate_events table.
- * Not distributed across multiple databases; sufficient single-project abuse brake.
+ * The database ignores caller-supplied limit/window values and uses the
+ * existing thresholds. Create/upload/submit/withdraw are also enforced inside
+ * triggers and RPCs so direct PostgREST cannot skip the limit.
  */
 export async function assertBgmiOwnershipRateLimit(
   client: SupabaseClient,

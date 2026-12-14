@@ -3,6 +3,13 @@
 // One row per user: user_id IS app_users(id) IS auth.uid(). is_discoverable
 // defaults false (private by default, 04 section 1). No skill scores, ranks,
 // K/D, verification claims or completion flags (D-G1-08 stays open).
+//
+// P29.3-B: player_kind / team_situation / intent_updated_at are private owner
+// fields only. They are never part of D-G1-08 completeness or the frozen
+// public 12-column projection. Writers other than set_player_intent leave
+// these null when their RPC/select shape omits them.
+
+import type { PlayerKind, TeamSituation } from "./player-intent";
 
 export interface PlayerProfile {
   user_id: string;
@@ -13,6 +20,9 @@ export interface PlayerProfile {
   country_code: string | null;
   is_discoverable: boolean;
   handle_changed_at: string | null;
+  player_kind: PlayerKind | null;
+  team_situation: TeamSituation | null;
+  intent_updated_at: string | null;
   created_at: string;
   updated_at: string;
 }

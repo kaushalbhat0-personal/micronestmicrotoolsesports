@@ -8,11 +8,13 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { ensureAppUser } from "@/features/player-profile/server/ensure-app-user";
 import {
   ORGANIZER_SELF_CREATE_ENABLED,
+  OrganizerCreateForbiddenError,
   OrganizerDirectoryValidationError,
   OrganizerOperationError,
   OrganizerSelfCreateDisabledError,
   OrganizerWriteDisabledError,
 } from "../domain/organizer";
+import { canAccessOrganiserCreate } from "@/features/account-identity/domain/capabilities";
 import {
   createOrganizerInputSchema,
   createTournamentInputSchema,
@@ -28,6 +30,33 @@ import {
 export const ORGANIZER_WRITES_ENABLED: boolean = false;
 
 export { ORGANIZER_SELF_CREATE_ENABLED };
+
+async function assertOrganiserCreateAllowed(client: SupabaseClient): Promise<void> {
+  const {
+    data: { user },
+  } = await client.auth.getUser();
+  if (user === null) {
+    throw new OrganizerCreateForbiddenError();
+  }
+
+  const [{ data: profile }, membership] = await Promise.all([
+    client.from("player_profiles").select("user_id").eq("user_id", user.id).maybeSingle(),
+    client
+      .from("organizer_members")
+      .select("organizer_id", { count: "exact", head: true })
+      .eq("user_id", user.id),
+  ]);
+
+  const allowed = canAccessOrganiserCreate({
+    hasPlayerProfile: profile !== null,
+    hasOrganiserMembership: (membership.count ?? 0) > 0,
+    managedTeamCount: 0,
+    managedOrganiserCount: membership.count ?? 0,
+  });
+  if (!allowed) {
+    throw new OrganizerCreateForbiddenError();
+  }
+}
 
 function isBroadWriteDisabled(): boolean {
   return !ORGANIZER_WRITES_ENABLED;
@@ -91,6 +120,7 @@ export async function createOrganizerOp(
   if (isSelfCreateDisabled()) {
     throw new OrganizerSelfCreateDisabledError();
   }
+  await assertOrganiserCreateAllowed(client);
 
   const { data, error } = await client.rpc("create_own_organizer", {
     p_slug: parsed.slug,
@@ -109,6 +139,9 @@ export async function createOrganizerOp(
       (error.code === "23505" || /slug conflict/i.test(error.message ?? ""))
     ) {
       throw new OrganizerDirectoryValidationError();
+    }
+    if (isPostgrestError(error) && /not authorized/i.test(error.message ?? "")) {
+      throw new OrganizerCreateForbiddenError();
     }
     throw new OrganizerOperationError();
   }

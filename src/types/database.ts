@@ -134,7 +134,10 @@ export type Database = {
           display_name: string
           handle: string
           handle_changed_at: string | null
+          intent_updated_at: string | null
           is_discoverable: boolean
+          player_kind: string | null
+          team_situation: string | null
           updated_at: string
           user_id: string
         }
@@ -146,7 +149,10 @@ export type Database = {
           display_name: string
           handle: string
           handle_changed_at?: string | null
+          intent_updated_at?: string | null
           is_discoverable?: boolean
+          player_kind?: string | null
+          team_situation?: string | null
           updated_at?: string
           user_id: string
         }
@@ -158,7 +164,10 @@ export type Database = {
           display_name?: string
           handle?: string
           handle_changed_at?: string | null
+          intent_updated_at?: string | null
           is_discoverable?: boolean
+          player_kind?: string | null
+          team_situation?: string | null
           updated_at?: string
           user_id?: string
         }
@@ -617,6 +626,18 @@ export type Database = {
           handle_changed_at: string
           is_discoverable: boolean
           updated_at: string
+          user_id: string
+        }[]
+      }
+      set_player_intent: {
+        Args: {
+          p_player_kind?: string | null
+          p_team_situation?: string | null
+        }
+        Returns: {
+          intent_updated_at: string
+          player_kind: string
+          team_situation: string
           user_id: string
         }[]
       }

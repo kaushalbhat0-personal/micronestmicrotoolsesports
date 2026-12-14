@@ -8,11 +8,13 @@
 
 import { useState } from "react";
 import { createClient } from "@/lib/supabase/client";
+import { recoveryCallbackUrl } from "@/lib/auth/recovery";
 import { validateEmail } from "@/lib/auth/validation";
 
 export function ForgotPasswordForm() {
   const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(null);
   const [pending, setPending] = useState(false);
+  const [sent, setSent] = useState(false);
 
   async function onSubmit(formData: FormData) {
     setMessage(null);
@@ -22,11 +24,19 @@ export function ForgotPasswordForm() {
       setMessage({ ok: false, text: check.message });
       return;
     }
+    const redirectTo = recoveryCallbackUrl(window.location.origin);
+    if (!redirectTo) {
+      setMessage({
+        ok: false,
+        text: "Could not send a reset email. Please try again shortly.",
+      });
+      return;
+    }
     setPending(true);
     try {
       const supabase = createClient();
       const { error } = await supabase.auth.resetPasswordForEmail(email, {
-        redirectTo: `${window.location.origin}/auth/callback?next=/settings/profile`,
+        redirectTo,
       });
       if (error) {
         setMessage({
@@ -36,13 +46,29 @@ export function ForgotPasswordForm() {
         return;
       }
       // Generic success (no enumeration of registered addresses).
+      setSent(true);
       setMessage({
         ok: true,
-        text: "If an account exists for that email, a reset link is on its way. Check your inbox.",
+        text: "If an account exists for that email, a reset link is on its way. Check your inbox and spam folder.",
       });
     } finally {
       setPending(false);
     }
+  }
+
+  if (sent) {
+    return (
+      <div className="grid gap-3">
+        <p role="status" className="text-sm text-slate-700">
+          {message?.text ??
+            "If an account exists for that email, a reset link is on its way. Check your inbox and spam folder."}
+        </p>
+        <p className="text-sm text-slate-600">
+          The link opens a page where you can choose a new password. It expires
+          after a short time and can be used only once.
+        </p>
+      </div>
+    );
   }
 
   return (

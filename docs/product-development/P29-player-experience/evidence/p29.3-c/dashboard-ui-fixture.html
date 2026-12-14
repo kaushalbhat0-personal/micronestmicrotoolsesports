@@ -1,0 +1,35 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>P29.3-C Player dashboard evidence</title>
+<style>
+:root{--arena-950:#0b1220;--arena-900:#121a2b;--arena-800:#1a2438;--arena-line:#2a364d;--paper:#f4f7fb;--slate:#9aa8bf;--accent:#e11d48;--ok:#22c55e;--warn:#eab308}
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",system-ui,sans-serif;background:var(--arena-950);color:var(--paper);min-height:100vh}
+.wrap{max-width:64rem;margin:0 auto;padding:2.5rem 1rem}.eyebrow{font-size:.75rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+h1{font-size:clamp(1.5rem,4vw,1.875rem);font-weight:800;letter-spacing:-.02em;text-transform:uppercase;margin:.5rem 0 0}
+.muted{color:var(--slate);font-size:.875rem;line-height:1.5}.panel{margin-top:1rem;border:1px solid var(--arena-line);background:var(--arena-900);border-radius:4px;padding:1.25rem}
+.panel h2{margin:0;font-size:1rem;font-weight:700;text-transform:uppercase;letter-spacing:-.01em}
+.row{display:flex;justify-content:space-between;gap:1rem;align-items:center;min-height:44px;border-bottom:1px solid var(--arena-line);padding:.75rem 0}.row:last-child{border-bottom:0}
+.btn{display:inline-flex;min-height:44px;align-items:center;padding:.5rem 1rem;border-radius:4px;font-size:.875rem;font-weight:600;text-decoration:none;margin-top:1rem;margin-right:.5rem}
+.btn-p{background:var(--accent);color:#fff}.btn-s{border:1px solid var(--arena-line);color:var(--paper)}
+.badge{margin-top:1.5rem;border:1px solid var(--arena-line);background:var(--arena-900);padding:1rem;border-radius:4px}
+.grid{display:grid;gap:1rem;margin-top:1.5rem}.stat{border:1px solid var(--arena-line);background:var(--arena-800);border-radius:4px;padding:.75rem}.stat k{display:block;font-size:.6875rem;letter-spacing:.08em;text-transform:uppercase;color:var(--slate)}.stat v{display:block;margin-top:.25rem;font-weight:600}
+@media(min-width:640px){.stats{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}}
+</style></head>
+<body>
+<main class="wrap">
+<p class="eyebrow">Competitive path</p>
+<h1>Nova Cap</h1>
+<p class="muted">@nova_cap</p>
+<p class="muted" style="margin-top:.75rem;max-width:36rem">Team workspace, published tournaments and competitive tools come first.</p>
+<div class="badge"><p style="margin:0;font-size:.75rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--slate)">How you play</p><p style="margin:.5rem 0 0;font-weight:600">Competitive player · I already have a team</p></div>
+<div class="grid">
+<section class="panel"><h2>My teams</h2><p class="muted">Opens only teams you already belong to.</p><div class="row"><span><strong>Iron Wolves</strong><br/><span class="muted" style="font-size:.75rem">BGMI · captain</span></span><span style="font-size:.75rem;font-weight:700;text-transform:uppercase">Open</span></div><a class="btn btn-p" href="#">Team workspace · 1</a></section>
+<section class="panel"><h2>Published tournaments</h2><p class="muted">Live listings from the FRAGIX tournament directory.</p><div class="row"><span><strong>BGMI Spring Cup</strong><br/><span class="muted" style="font-size:.75rem">BGMI · upcoming</span></span><span style="font-size:.75rem;font-weight:700;text-transform:uppercase">View</span></div><a class="btn btn-p" href="#">Discover tournaments</a></section>
+<section class="panel"><h2>Competitive tools</h2><p class="muted">Local planning tools from the FRAGIX catalogue.</p><div class="row"><span><strong>Prize Pool Splitter</strong><br/><span class="muted" style="font-size:.75rem">Split a tournament prize pool…</span></span><span style="font-size:.75rem;font-weight:700;text-transform:uppercase">Open</span></div><a class="btn btn-p" href="#">All competitive tools</a></section>
+<section class="panel"><h2>Profile readiness</h2><p class="muted">Completeness and discoverability stay independent from how you play.</p><div class="stats" style="margin-top:1rem"><div class="stat"><k>Profile</k><v style="color:var(--ok)">Complete</v></div><div class="stat"><k>Discovery</k><v>Opted in</v></div></div><a class="btn btn-p" href="#">Edit profile</a><a class="btn btn-s" href="#">View public profile</a></section>
+</div>
+<section style="margin-top:2rem"><h2 style="font-size:.875rem;text-transform:uppercase">All player destinations</h2><p class="muted">Intent only changes recommendation order. Every route stays available.</p></section>
+</main>
+</body></html>

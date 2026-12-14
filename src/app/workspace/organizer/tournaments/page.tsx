@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import type { Route } from "next";
-import { Suspense } from "react";
+import { Suspense, type ReactElement } from "react";
 import Link from "next/link";
 import { UnauthenticatedError } from "@/features/player-profile/domain/app-user";
 import {
@@ -18,6 +18,8 @@ import {
 } from "@/features/organizers/domain/trust";
 import { canEditTournamentLifecycle } from "@/features/tournaments/domain/moderation";
 import { tournamentStatusLabel } from "@/features/tournaments/domain/presentation";
+import { canAccessOrganiserCreate } from "@/features/account-identity/domain/capabilities";
+import { resolveAccountCapabilities } from "@/features/account-identity/server/resolve-capabilities";
 import { createClient } from "@/lib/supabase/server";
 import { Badge } from "@/components/ui";
 import { OrganiserWorkspaceNav } from "../_components/workspace-nav";
@@ -26,6 +28,7 @@ import {
   WorkspacePageHeader,
 } from "../_components/workspace-shell";
 import {
+  WorkspacePlayerPortalOnly,
   WorkspaceSignInPrompt,
   WorkspaceSkeleton,
   WorkspaceUnavailable,
@@ -65,6 +68,27 @@ function formatRole(role: string): string {
   return role;
 }
 
+async function playerOnlyWorkspace(
+  client: Awaited<ReturnType<typeof createClient>>,
+): Promise<ReactElement> {
+  const capabilities = await resolveAccountCapabilities(client);
+  if (capabilities !== null && !canAccessOrganiserCreate(capabilities)) {
+    return <WorkspacePlayerPortalOnly />;
+  }
+  return (
+    <p className="mt-2 text-sm text-slate-300">
+      No organiser profiles under your management yet.{" "}
+      <Link
+        href={"/onboarding/organiser" as Route}
+        className="font-semibold text-accent-300 underline-offset-2 hover:underline"
+      >
+        Create an organiser
+      </Link>{" "}
+      first.
+    </p>
+  );
+}
+
 async function ManagedList({ organizerId }: { organizerId: string | undefined }) {
   const client = await createClient();
   try {
@@ -76,16 +100,7 @@ async function ManagedList({ organizerId }: { organizerId: string | undefined })
             Choose an organiser
           </h2>
           {organizers.length === 0 ? (
-            <p className="mt-2 text-sm text-slate-300">
-              No organiser profiles under your management yet.{" "}
-              <Link
-                href={"/onboarding/organiser" as Route}
-                className="font-semibold text-accent-300 underline-offset-2 hover:underline"
-              >
-                Create an organiser
-              </Link>{" "}
-              first.
-            </p>
+            await playerOnlyWorkspace(client)
           ) : (
             <ul className="mt-4 grid gap-3">
               {organizers.map((organizer) => (

@@ -25,7 +25,7 @@ export function GameIdentityPanel({
         className,
       )}
     >
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(244,88,0,0.28),transparent_55%),radial-gradient(circle_at_85%_70%,rgba(253,160,6,0.16),transparent_50%)]" />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,color-mix(in_srgb,var(--color-accent-600)_28%,transparent),transparent_55%),radial-gradient(circle_at_85%_70%,color-mix(in_srgb,var(--color-accent-400)_16%,transparent),transparent_50%)]" />
       <div className="pointer-events-none absolute inset-x-0 top-0 h-0.5 bg-accent-600" />
       <div className={cn("relative flex h-full flex-col justify-end", compact ? "p-3" : "p-4 sm:p-5")}>
         <p className="text-[10px] font-bold tracking-[0.18em] text-accent-300 uppercase">Competition</p>

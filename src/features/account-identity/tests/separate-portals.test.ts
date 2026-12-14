@@ -53,6 +53,13 @@ describe("P28.5 separate portal experience", () => {
     expect(workspaceIndex).not.toContain("isDualPurpose");
   });
 
+  it("keeps player-only accounts out of organiser create UX", () => {
+    const onboarding = readFileSync(join(root, "app", "onboarding", "organiser", "page.tsx"), "utf8");
+    const workspace = readFileSync(join(root, "app", "workspace", "organizer", "page.tsx"), "utf8");
+    expect(onboarding).toContain("canAccessOrganiserCreate");
+    expect(workspace).toContain("WorkspacePlayerPortalOnly");
+  });
+
   it("exposes a dedicated organiser sign-in route", () => {
     const organiserLogin = readFileSync(
       join(root, "app", "login", "organiser", "page.tsx"),

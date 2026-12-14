@@ -78,6 +78,13 @@ export class OrganizerSelfCreateDisabledError extends Error {
   }
 }
 
+export class OrganizerCreateForbiddenError extends Error {
+  constructor() {
+    super("Organiser creation is only available in the organiser portal.");
+    this.name = "OrganizerCreateForbiddenError";
+  }
+}
+
 export class OrganizerOperationError extends Error {
   constructor() {
     super("Could not save organiser changes. Please retry.");

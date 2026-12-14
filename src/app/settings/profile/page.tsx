@@ -15,6 +15,7 @@ import { DiscoverabilitySection } from "./_components/discoverability-section";
 import { GameVisibilitySection } from "./_components/game-visibility-section";
 import { HandleSection } from "./_components/handle-section";
 import { DangerZoneSection } from "./_components/danger-zone-section";
+import { HowYouPlaySection } from "./_components/how-you-play-section";
 import { ProfileDetailsSection } from "./_components/profile-details-section";
 import { GameDetailsSection } from "./_components/game-details-section";
 import { BgmiPlayerIdSection } from "./_components/bgmi-player-id-section";
@@ -290,6 +291,13 @@ export default async function ProfileSettingsPage() {
                 <AvatarSection
                   avatarPublicUrl={avatarPublicUrl}
                   hasAvatar={profile.avatar_path !== null && profile.avatar_path.length > 0}
+                />
+              </StudioAccordionSection>
+
+              <StudioAccordionSection id="studio-how-you-play" title="How you play">
+                <HowYouPlaySection
+                  playerKind={profile.player_kind}
+                  teamSituation={profile.team_situation}
                 />
               </StudioAccordionSection>
 

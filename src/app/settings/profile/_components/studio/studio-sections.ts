@@ -2,6 +2,7 @@
 
 export const STUDIO_SECTION_IDS = [
   "studio-personal",
+  "studio-how-you-play",
   "studio-game",
   "studio-discovery",
   "bgmi-ownership-verification",
@@ -13,6 +14,7 @@ export type StudioSectionId = (typeof STUDIO_SECTION_IDS)[number];
 /** Section catalog for hash resolution and tests (not a visible nav row). */
 export const STUDIO_SECTION_NAV = [
   { id: "studio-personal", href: "#studio-personal", label: "Identity" },
+  { id: "studio-how-you-play", href: "#studio-how-you-play", label: "How you play" },
   { id: "studio-game", href: "#studio-game", label: "Game" },
   { id: "studio-discovery", href: "#studio-discovery", label: "Discovery" },
   {

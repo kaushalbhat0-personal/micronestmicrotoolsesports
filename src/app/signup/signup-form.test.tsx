@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { SignupForm } from "./signup-form";
 import { LoginForm } from "../login/login-form";
 import { ForgotPasswordForm } from "../forgot-password/forgot-password-form";
+import { ResetPasswordForm } from "../reset-password/reset-password-form";
 
 // Forms render without a router; mock next/navigation for static render.
 import { vi } from "vitest";
@@ -39,5 +40,12 @@ describe("auth forms — accessible labels, requirements and states (P14-D10)", 
     expect(html).toContain('aria-label="Forgot password"');
     expect(html).toContain('for="recovery-email"');
     expect(html).toContain("Send reset link");
+  });
+
+  it("reset-password exposes new password and confirmation fields", () => {
+    const html = renderToStaticMarkup(<ResetPasswordForm />);
+    expect(html).toContain('aria-label="Set new password"');
+    expect(html).toContain('for="reset-password"');
+    expect(html).toContain('for="reset-confirm"');
   });
 });

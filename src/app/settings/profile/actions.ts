@@ -34,10 +34,17 @@ import {
   BGMI_OWNERSHIP_MAX_ORIGINAL_BYTES,
 } from "@/features/player-profile/domain/bgmi-ownership";
 import {
+  isPlayerKind,
+  isTeamSituation,
+  type PlayerKind,
+  type TeamSituation,
+} from "@/features/player-profile/domain/player-intent";
+import {
   getDiscoverabilityState,
   setDiscoverability,
 } from "@/features/player-profile/server/consent";
 import { updateHandle } from "@/features/player-profile/server/handle";
+import { setPlayerIntent } from "@/features/player-profile/server/player-intent";
 import { updatePlayerProfile } from "@/features/player-profile/server/player-profile";
 import { updateGameProfile } from "@/features/player-profile/server/game-profile";
 import { removeAvatar, uploadAvatar } from "@/features/player-profile/server/avatar";
@@ -137,6 +144,52 @@ export async function setDiscoverabilityAction(
       return { ok: false, message: error.message };
     }
     return toSettingsState(error, "Could not save discoverability. Please retry.");
+  }
+}
+
+export async function setPlayerIntentAction(
+  _prev: SettingsActionState,
+  formData: FormData,
+): Promise<SettingsActionState> {
+  const kindRaw = String(formData.get("player_kind") ?? "").trim();
+  const situationRaw = String(formData.get("team_situation") ?? "").trim();
+
+  if (kindRaw.length > 0 && !isPlayerKind(kindRaw)) {
+    return { ok: false, message: "Choose a valid player kind, or prefer not to say." };
+  }
+  if (situationRaw.length > 0 && !isTeamSituation(situationRaw)) {
+    return {
+      ok: false,
+      message: "Choose a valid team situation, or prefer not to say.",
+    };
+  }
+
+  const playerKind: PlayerKind | null = isPlayerKind(kindRaw) ? kindRaw : null;
+  const teamSituation: TeamSituation | null = isTeamSituation(situationRaw)
+    ? situationRaw
+    : null;
+
+  const client = await createClient();
+  try {
+    await setPlayerIntent(client, {
+      player_kind: playerKind,
+      team_situation: teamSituation,
+    });
+    revalidatePath("/settings/profile");
+    revalidatePath("/workspace/player");
+    revalidatePath("/onboarding/intent");
+    if (playerKind === null && teamSituation === null) {
+      return { ok: true, message: "How you play cleared. Preferences stay private." };
+    }
+    return { ok: true, message: "How you play saved. These preferences stay private." };
+  } catch (error) {
+    if (error instanceof ProfileNotFoundError) {
+      return { ok: false, message: "Create your player profile first." };
+    }
+    if (error instanceof ProfileValidationError) {
+      return { ok: false, message: "Those choices are not valid. Please retry." };
+    }
+    return toSettingsState(error, "Could not save how you play. Please retry.");
   }
 }
 

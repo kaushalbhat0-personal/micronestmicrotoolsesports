@@ -89,7 +89,18 @@ describe("searchTeams — strict mapping", () => {
       p_query: null,
       p_limit: 25,
       p_offset: 0,
+      p_recruiting: null,
     });
+  });
+
+  it("forwards recruiting: true as p_recruiting (P29.3-D)", async () => {
+    const { client, state } = fakeClient([SEARCH_ROW]);
+    await searchTeams(client as never, {
+      limit: 24,
+      offset: 0,
+      recruiting: true,
+    });
+    expect(state.calls[0]?.args).toMatchObject({ p_recruiting: true });
   });
 
   it("rejects rows with extra keys (owner/org internals never pass through)", async () => {

@@ -2,13 +2,19 @@ import type { Metadata } from "next";
 import type { Route } from "next";
 import Link from "next/link";
 import { UnauthenticatedError } from "@/features/player-profile/domain/app-user";
+import { canAccessOrganiserCreate } from "@/features/account-identity/domain/capabilities";
+import { resolveAccountCapabilities } from "@/features/account-identity/server/resolve-capabilities";
 import { listManagedOrganizers } from "@/features/organizers/server/organizer-workspace";
 import { createClient } from "@/lib/supabase/server";
 import {
   OrganiserWorkspaceShell,
   WorkspacePageHeader,
 } from "../../_components/workspace-shell";
-import { WorkspaceSignInPrompt, WorkspaceUnavailable } from "../../_components/workspace-states";
+import {
+  WorkspacePlayerPortalOnly,
+  WorkspaceSignInPrompt,
+  WorkspaceUnavailable,
+} from "../../_components/workspace-states";
 import { TournamentDraftForm } from "../_components/tournament-draft-form";
 
 export const metadata: Metadata = {
@@ -68,6 +74,17 @@ export default async function NewTournamentPage({
         <WorkspaceUnavailable />
       </OrganiserWorkspaceShell>
     );
+  }
+
+  if (organizers.length === 0) {
+    const capabilities = await resolveAccountCapabilities(client);
+    if (capabilities !== null && !canAccessOrganiserCreate(capabilities)) {
+      return (
+        <OrganiserWorkspaceShell>
+          <WorkspacePlayerPortalOnly />
+        </OrganiserWorkspaceShell>
+      );
+    }
   }
 
   const active = organizers.find((o) => o.id === organizerId);

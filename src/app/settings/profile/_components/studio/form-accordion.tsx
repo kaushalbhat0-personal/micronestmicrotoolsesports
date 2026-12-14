@@ -46,6 +46,7 @@ export function StudioFormAccordion({ children }: { children: ReactNode }) {
     () =>
       new Set([
         "studio-personal",
+        "studio-how-you-play",
         "studio-game",
         "studio-discovery",
         "bgmi-ownership-verification",

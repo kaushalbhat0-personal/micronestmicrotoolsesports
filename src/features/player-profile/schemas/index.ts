@@ -8,5 +8,6 @@ export * from "./game-profile";
 export * from "./discoverability";
 export * from "./create-profile";
 export * from "./update-profile";
+export * from "./player-intent";
 export * from "./directory";
 export * from "./bgmi-ownership";

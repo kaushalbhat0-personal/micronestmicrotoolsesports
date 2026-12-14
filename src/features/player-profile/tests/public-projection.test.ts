@@ -40,9 +40,14 @@ describe("PUBLIC_PROJECTION_COLUMNS", () => {
       "is_discoverable",
       "is_visible",
       "status",
+      // P29.3-B private intent
+      "player_kind",
+      "team_situation",
+      "intent_updated_at",
     ]) {
       expect(isPublicProjectionColumn(forbidden)).toBe(false);
     }
     expect(isPublicProjectionColumn("handle")).toBe(true);
   });
 });
+

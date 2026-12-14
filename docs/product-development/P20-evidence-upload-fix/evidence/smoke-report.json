@@ -1,0 +1,23 @@
+{
+  "settings": {
+    "status": "https://micronestmicrotoolsesports.vercel.app/settings/profile",
+    "studioGate": true,
+    "ownershipSection": false,
+    "chooseControl": false
+  },
+  "public": {
+    "heading": true,
+    "arena": true,
+    "copy": true,
+    "download": true,
+    "privateGameUserId": false,
+    "privateEvidencePath": false,
+    "overflow": false
+  },
+  "png": {
+    "file": "player-kaushal1701.png",
+    "width": 1080,
+    "height": 1080,
+    "bytes": 547271
+  }
+}

@@ -3,6 +3,8 @@ import type { Route } from "next";
 import Link from "next/link";
 import { MarketingCTA } from "@/components/marketing/cta-button";
 import { PageViewTracker } from "@/features/product-analytics/components/page-view-tracker";
+import { canAccessOrganiserCreate } from "@/features/account-identity/domain/capabilities";
+import { resolveAccountCapabilities } from "@/features/account-identity/server/resolve-capabilities";
 import { listManagedOrganizers } from "@/features/organizers/server/organizer-workspace";
 import { UnauthenticatedError } from "@/features/player-profile/domain/app-user";
 import { createClient } from "@/lib/supabase/server";
@@ -43,6 +45,27 @@ export default async function OrganiserOnboardingPage() {
           <MarketingCTA href={"/login/organiser?next=/onboarding/organiser" as Route}>
             Organiser sign in
           </MarketingCTA>
+        </div>
+      </div>
+    );
+  }
+
+  const capabilities = await resolveAccountCapabilities(client);
+  if (capabilities !== null && !canAccessOrganiserCreate(capabilities)) {
+    return (
+      <div className="mx-auto w-full max-w-2xl px-4 py-12 sm:px-6">
+        <p className="text-xs font-bold tracking-[0.18em] text-accent-600 uppercase">
+          Tournament organiser
+        </p>
+        <h1 className="font-display mt-2 text-3xl font-extrabold tracking-tight uppercase">
+          Organiser portal only
+        </h1>
+        <p className="mt-3 text-sm text-slate-600">
+          Player accounts stay in the player portal. Organiser creation is available
+          after organiser sign-in with an organiser account.
+        </p>
+        <div className="mt-6">
+          <MarketingCTA href={"/workspace/player" as Route}>Player home</MarketingCTA>
         </div>
       </div>
     );

@@ -34,6 +34,7 @@ function fakeAuthedClient(
 ): {
   auth: { getUser: () => Promise<{ data: { user: { id: string } | null } }> };
   rpc: (fn: string, args?: Record<string, unknown>) => Promise<{ data: unknown; error: unknown }>;
+  from: (table: string) => unknown;
 } {
   const rpcCalls: string[] = [];
   return {
@@ -63,6 +64,29 @@ function fakeAuthedClient(
         };
       }
       return { data: null, error: { message: `unexpected rpc ${fn}` } };
+    },
+    from: (table: string) => {
+      if (table === "player_profiles") {
+        return {
+          select: () => ({
+            eq: () => ({
+              maybeSingle: async () => ({ data: null, error: null }),
+            }),
+          }),
+        };
+      }
+      if (table === "organizer_members") {
+        return {
+          select: () => ({
+            eq: async () => ({ count: 0, error: null }),
+          }),
+        };
+      }
+      return {
+        select: () => ({
+          eq: async () => ({ data: null, count: 0, error: null }),
+        }),
+      };
     },
   };
 }
@@ -114,6 +138,40 @@ describe("organizer write gates", () => {
         input
       )
     ).rejects.toBeInstanceOf(OrganizerDirectoryValidationError);
+  });
+
+  it("denies player-only accounts before create_own_organizer", async () => {
+    const { createOrganizerOp } = await import("../server/organizer-writer");
+    const input = {
+      slug: "nova-events",
+      name: "Nova Events",
+      regionCode: "india",
+      organizerType: "independent",
+      gameKeys: ["bgmi"],
+    };
+    const client = fakeAuthedClient("11111111-1111-4111-8111-111111111111");
+    client.from = (table: string) => {
+      if (table === "player_profiles") {
+        return {
+          select: () => ({
+            eq: () => ({
+              maybeSingle: async () => ({
+                data: { user_id: "11111111-1111-4111-8111-111111111111" },
+                error: null,
+              }),
+            }),
+          }),
+        };
+      }
+      return {
+        select: () => ({
+          eq: async () => ({ count: 0, error: null }),
+        }),
+      };
+    };
+    await expect(createOrganizerOp(client as never, input)).rejects.toMatchObject({
+      name: "OrganizerCreateForbiddenError",
+    });
   });
 
   it("maps unexpected RPC failures to operation errors", async () => {

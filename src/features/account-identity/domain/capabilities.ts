@@ -34,6 +34,15 @@ export function showOrganiserWorkspace(capabilities: AccountCapabilities): boole
   return capabilities.hasOrganiserMembership && !capabilities.hasPlayerProfile;
 }
 
+export function canAccessOrganiserCreate(capabilities: AccountCapabilities): boolean {
+  // Player-only accounts stay in the player portal. Blank accounts and
+  // existing organiser members may open organiser creation. No switcher.
+  if (capabilities.hasOrganiserMembership) {
+    return true;
+  }
+  return !capabilities.hasPlayerProfile;
+}
+
 export function isDualPurpose(capabilities: AccountCapabilities): boolean {
   return (
     (capabilities.hasPlayerProfile || capabilities.managedTeamCount > 0) &&

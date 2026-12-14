@@ -1,0 +1,105 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>P29.3-B How do you play — evidence</title>
+  <style>
+    :root {
+      --arena-950: #0b1220;
+      --arena-900: #121a2b;
+      --arena-800: #1a2438;
+      --arena-line: #2a364d;
+      --paper: #f4f7fb;
+      --slate-light: #9aa8bf;
+      --accent: #e11d48;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      background: linear-gradient(180deg, #0b1220 0%, #121a2b 40%, #0f172a 100%);
+      color: var(--paper);
+      min-height: 100vh;
+    }
+    .wrap { max-width: 42rem; margin: 0 auto; padding: 2.5rem 1rem; }
+    .eyebrow { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); }
+    h1 { font-size: clamp(1.75rem, 4vw, 2.25rem); font-weight: 800; letter-spacing: -0.02em; text-transform: uppercase; margin: 0.5rem 0 0; }
+    .lede { color: var(--slate-light); font-size: 0.875rem; line-height: 1.5; margin-top: 0.75rem; }
+    .panel { margin-top: 1.5rem; border: 1px solid var(--arena-line); background: var(--arena-900); border-radius: 4px; padding: 1.25rem; }
+    legend { font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--slate-light); }
+    .cards { display: grid; gap: 0.5rem; margin-top: 0.5rem; }
+    label.card {
+      display: flex; gap: 0.75rem; align-items: flex-start;
+      border: 1px solid var(--arena-line); background: var(--arena-800);
+      border-radius: 4px; padding: 0.875rem 1rem; cursor: pointer;
+    }
+    label.card:has(input:checked) { border-color: var(--accent); background: rgba(225, 29, 72, 0.1); }
+    label.card strong { display: block; font-size: 0.875rem; }
+    label.card span.help { display: block; margin-top: 0.25rem; font-size: 0.75rem; color: var(--slate-light); }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
+    .btn {
+      min-height: 44px; display: inline-flex; align-items: center; justify-content: center;
+      padding: 0.5rem 1rem; border-radius: 4px; font-size: 0.875rem; font-weight: 600; border: 0;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-secondary { background: transparent; color: var(--paper); border: 1px solid var(--arena-line); }
+    .prompt {
+      margin-top: 1.5rem; border: 1px solid rgba(225, 29, 72, 0.4);
+      background: rgba(225, 29, 72, 0.05); padding: 1rem; color: #0f172a;
+      background: #fff5f7; border-color: #fda4af;
+    }
+    .prompt h2 { margin: 0; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.06em; color: #0f172a; }
+    .prompt p { margin: 0.5rem 0 0; font-size: 0.875rem; color: #475569; }
+    .prompt .actions { margin-top: 1rem; }
+    .prompt .btn-primary { color: #fff; }
+    .prompt .btn-secondary { color: #0f172a; border-color: #cbd5e1; background: #fff; }
+    .badge { margin-top: 1.5rem; border: 1px solid #e2e8f0; background: #fff; padding: 1rem; color: #0f172a; }
+    .badge .k { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #64748b; }
+    .badge .v { margin-top: 0.5rem; font-size: 0.875rem; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <p class="eyebrow">Step 3 · How you play</p>
+    <h1>How do you play?</h1>
+    <p class="lede">Optional and private. This does not change discoverability, verification, or team membership. Skip anytime — you can set or edit this later in profile settings.</p>
+    <section class="panel" aria-label="How you play">
+      <fieldset>
+        <legend>What kind of player are you?</legend>
+        <div class="cards" role="radiogroup" aria-label="Player kind">
+          <label class="card"><input type="radio" name="player_kind" checked /><span><strong>Competitive player</strong><span class="help">I play scrims, tournaments, and competitive matches.</span></span></label>
+          <label class="card"><input type="radio" name="player_kind" /><span><strong>Aspiring player</strong><span class="help">I want to improve and find a path into competitive play.</span></span></label>
+          <label class="card"><input type="radio" name="player_kind" /><span><strong>Casual gamer</strong><span class="help">I play for fun and want friends or a community.</span></span></label>
+        </div>
+      </fieldset>
+      <fieldset style="margin-top:1.25rem">
+        <legend>What's your current team situation?</legend>
+        <div class="cards" role="radiogroup" aria-label="Team situation">
+          <label class="card"><input type="radio" name="team_situation" /><span><strong>I already have a team</strong></span></label>
+          <label class="card"><input type="radio" name="team_situation" checked /><span><strong>I'm looking for a team</strong></span></label>
+          <label class="card"><input type="radio" name="team_situation" /><span><strong>I currently play solo</strong></span></label>
+        </div>
+      </fieldset>
+      <div class="actions">
+        <button class="btn btn-primary" type="button">Save and continue</button>
+        <button class="btn btn-secondary" type="button">Skip for now</button>
+      </div>
+    </section>
+
+    <aside class="prompt" aria-labelledby="intent-prompt-heading">
+      <h2 id="intent-prompt-heading">Tell FRAGIX how you play</h2>
+      <p>Optional private preferences about your competitive style and team situation. This is not profile completeness or discoverability.</p>
+      <div class="actions">
+        <button class="btn btn-primary" type="button">Set preferences</button>
+        <button class="btn btn-secondary" type="button">Dismiss</button>
+      </div>
+    </aside>
+
+    <div class="badge">
+      <p class="k">How you play</p>
+      <p class="v">Competitive player · I'm looking for a team</p>
+    </div>
+  </main>
+</body>
+</html>

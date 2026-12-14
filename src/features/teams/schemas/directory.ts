@@ -16,6 +16,8 @@ export const searchTeamsInputSchema = z
     game: gameKeySchema.optional(),
     region: z.string().trim().min(1).max(48).optional(),
     query: z.string().trim().min(1).max(120).optional(),
+    /** P29.3-D: when true/false filters teams.recruiting; omit for default directory. */
+    recruiting: z.boolean().optional(),
     limit: z.number().int().min(1).max(60).default(24),
     offset: z.number().int().min(0).max(1000).default(0),
   })

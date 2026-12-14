@@ -61,6 +61,7 @@ function isPostgrestError(value: unknown): value is PostgrestErrorLike {
 }
 
 function toPlayerProfile(row: ConsentRow): PlayerProfile {
+  // Consent RPC return shape omits P29.3-B intent; leave unset (null).
   return {
     user_id: row.user_id,
     handle: row.handle,
@@ -70,6 +71,9 @@ function toPlayerProfile(row: ConsentRow): PlayerProfile {
     country_code: row.country_code,
     is_discoverable: row.is_discoverable,
     handle_changed_at: row.handle_changed_at ?? null,
+    player_kind: null,
+    team_situation: null,
+    intent_updated_at: null,
     created_at: row.created_at,
     updated_at: row.updated_at,
   };
