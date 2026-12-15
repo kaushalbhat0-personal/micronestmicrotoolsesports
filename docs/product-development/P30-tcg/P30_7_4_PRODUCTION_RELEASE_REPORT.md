@@ -148,10 +148,11 @@ Legend: **PROD** = live read-only inspection on `knniommcyyhbyiwljisk`. **STATIC
 | Item | Value |
 | --- | --- |
 | Commit message | `feat(fragix): harden collectibles points and rewards` |
-| Commit SHA | _(filled after commit)_ |
+| Commit SHA | `4909e1a0eeb3a4c7970c75049db8774dc3698e8e` |
 | Branch pushed | `feat/organiser-verification-discord` |
 | Force push | **No** |
-| Remote HEAD | _(filled after push)_ |
+| Push result | `d4aa43a..4909e1a  HEAD -> feat/organiser-verification-discord` |
+| Remote HEAD | `4909e1a0eeb3a4c7970c75049db8774dc3698e8e` (matches local) |
 
 ---
 
