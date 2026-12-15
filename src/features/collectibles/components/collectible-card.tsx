@@ -7,17 +7,33 @@ export type CollectibleCardProps = {
   readonly card: CollectibleCardViewModel;
   readonly className?: string | undefined;
   readonly size?: "md" | "lg" | undefined;
+  /** When true, show full highlights without clamp (detail surfaces). */
+  readonly expandHighlights?: boolean | undefined;
 };
+
+const GRID_HIGHLIGHT_LIMIT = 2;
 
 export function CollectibleCard({
   card,
   className,
   size = "md",
+  expandHighlights = false,
 }: CollectibleCardProps) {
   const banner =
     card.draftBanner || card.previewMode === "admin"
       ? `Draft · ${card.verificationState.split("_").join(" ")}`
       : null;
+
+  const highlightSource = card.highlights;
+  const visibleHighlights = expandHighlights
+    ? highlightSource
+    : highlightSource.slice(0, GRID_HIGHLIGHT_LIMIT);
+  const hiddenHighlightCount = expandHighlights
+    ? 0
+    : Math.max(0, highlightSource.length - visibleHighlights.length);
+  const anyHighlightClamped =
+    !expandHighlights &&
+    visibleHighlights.some((h) => h.length > 72 || h.split(/\s+/).length > 12);
 
   return (
     <article
@@ -27,6 +43,8 @@ export function CollectibleCard({
         className,
       )}
       aria-label={`FRAGIX collectible card for ${card.ign}${banner ? `, ${banner}` : ""}`}
+      data-testid="collectible-card"
+      data-slug={card.slug}
     >
       <div className="cx-card__frame" aria-hidden />
       {banner ? <span className="cx-card__banner">{banner}</span> : null}
@@ -67,19 +85,32 @@ export function CollectibleCard({
             <span className="cx-card__label">Team</span>
             <span className="cx-card__value">{card.teamLabel ?? "—"}</span>
           </div>
-          <div>
-            <span className="cx-card__label">Status</span>
-            <span className="cx-card__value">{card.lifecycleStatus}</span>
-          </div>
+          {card.previewMode === "admin" ? (
+            <div>
+              <span className="cx-card__label">Status</span>
+              <span className="cx-card__value">{card.lifecycleStatus}</span>
+            </div>
+          ) : null}
         </div>
-        {card.highlights.length > 0 ? (
-          <ul className="cx-card__list">
-            {card.highlights.slice(0, 3).map((h) => (
+        {visibleHighlights.length > 0 ? (
+          <ul
+            className={cn(
+              "cx-card__list",
+              !expandHighlights && "cx-card__list--clamped",
+            )}
+          >
+            {visibleHighlights.map((h) => (
               <li key={h}>
                 {card.previewMode === "admin" ? `${h} (unverified)` : h}
               </li>
             ))}
           </ul>
+        ) : null}
+        {!expandHighlights &&
+        (hiddenHighlightCount > 0 || anyHighlightClamped) ? (
+          <p className="cx-card__more" data-testid="collectible-card-more">
+            More on card detail
+          </p>
         ) : null}
         {card.achievements.length > 0 ? (
           <ul className="cx-card__list">

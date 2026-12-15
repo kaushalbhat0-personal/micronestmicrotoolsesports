@@ -25,4 +25,9 @@ export {
   COLLECTIBLE_PORTRAIT_PLACEHOLDER,
   COLLECTIBLE_CARD_PUBLIC_DENYLIST,
 } from "./domain/card-model";
+export {
+  filterCollectibleCards,
+  defaultCollectibleGalleryFilters,
+  COLLECTIBLE_GALLERY_FILTER_ALL,
+} from "./domain/gallery-filter";
 export { CollectibleCard } from "./components/collectible-card";

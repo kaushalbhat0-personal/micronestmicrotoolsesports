@@ -8,6 +8,7 @@ import {
   AdminForbidden,
   AdminSignInPrompt,
 } from "@/components/admin/admin-states";
+import { CardDetailPanel } from "@/features/collectibles/components/card-detail-panel";
 import { CollectibleCard } from "@/features/collectibles/components/collectible-card";
 import {
   listHistoricalAdminRows,
@@ -69,8 +70,9 @@ export default async function AdminCollectibleDetailPreviewPage({
         </Link>
       </p>
       <div className="flex justify-center">
-        <CollectibleCard card={card} size="lg" />
+        <CollectibleCard card={card} size="lg" expandHighlights />
       </div>
+      <CardDetailPanel card={card} />
     </AdminShell>
   );
 }
