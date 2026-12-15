@@ -16,6 +16,7 @@
     "test:e2e": "playwright test",
     "test:watch": "vitest --exclude \"**/*.integration.test.ts\" --watch",
     "db:types": "supabase gen types typescript --local --schema public > src/types/database.ts",
+    "db:types:linked": "supabase gen types typescript --linked --schema public > src/types/database.ts",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
   },

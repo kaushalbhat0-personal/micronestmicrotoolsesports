@@ -431,6 +431,7 @@ export function AllRoutesNav({ teamCount }: { teamCount: number }) {
         {(
           [
             ["/settings/profile", "Edit profile"],
+            ["/workspace/player/rewards", "Collectibles rewards"],
             ["/workspace/teams", `Team workspace${teamCount > 0 ? ` · ${teamCount}` : ""}`],
             ["/teams", "Discover teams"],
             ["/players", "Discover players"],

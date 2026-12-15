@@ -33,6 +33,27 @@ export class CollectiblesWritesDisabledError extends Error {
   }
 }
 
+export class CollectiblesEconomyDisabledError extends Error {
+  override readonly name = "CollectiblesEconomyDisabledError";
+  constructor() {
+    super("Collectibles economy writes are disabled.");
+  }
+}
+
+export class CollectiblesRewardNotEligibleError extends Error {
+  override readonly name = "CollectiblesRewardNotEligibleError";
+  constructor(message = "Reward is not eligible.") {
+    super(message);
+  }
+}
+
+export class CollectiblesRewardUnavailableError extends Error {
+  override readonly name = "CollectiblesRewardUnavailableError";
+  constructor(message = "Reward is unavailable.") {
+    super(message);
+  }
+}
+
 export class CollectiblesDuplicateReviewRequiredError extends Error {
   override readonly name = "CollectiblesDuplicateReviewRequiredError";
   constructor() {
