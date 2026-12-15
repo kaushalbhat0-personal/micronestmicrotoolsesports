@@ -148,11 +148,11 @@ Legend: **PROD** = live read-only inspection on `knniommcyyhbyiwljisk`. **STATIC
 | Item | Value |
 | --- | --- |
 | Feature commit | `4909e1a0eeb3a4c7970c75049db8774dc3698e8e` — `feat(fragix): harden collectibles points and rewards` |
-| Docs SHA fill-in | `126166d50d6b4bbd8645cf5f67e8f8283e0d9d7c` — `docs(fragix): record P30.7.4 production release SHAs` |
+| Report SHA commits | `126166d` (fill-in) → `0f58275` (finalize remote HEAD) |
 | Branch pushed | `feat/organiser-verification-discord` |
 | Force push | **No** |
-| Push results | `d4aa43a..4909e1a` then `4909e1a..126166d` → `feat/organiser-verification-discord` |
-| Remote HEAD | `126166d50d6b4bbd8645cf5f67e8f8283e0d9d7c` (matches local) |
+| Push results | `d4aa43a..4909e1a` → `4909e1a..126166d` → `126166d..0f58275` |
+| Remote HEAD | `0f58275e50abb68e86720037f486fa792d2a34cb` (matches local; tip includes this report) |
 
 ---
 
